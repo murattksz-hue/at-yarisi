@@ -1075,3 +1075,6 @@ Kullanıcı: hangi koşuların riskli olduğunu geçmiş koşulardan öğren, an
 
 ## 28.11.2026 analiz sistemi GitHub'a kaydedildi
 Tüm betikler, analiz listesi, riskli koşu öğrenmesi, sicil ve mesafe tipi verileri `murattksz-hue/at-yarisi` (branch `ccr-3087f440-aokn7a`) içinde. README'ye yeni betikler ve `ANALIZ_LISTESI.md` eklendi. Sır taraması: gerçek anahtar yok (tek eşleşme task-observer doğrulama betiğinin kendi test örneği).
+
+## 28.11.2026 tutarsızlık düzeltmesi: tahmin_10dk risk sınıfı
+Kontrol (14:36): Adana 1 kayıtlı −12 dk listesi 'orta' (4 at) idi, analiz listesi dosyası 'yüksek' (5 at, v2 modeli ilk 3 dışı %44) diyordu. Sebep: `tahmin_10dk.py` yalnızca piyasa ölçüsüne (p<%10 payı) bakıyordu. Düzeltme (kullanıcı onayı): `tahmin_10dk.py` artık `veri/kosu_riski/<gün>.json` v2 sınıfını okuyup iki ölçüden riskli olanı alıyor; çıktıya `risk_piyasa` ve `risk_v2` alanları eklendi; v2 yoksa yalnızca piyasa ölçüsü. Scratch kopyada Adana 1 yeniden hesaplandı: sınıf yüksek, liste 5 at (Southern Secret, Female Warrior, My Lady Bug, Ice Drops, Kardaha). 28.11 Adana 1 kayıtlı eski liste (4 at) değişmedi; 28.11 sonrası kayıtlar yeni kuralla. Puanlamada (SONUC.md) risk sınıfı 27.11'e kadar yalnızca piyasa ölçüsüydü, bu geçişi hesaba kat.

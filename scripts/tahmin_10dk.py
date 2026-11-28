@@ -136,12 +136,16 @@ p9=kol(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')); p9s=kol(os.path.
 sira=np.argsort(-pc)
 # sürpriz riski: piyasada %10 altı atların toplam payı. Terzil eşikleri 17.873 geçmiş koşudan (2024+, kapanış ganyanı): <=0,198 düşük, <=0,31 orta, üstü yüksek.
 # Geçmişte kazananın ilk K piyasa atında olma oranı: düşük risk K3 %77, orta K4 %81, yüksek K5 %76 (K3 yalnızca %60) -> liste uzunluğu 3/4/5 (iki yarıda tutarlı: yüksek riskte K5 %76 / %76).
-p_sur=float(pm[pm<0.10].sum()); risk='yüksek' if p_sur>0.31 else 'orta' if p_sur>0.198 else 'düşük'; KL={'düşük':3,'orta':4,'yüksek':5}[risk]; KL=min(KL,len(atlar))
+p_sur=float(pm[pm<0.10].sum()); risk_ps='yüksek' if p_sur>0.31 else 'orta' if p_sur>0.198 else 'düşük'
+# 28.11 kullanıcı kuralı: iki ölçüden RİSKLİ olanı al (piyasa ölçüsü + v2 modeli `veri/kosu_riski/<gün>.json`); v2 yoksa yalnızca piyasa ölçüsü
+try: _v2=(json.load(open(os.path.join(K,'veri','kosu_riski',f'{gun}.json'),encoding='utf-8')).get(f'{hip}|{kno}') or {}).get('sinif_v2')
+except Exception: _v2=None
+_SR={'düşük':0,'orta':1,'yüksek':2}; risk=max([x for x in (risk_ps,_v2) if x],key=lambda x:_SR[x]); KL={'düşük':3,'orta':4,'yüksek':5}[risk]; KL=min(KL,len(atlar))
 _b=''
 for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
     if str(_k['kosu'])==kno: _b=_k.get('baslik','')
 D['kosular'][anah]={'tip':kosu_tipi.sinif(_b) if _b else None,'hip':hip,'kosu':int(kno),'saat':saat,'olusturma_tr':datetime.datetime.now(TR).isoformat(timespec='seconds'),'goruntu_utc':b,'goruntu_koşuya_dk':once,'piyasa_kaynak':kaynak,
-  'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
+  'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'risk_piyasa':risk_ps,'risk_v2':_v2,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
   'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':_sic(atlar[i])[3],'mesafe_sicil':_MJ.get(atlar[i])} for i in range(len(atlar))]}
 json.dump(D,open(yol,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 L=[f'# −10 dk tahminleri — {gun}','','| Koşu | Saat | Liste (BİRLEŞİK_10; açık koşu riskine göre 3/4/5 at) | Risk | Güven | Piyasa favorisi | Görüntü (koşuya dk) |','|---|---|---|---|---|---|---|']
