@@ -32,6 +32,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 4 | 18:00 | 2. | 4 | 4 | ✓ | ✓ | 0.09 | 4→4 | 4→4 |
 | İstanbul | 5 | 18:32 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | İstanbul | 5 | 18:32 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
+| İstanbul | 6 | 19:01 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
+| İstanbul | 6 | 19:01 | 2. | 1 | 1 | ✓ | ✓ | 0.18 | 10→1 | 10→1 |
 
 ### Farklı çıkan atlar
 
@@ -44,3 +46,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:16, ebayi 16:16): 1 HAYDİ SEVDA KG K TJK %12.42 / ebayi %12.38, 2 UÇAN DULO KG SK TJK %32.44 / ebayi %32.39, 3 ZAFER YILDIZI KG K TJK %21.17 / ebayi %21.06, 4 GÜZEL ZEHRA K TJK %4.83 / ebayi %4.8, 5 AHSURBİKE KG DB SK TJK %3.16 / ebayi %3.1, 6 DİNAMİKO KG K DB TJK %5.24 / ebayi %5.28, 7 HARDAL ÇİÇEĞİM SKG SK TJK %11.38 / ebayi %11.6, 8 NİSAM TJK %3.02 / ebayi %2.96, 9 ALCANZAR KG SK TJK %6.36 / ebayi %6.43
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 AL TAYLAR KG K TJK %11.87 / ebayi %11.95, 2 BRILLIANTMAN TJK %3.59 / ebayi %3.52, 3 GUSTAV TOD KG SK TJK %25.59 / ebayi %25.66, 4 PAPERCLIP KG SK TJK %2.16 / ebayi %2.12, 5 TİARA K DB TJK %16.78 / ebayi %16.71, 6 APPROPRIATE GUEST K TJK %20.42 / ebayi %20.5, 7 BAKÜLÜ BALASI KG K TJK %2.53 / ebayi %2.5, 8 BEST OF NURDANIM KG K TJK %2.18 / ebayi %2.19, 9 BONANOVA KG K TJK %1.35 / ebayi %1.37, 10 DORİKA K DB TJK %13.53 / ebayi %13.48
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 2 ŞIKTURBO KG DB SK TJK %4.18 / ebayi %4.17, 4 EFLAH KG DB TJK %37.18 / ebayi %37.27, 5 SANCAKALAN KG DB SK TJK %14.34 / ebayi %14.32, 6 SURERTAY KG DB SK TJK %4.32 / ebayi %4.3, 8 NİĞBOLU KG DB SK TJK %2.5 / ebayi %2.51, 9 TORHAN TAY KG K GKR TJK %10.57 / ebayi %10.54
+- İstanbul 6. koşu (2. altılı; TJK görüntüsü 19:00, ebayi 19:00): 1 AMMAYAMAN SK TJK %43.33 / ebayi %43.15, 2 DARK MONEY KG DB SK TJK %1.25 / ebayi %1.24, 3 FLEXIMAN SK TJK %2.7 / ebayi %2.71, 4 İSEN BUGA KG K DB TJK %0.92 / ebayi %0.89, 6 MAKE A FIRE DB SKG SK TJK %3.3 / ebayi %3.33, 7 SUBUTAI DB SK TJK %4.91 / ebayi %4.94, 8 THE KING SIAYER KG DB SK TJK %6.25 / ebayi %6.32, 9 JOYFUL FOREVER K DB TJK %12.86 / ebayi %12.9, 10 MR ÇIRAK KG DB SK TJK %18.71 / ebayi %18.76, 11 TOUCH OF THUNDER DB SK TJK %4.58 / ebayi %4.59
