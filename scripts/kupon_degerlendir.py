@@ -28,4 +28,5 @@ for i,s in enumerate(a.ayak,1):
     sonuc.append(tut)
     if not tut and ok is not None: ok=False
 tut=sum(1 for x in sonuc if x); bit=sum(1 for x in sonuc if x is not None)
-print(f"Özet: {tut}/{len(sonuc)} ayak tuttu" + (f" ({bit} ayak sonuçlandı)" if bit!=len(sonuc) else '') + ' | kupon ' + ('TUTTU' if ok else 'YATTI' if ok is False else 'BELİRSİZ (sonuç eksik)'))
+yatti=any(x is False for x in sonuc); eksik=any(x is None for x in sonuc)
+print(f"Özet: {tut}/{len(sonuc)} ayak tuttu" + (f" ({bit} ayak sonuçlandı)" if bit!=len(sonuc) else '') + ' | kupon ' + ('YATTI (bir ayak yattı)' if yatti else 'BELİRSİZ (sonuç eksik)' if eksik else 'TUTTU'))
