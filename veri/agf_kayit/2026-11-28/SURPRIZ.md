@@ -1,6 +1,6 @@
 # Sürpriz kazananlar — 2026-11-28
 
-Kayıtlı kazanan: 15 · sürpriz (herhangi bir tanım): 9. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 16 · sürpriz (herhangi bir tanım): 10. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
@@ -76,18 +76,26 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-13 · 3. bitti (9 at, ganyan 2,90) · jokey değişti 1 · mesafe -100 m · pist değişti 1
 - **Olası notlar:** jokey değişti ; pist yüzeyi değişti ; AGF düştü 9.3→4.8 ; ganyan son 30 dk'da 14.35→10.2 (💰)
 
+## İstanbul 8. koşu — LUNA ROYAL  `A10+AS10`
+
+- ŞARTLI 1 · 1300 m · Sentetik · 10 koşan · kesin ganyan **9.75** (ganyan sırası 4)
+- AGF sabah 7.79 (4.) → son 8.52 (5.) · ganyan −60 dk 3.6 → −30 dk 6.05 → son 11.2
+- Model sırası: AGF'li 3. (%13) · AGF'siz 5. · HP sırası 1. · start 4 · KGS 
+- Önceki koşu: ilk koşu/kayıt yok · . bitti ( at, ganyan ) · jokey değişti  · mesafe  m · pist değişti 
+- **Olası notlar:** belirgin bir işaret yok
+
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 29 · **A10**: 48 · diğer kazananlar: 87
+Sürpriz **G**: 29 · **A10**: 49 · diğer kazananlar: 87
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (23/29) | %71 (34/48) | %56 (49/87) |
-| iç kulvar (start ≤3) | %31 (9/29) | %29 (14/48) | %29 (25/87) |
-| 💰 para girişi | %14 (4/28) | %20 (9/44) | %46 (34/74) |
-| 🤫 AGF sessiz | %43 (12/28) | %34 (15/44) | %12 (9/73) |
-| AGF'li model ilk 3'te | %7 (2/29) | %17 (8/48) | %83 (72/87) |
-| AGF'siz model ilk 3'te | %3 (1/29) | %19 (9/48) | %87 (76/87) |
+| jokey değişti | %79 (23/29) | %69 (34/49) | %56 (49/87) |
+| iç kulvar (start ≤3) | %31 (9/29) | %29 (14/49) | %29 (25/87) |
+| 💰 para girişi | %14 (4/28) | %20 (9/45) | %46 (34/74) |
+| 🤫 AGF sessiz | %43 (12/28) | %33 (15/45) | %12 (9/73) |
+| AGF'li model ilk 3'te | %7 (2/29) | %18 (9/49) | %83 (72/87) |
+| AGF'siz model ilk 3'te | %3 (1/29) | %18 (9/49) | %87 (76/87) |
 | pist yüzeyi değişti | %29 (8/28) | %29 (13/45) | %22 (18/82) |
 | mesafe ≥200 m değişti | %50 (14/28) | %47 (21/45) | %44 (36/82) |
 

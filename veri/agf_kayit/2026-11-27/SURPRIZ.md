@@ -1,6 +1,6 @@
 # Sürpriz kazananlar — 2026-11-27
 
-Kayıtlı kazanan: 12 · sürpriz (herhangi bir tanım): 5. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 13 · sürpriz (herhangi bir tanım): 5. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
@@ -15,10 +15,10 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 ## Bursa 3. koşu — EMSALLİ ER  `G+A10+AS10`
 
 - Handikap 14 · 1400 m · Kum · 13 koşan · kesin ganyan **11.45** (ganyan sırası 5)
-- AGF sabah 5.59 (6.) → son 5.16 (8.) · ganyan −60 dk — → −30 dk — → son —
+- AGF sabah 5.59 (6.) → son 5.16 (8.) · ganyan −60 dk 8.15 → −30 dk 8.65 → son 12.65
 - Model sırası: AGF'li 4. (%6) · AGF'siz 7. · HP sırası 8. · start 5 · KGS 28
 - Önceki koşu: 2026-10-30 · 11. bitti (17 at, ganyan 11,15) · jokey değişti 1 · mesafe 200 m · pist değişti 0
-- **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim)
+- **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim) ; AGF sessiz (🤫)
 
 ## Bursa 4. koşu — KIZIM BERİL  `G+A10+AS10+A5`
 
@@ -31,7 +31,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 ## Bursa 6. koşu — BORN TO SHINE  `A10`
 
 - ŞARTLI 1 · 1300 m · Kum · 10 koşan · kesin ganyan **8.5** (ganyan sırası 4)
-- AGF sabah 12.94 (3.) → son 6.47 (4.) · ganyan −60 dk — → −30 dk — → son —
+- AGF sabah 12.94 (3.) → son 6.47 (4.) · ganyan −60 dk 8.2 → −30 dk 4.2 → son 4.9
 - Model sırası: AGF'li 3. (%15) · AGF'siz 4. · HP sırası 1. · start 4 · KGS 
 - Önceki koşu: ilk koşu/kayıt yok · . bitti ( at, ganyan ) · jokey değişti  · mesafe  m · pist değişti 
 - **Olası notlar:** AGF düştü 12.9→6.5
@@ -46,17 +46,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 25 · **A10**: 41 · diğer kazananlar: 80
+Sürpriz **G**: 29 · **A10**: 49 · diğer kazananlar: 87
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %84 (21/25) | %78 (32/41) | %55 (44/80) |
-| iç kulvar (start ≤3) | %36 (9/25) | %29 (12/41) | %29 (23/80) |
-| 💰 para girişi | %13 (3/23) | %19 (7/37) | %45 (30/67) |
-| 🤫 AGF sessiz | %43 (10/23) | %35 (13/37) | %12 (8/66) |
-| AGF'li model ilk 3'te | %8 (2/25) | %15 (6/41) | %82 (66/80) |
-| AGF'siz model ilk 3'te | %4 (1/25) | %20 (8/41) | %88 (70/80) |
-| pist yüzeyi değişti | %25 (6/24) | %26 (10/39) | %21 (16/75) |
-| mesafe ≥200 m değişti | %54 (13/24) | %49 (19/39) | %43 (32/75) |
+| jokey değişti | %79 (23/29) | %69 (34/49) | %56 (49/87) |
+| iç kulvar (start ≤3) | %31 (9/29) | %29 (14/49) | %29 (25/87) |
+| 💰 para girişi | %14 (4/28) | %20 (9/45) | %46 (34/74) |
+| 🤫 AGF sessiz | %43 (12/28) | %33 (15/45) | %12 (9/73) |
+| AGF'li model ilk 3'te | %7 (2/29) | %18 (9/49) | %83 (72/87) |
+| AGF'siz model ilk 3'te | %3 (1/29) | %18 (9/49) | %87 (76/87) |
+| pist yüzeyi değişti | %29 (8/28) | %29 (13/45) | %22 (18/82) |
+| mesafe ≥200 m değişti | %50 (14/28) | %47 (21/45) | %44 (36/82) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
