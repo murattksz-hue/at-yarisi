@@ -1,6 +1,6 @@
 # Sürpriz kazananlar — 2026-11-28
 
-Kayıtlı kazanan: 9 · sürpriz (herhangi bir tanım): 6. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 15 · sürpriz (herhangi bir tanım): 9. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
@@ -36,6 +36,14 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-08 · 3. bitti (9 at, ganyan 29,80) · jokey değişti 1 · mesafe 0 m · pist değişti 0
 - **Olası notlar:** jokey değişti ; AGF yükseldi 7.0→12.8 (para girişi?) ; AGF'siz model daha üstte (2. / AGF'li 4.)
 
+## Adana 8. koşu — MY SON NADİR  `G+A10+AS10+A5`
+
+- Handikap 15 · 1900 m · Kum · 12 koşan · kesin ganyan **14.95** (ganyan sırası 7)
+- AGF sabah 4.56 (8.) → son 4.66 (7.) · ganyan −60 dk 12.1 → −30 dk 13.35 → son 10.75
+- Model sırası: AGF'li 7. (%5) · AGF'siz 8. · HP sırası 11. · start 5 · KGS 11
+- Önceki koşu: 2026-11-17 · 10. bitti (13 at, ganyan 6,95) · jokey değişti 1 · mesafe 700 m · pist değişti 1
+- **Olası notlar:** jokey değişti ; mesafe +700 m ; pist yüzeyi değişti
+
 ## İstanbul 1. koşu — GÜZEL ZEHRA  `G+A10+AS10+A5`
 
 - ŞARTLI 5 · 1400 m · Sentetik · 9 koşan · kesin ganyan **19.8** (ganyan sırası 9)
@@ -52,19 +60,35 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: ilk koşu/kayıt yok · . bitti ( at, ganyan ) · jokey değişti  · mesafe  m · pist değişti 
 - **Olası notlar:** AGF yükseldi 8.7→17.0 (para girişi?) ; AGF'siz model daha üstte (2. / AGF'li 4.)
 
+## İstanbul 5. koşu — RUSH AND ROLL  `A10+AS10`
+
+- ŞARTLI 1 · 1300 m · Sentetik · 11 koşan · kesin ganyan **8.65** (ganyan sırası 4)
+- AGF sabah 8.67 (5.) → son 5.91 (5.) · ganyan −60 dk 12.4 → −30 dk 28.75 → son 16.5
+- Model sırası: AGF'li 3. (%10) · AGF'siz 4. · HP sırası 1. · start 5 · KGS 
+- Önceki koşu: ilk koşu/kayıt yok · . bitti ( at, ganyan ) · jokey değişti  · mesafe  m · pist değişti 
+- **Olası notlar:** AGF düştü 8.7→5.9 ; ganyan son 30 dk'da 28.75→16.5 (💰)
+
+## İstanbul 6. koşu — TOUCH OF THUNDER  `G+A10+AS10+A5`
+
+- KV-9 · 1400 m · Sentetik · 11 koşan · kesin ganyan **11.1** (ganyan sırası 4)
+- AGF sabah 9.33 (5.) → son 4.83 (6.) · ganyan −60 dk 16.8 → −30 dk 14.35 → son 10.2
+- Model sırası: AGF'li 4. (%10) · AGF'siz 4. · HP sırası 9. · start 8 · KGS 15
+- Önceki koşu: 2026-11-13 · 3. bitti (9 at, ganyan 2,90) · jokey değişti 1 · mesafe -100 m · pist değişti 1
+- **Olası notlar:** jokey değişti ; pist yüzeyi değişti ; AGF düştü 9.3→4.8 ; ganyan son 30 dk'da 14.35→10.2 (💰)
+
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 27 · **A10**: 45 · diğer kazananlar: 84
+Sürpriz **G**: 29 · **A10**: 48 · diğer kazananlar: 87
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %78 (21/27) | %71 (32/45) | %57 (48/84) |
-| iç kulvar (start ≤3) | %33 (9/27) | %31 (14/45) | %29 (24/84) |
-| 💰 para girişi | %12 (3/26) | %17 (7/41) | %44 (31/71) |
-| 🤫 AGF sessiz | %46 (12/26) | %37 (15/41) | %13 (9/70) |
-| AGF'li model ilk 3'te | %7 (2/27) | %16 (7/45) | %83 (70/84) |
-| AGF'siz model ilk 3'te | %4 (1/27) | %20 (9/45) | %87 (73/84) |
-| pist yüzeyi değişti | %23 (6/26) | %26 (11/43) | %22 (17/79) |
-| mesafe ≥200 m değişti | %50 (13/26) | %47 (20/43) | %43 (34/79) |
+| jokey değişti | %79 (23/29) | %71 (34/48) | %56 (49/87) |
+| iç kulvar (start ≤3) | %31 (9/29) | %29 (14/48) | %29 (25/87) |
+| 💰 para girişi | %14 (4/28) | %20 (9/44) | %46 (34/74) |
+| 🤫 AGF sessiz | %43 (12/28) | %34 (15/44) | %12 (9/73) |
+| AGF'li model ilk 3'te | %7 (2/29) | %17 (8/48) | %83 (72/87) |
+| AGF'siz model ilk 3'te | %3 (1/29) | %19 (9/48) | %87 (76/87) |
+| pist yüzeyi değişti | %29 (8/28) | %29 (13/45) | %22 (18/82) |
+| mesafe ≥200 m değişti | %50 (14/28) | %47 (21/45) | %44 (36/82) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

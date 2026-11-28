@@ -43,7 +43,7 @@ for hip in HIPS:
     if not fs: continue
     t=open(fs[-1],encoding='utf-8-sig').read().splitlines();race=None;R={};H={}
     for l in t:
-        m=re.match(r'(\d+)\. Kosu\s*:\s*([\d.]+);(.*)',l)
+        m=re.match(r'(\d+)\. Kosu\s*:\s*(?:[^;]*?\s)?(\d{1,2}\.\d{2});(.*)',l)
         if m: race=int(m.group(1));R[race]=[];H[race]=(m.group(2),m.group(3));continue
         c=l.split(';')
         if race and c[0].isdigit() and len(c)>11:

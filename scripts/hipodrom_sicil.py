@@ -30,6 +30,18 @@ try:
 except Exception: _TT={}; _BT={}; _AT={}
 JS={}; JM={}   # JM: hip -> ad -> {'bugun':[start,gal,ilk3] (bugünkü mesafe ±200 m, her hipodrom), 'uzun':[...] (>=1900 m), 'kisa':[...] (<=1500 m)}
 import re
+def _prog_mesafe(hip):   # v9 'baslik' adlı koşularda (ör. TULGA YÜZATLI KOŞUSU) mesafeden önce kesilebiliyor; program CSV'sinden yedek
+    out={}
+    fs=sorted(glob.glob(os.path.join(K,'veri','agf_kayit',GUN,f'{hip}_[0-9][0-9][0-9][0-9]UTC.csv')))
+    try: satir=open(fs[-1],encoding='utf-8-sig').read().splitlines() if fs else []
+    except Exception: satir=[]
+    for l in satir:
+        m=re.match(r'(\d+)\. Kosu\s*:',l)
+        if m:
+            ms=re.search(r'(\d{3,4})\s*m\b',l)
+            if ms: out[m.group(1)]=int(ms.group(1))
+    return out
+_PM={h:_prog_mesafe(h) for h in hiplar}
 L=[f'# Hipodrom sicili — {GUN}','','Her atın bu hipodromdaki geçmişi (start / galibiyet / ilk 3). Kaynak at_gecmisi 2020+, ad eşleşmesi. Aynı adlı farklı at olabilir. Yorum değil kayıt.','']
 for hip,J in hiplar.items():
     L+=[f'## {hip}','']
@@ -38,7 +50,7 @@ for hip,J in hiplar.items():
         L+=[f"### {r['kosu']}. koşu — {baslik}",'','| At | Bu hip. start | Galibiyet | İlk 3 | Oran | Son bu hipodromda | Bu hipodromda en iyi mesafe | Bugünkü mesafe ±200 m (start/gal/ilk3) | Uzun ≥1900 m | Kısa ≤1500 m |','|---|---|---|---|---|---|---|---|---|---|']
         for a in r['atlar']:
             ad=a['ad'].strip(); h=[x for x in H.get(ad,[]) if x[1]==hip]; h.sort()
-            _m=re.search(r'(\d{3,4})\s*m\b',r.get('baslik','')); _md=int(_m.group(1)) if _m else None; _all=H.get(ad,[])
+            _m=re.search(r'(\d{3,4})\s*m\b',r.get('baslik','')); _md=int(_m.group(1)) if _m else _PM.get(hip,{}).get(str(r['kosu'])); _all=H.get(ad,[])
             _st=lambda L:[sum(1 for x in L if x[4]),sum(1 for x in L if x[4]==1),sum(1 for x in L if x[4] and x[4]<=3)]
             _t=_TT.get(ad,{}); JM.setdefault(hip,{}).setdefault(ad,{}).update({'tip':_t.get('tip'),'baba':_t.get('baba'),'baba_tip':_BT.get(_t.get('baba')),'annebaba':_t.get('annebaba'),'annebaba_tip':_AT.get(_t.get('annebaba')),'mesafe':_md,'bugun':_st([x for x in _all if _md and abs(int(x[2] or 0)-_md)<=200]),'uzun':_st([x for x in _all if int(x[2] or 0)>=1900]),'kisa':_st([x for x in _all if int(x[2] or 0)<=1500])})
             n=len(h); w=sum(1 for x in h if x[4]==1); t=sum(1 for x in h if x[4] and x[4]<=3)
@@ -60,7 +72,7 @@ def _prog(hip):
     try: satir=open(fn,encoding='utf-8-sig').read().splitlines()
     except Exception: return out
     for l in satir:
-        m=re.match(r'(\d+)\. Kosu\s*:\s*([\d.]+);(.*)',l)
+        m=re.match(r'(\d+)\. Kosu\s*:\s*(?:[^;]*?\s)?(\d{1,2}\.\d{2});(.*)',l)
         if m:
             race=m.group(1); pz=re.search(r';\s*(Kum|Çim|Sentetik)\s*;',l); ms=re.search(r'(\d{3,4})\s*m\b',l)
             out[race]={'zemin':pz.group(1) if pz else None,'mesafe':int(ms.group(1)) if ms else None,'tur':_temiz(m.group(3).split(';')[0]),'ikramiye':None,'atlar':{}}; continue

@@ -132,7 +132,9 @@ def _st(L): return len(L),sum(1 for x in L if x==1)
 def _ms(ad,p):
     d=_MJ.get(ad)
     if not d: return 1.0
-    yak,uz,ks=d.get('bugun') or [0,0,0],d.get('uzun') or [0,0,0],d.get('kisa') or [0,0,0]; m=d.get('mesafe') or 0; x=1.0
+    yak,uz,ks=d.get('bugun') or [0,0,0],d.get('uzun') or [0,0,0],d.get('kisa') or [0,0,0]; m=d.get('mesafe') or 0
+    if not m: return 1.0   # bugünkü mesafe bilinmiyorsa (program satırı okunamadı) 'hiç koşmamış' sayma
+    x=1.0
     if yak[0]>=3 and yak[1]/yak[0]>=.30: x=1.06
     elif yak[0]>=3 and yak[2]/yak[0]>=.50: x=1.04
     if p<.10:

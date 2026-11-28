@@ -49,7 +49,7 @@ for hip in('Bursa','İzmir'):
     f=sorted(glob.glob(D+'veri/agf_kayit/'+GUN+f'/{hip}_[0-9][0-9][0-9][0-9]UTC.csv'))[-1]
     t=open(f,encoding='utf-8-sig').read().splitlines();race=None;R={};H={}
     for l in t:
-        mm=re.match(r'(\d+)\. Kosu\s*:\s*([\d.]+);(.*)',l)
+        mm=re.match(r'(\d+)\. Kosu\s*:\s*(?:[^;]*?\s)?(\d{1,2}\.\d{2});(.*)',l)
         if mm: race=int(mm.group(1));R[race]=[];H[race]=(mm.group(2),mm.group(3));continue
         c=l.split(';')
         if race and c[0].isdigit() and len(c)>10:
