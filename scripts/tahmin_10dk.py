@@ -147,7 +147,21 @@ def _ap(ad):
     if a.get('apranti') and hand and sp>=8 and kr<=3: return .85
     if a.get('apranti') and hand: return .94
     return 1.0
-_MS=np.array([_ms(a,float(pm[i])) for i,a in enumerate(atlar)]); _AP=np.array([_ap(a) for a in atlar]); pc=pc*_MS*_AP; pc=pc/pc.sum()
+# jokey çarpanı (JK, 28.11, kullanıcı onayı "ekle test et"): jokeyin o güne kadarki genel A/E'si (>=200 biniş) >=1,10 ×1,08, <=0,90 ×0,90 (birlesik_carpan_testi.py: tek başına +2,89 ± 0,29, iki yarıda da pozitif). Jokey adı program kısaltmasından 'SOYAD|İLKHARF' anahtarıyla eşlenir (jokey_ae.py); son 1 yılda tek tam ad yoksa ya da tablo yoksa çarpan 1.
+try: _JT=json.load(open(os.path.join(K,'veri','jokey_ae','jokey_ae.json'),encoding='utf-8'))
+except Exception: _JT={'jokeyler':{},'anahtar':{}}
+def _jk(ad):
+    jk=((_AJ.get('atlar') or {}).get(ad) or {}).get('jokey')
+    if not jk: return 1.0
+    t=re.sub(r'\bAP\b','',jk.upper().replace('.',' ')).split()
+    if not t: return 1.0
+    ns=_JT['anahtar'].get(f'{t[-1]}|{t[0][0]}',[])
+    if len(ns)!=1: return 1.0
+    d=_JT['jokeyler'].get(ns[0])
+    if not d or d['n']<200 or not d.get('ae'): return 1.0
+    return 1.08 if d['ae']>=1.10 else 0.90 if d['ae']<=0.90 else 1.0
+_JK=np.array([_jk(a) for a in atlar])
+_MS=np.array([_ms(a,float(pm[i])) for i,a in enumerate(atlar)]); _AP=np.array([_ap(a) for a in atlar]); pc=pc*_MS*_AP*_JK; pc=pc/pc.sum()
 def kol(p):
     A=yukle(p)
     if not A: return None
@@ -169,7 +183,7 @@ for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
     if str(_k['kosu'])==kno: _b=_k.get('baslik','')
 D['kosular'][anah]={'tip':kosu_tipi.sinif(_b) if _b else None,'hip':hip,'kosu':int(kno),'saat':saat,'olusturma_tr':datetime.datetime.now(TR).isoformat(timespec='seconds'),'goruntu_utc':b,'goruntu_koşuya_dk':once,'piyasa_kaynak':kaynak,
   'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'risk_piyasa':risk_ps,'risk_v2':_v2,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
-  'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':_sic(atlar[i])[3],'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3)} for i in range(len(atlar))]}
+  'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':_sic(atlar[i])[3],'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3),'jokey_carpan':round(float(_JK[i]),3)} for i in range(len(atlar))]}
 json.dump(D,open(yol,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 L=[f'# −10 dk tahminleri — {gun}','','| Koşu | Saat | Liste (BİRLEŞİK_10; açık koşu riskine göre 3/4/5 at) | Risk | Güven | Piyasa favorisi | Görüntü (koşuya dk) |','|---|---|---|---|---|---|---|']
 for k,v in sorted(D['kosular'].items(),key=lambda kv:(kv[1]['saat'],kv[1]['hip'])):
