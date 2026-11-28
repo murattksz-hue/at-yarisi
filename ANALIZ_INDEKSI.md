@@ -74,3 +74,4 @@ Piyasa (kapanış ganyan/AGF) iyi kalibre ve güçlü; hiçbir modelimiz piyasay
 ## 9. Bilinen tuzaklar
 Eşitlikte sıra yok (HP sırası sızıntısı); f-string tek tırnak; Actions CSV'lerine elle yazma çakışması (kullanıcı onayı olmadan yazma); sonuç dosyaları bitiş sırasında dizili; `python3 -I` ile sys.path; konteyner yeniden başlayınca arka plan süreçleri ölür.
 | 28.11 | Birleşik çarpan testi (HS+MS+AP+ZG) | `scripts/birlesik_carpan_testi.py`, `veri/birlesik_carpan_testi.md` | HS+MS+AP iki yarıda da log-kaybı iyileştirir (+2,75 ± 0,38 ×1000), ZG iyileştirmez; tahmin_10dk'ya HS+MS+AP eklendi |
+| 28.11 | Sentetik zemine geçiş (Kum→Sent., Çim→Sent.) | `scripts/sentetik_gecis_testi.py`, `veri/sentetik_gecis_testi.md` | Genel etki yok (A/E 0,95 / 1,04). Çim→Sent. ilk kez >=3 start A/E 1,23 (z +2,7, zayıf), uzun atlarda Kum→Sent. 0,85 (z −2,4); çarpan yok |

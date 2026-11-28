@@ -1093,3 +1093,6 @@ Kullanıcı: mesafeyi çok artıran atlara dikkat, artan/azalan analizi olmalı.
 - Kilo tek başına: önceki testte piyasanın ötesinde bilgi yok, çarpan yok. Apranti çarpanı: handikapta apranti ×0,94; handikap, kilo farkı >=8 kg, en ağır 3 atta apranti ×0,85.
 - Mesafe çarpanı: ±200 m'de >=3 start galibiyet >=%30 ×1,06 (yoksa ilk 3 >=%50 ×1,04); uzun at (piyasa p<%10) o mesafede hiç koşmamış ×0,87, >=3 start hiç galibiyet yok ×0,92; kısa koşuda (<=1500) >=4 kısa start ilk 3 yok ×0,90, kısa sicil iyi ×1,05.
 - `tahmin_10dk.py`'ye eklendi (HS ile birlikte, çıktıda `mesafe_carpan`, `apranti_carpan`). Sahte saatli kopyada İstanbul 3 ile denendi (Prens Lautaro apranti en ağır 3 ×0,85). Canlı veri yoksa çarpan 1.
+
+## 28.11.2026 sentetik zemine geçiş testi (kullanıcı isteği)
+`scripts/sentetik_gecis_testi.py` → `veri/sentetik_gecis_testi.md` (bugünkü pist Sentetik, 41.778 at-koşu, 2022–2026, bölme 2024-07-26). Tüm atlarda: Kum→Sentetik kazanma %7,8, A/E 0,95 (z −1,4); Çim→Sentetik %10,7, A/E 1,04 (z +1,1); Sentetik→Sentetik %11,8, A/E 1,01. Çim→Sentetik, sentetikte ilk kez ve >=3 start: %11,5, A/E 1,23 (z +2,7; yarılar 1,07 / 1,38, 1.466 at). Uzun atlar (p<%10) Kum→Sentetik: A/E 0,85 (z −2,4; yarılar 0,83 / 0,87). Çoklu karşılaştırma, |z|<3 zayıf; çarpan uygulanmadı.
