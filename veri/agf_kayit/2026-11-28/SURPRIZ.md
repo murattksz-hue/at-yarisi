@@ -7,7 +7,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 ## Adana 1. koşu — KARDAHA  `A10+AS10`
 
 - Handikap 16 · 2000 m · Kum · 8 koşan · kesin ganyan **6.9** (ganyan sırası 6)
-- AGF sabah 6.93 (5.) → son 8.76 (6.) · ganyan −60 dk — → −30 dk — → son —
+- AGF sabah 6.93 (5.) → son 8.76 (6.) · ganyan −60 dk 5.35 → −30 dk 6.2 → son 8.45
 - Model sırası: AGF'li 5. (%7) · AGF'siz 3. · HP sırası 3. · start 2 · KGS 13
 - Önceki koşu: 2026-11-15 · 2. bitti (9 at, ganyan 20,80) · jokey değişti 0 · mesafe 800 m · pist değişti 0
 - **Olası notlar:** iç kulvar (start 2) ; mesafe +800 m ; AGF'siz model daha üstte (3. / AGF'li 5.) ; ilk kez bu mesafe
@@ -23,7 +23,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 ## Adana 4. koşu — PIPO DAYI  `A10+AS10`
 
 - SATIŞ 2 · 1400 m · Sentetik · 12 koşan · kesin ganyan **8.5** (ganyan sırası 4)
-- AGF sabah 7.48 (4.) → son 9.78 (4.) · ganyan −60 dk — → −30 dk — → son —
+- AGF sabah 7.48 (4.) → son 9.78 (4.) · ganyan −60 dk 16.1 → −30 dk 8.55 → son 8.15
 - Model sırası: AGF'li 2. (%14) · AGF'siz 7. · HP sırası 8. · start 3 · KGS 11
 - Önceki koşu: 2026-11-17 · 3. bitti (11 at, ganyan 12,65) · jokey değişti 0 · mesafe 100 m · pist değişti 1
 - **Olası notlar:** iç kulvar (start 3) ; pist yüzeyi değişti
@@ -92,8 +92,8 @@ Sürpriz **G**: 29 · **A10**: 49 · diğer kazananlar: 87
 |---|---|---|---|
 | jokey değişti | %79 (23/29) | %69 (34/49) | %56 (49/87) |
 | iç kulvar (start ≤3) | %31 (9/29) | %29 (14/49) | %29 (25/87) |
-| 💰 para girişi | %14 (4/28) | %20 (9/45) | %46 (34/74) |
-| 🤫 AGF sessiz | %43 (12/28) | %33 (15/45) | %12 (9/73) |
+| 💰 para girişi | %14 (4/28) | %19 (9/47) | %46 (34/74) |
+| 🤫 AGF sessiz | %43 (12/28) | %32 (15/47) | %12 (9/73) |
 | AGF'li model ilk 3'te | %7 (2/29) | %18 (9/49) | %83 (72/87) |
 | AGF'siz model ilk 3'te | %3 (1/29) | %18 (9/49) | %87 (76/87) |
 | pist yüzeyi değişti | %29 (8/28) | %29 (13/45) | %22 (18/82) |
