@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 3 | 14:31 | 2. | 4 | 4 | ✓ | ✓ | 0.11 | 4→4 | 4→4 |
 | Adana | 4 | 15:00 | 1. | 5 | 5 | ✓ | ✓ | 0.0 | 1→5 | 5→5 |
 | Adana | 4 | 15:00 | 2. | 5 | 5 | ✓ | ✓ | 0.02 | 5→5 | 5→5 |
+| Adana | 5 | 15:31 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 1→10 | 10→10 |
+| Adana | 5 | 15:31 | 2. | 10 | 10 | ✓ | ✓ | 0.19 | 10→10 | 10→10 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 3. koşu (1. altılı; TJK görüntüsü 14:31, ebayi 14:31): 1 İSKİT ALP KG K TJK %3.76 / ebayi %3.8, 2 BÜYÜK YÜREKLİ KG TJK %9.62 / ebayi %9.69, 3 ÇALIŞTAY KG DB SK TJK %4.53 / ebayi %4.55, 4 SİYAH PENÇE DB SKG SK TJK %23.41 / ebayi %23.33, 5 YEDİKARDEŞLER KG SK TJK %3.8 / ebayi %3.82, 7 ATEŞ AYAZ K DB TJK %18.31 / ebayi %18.32, 8 DELİKANLI POYRAZ KG DB SK TJK %15.36 / ebayi %15.3, 9 FOTOROMAN KG DB SK TJK %2.33 / ebayi %2.32
 - Adana 3. koşu (2. altılı; TJK görüntüsü 14:31, ebayi 14:31): 2 BÜYÜK YÜREKLİ KG TJK %8.48 / ebayi %8.46, 3 ÇALIŞTAY KG DB SK TJK %4.34 / ebayi %4.33, 4 SİYAH PENÇE DB SKG SK TJK %24.52 / ebayi %24.48, 5 YEDİKARDEŞLER KG SK TJK %3.55 / ebayi %3.57, 6 ÇELİKOVİÇ DB SK TJK %20.01 / ebayi %20.12, 7 ATEŞ AYAZ K DB TJK %17.97 / ebayi %17.94, 8 DELİKANLI POYRAZ KG DB SK TJK %15.79 / ebayi %15.76, 9 FOTOROMAN KG DB SK TJK %2.09 / ebayi %2.08
 - Adana 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 BECENE REİS KG DB SK TJK %19.2 / ebayi %19.18, 2 PIPO DAYI SK TJK %10.09 / ebayi %10.07, 3 AŞAN STAR DB SK TJK %9.37 / ebayi %9.38, 4 GREENLIFE SK ÖG TJK %2.25 / ebayi %2.24, 5 LA MUNECA SK TJK %27.07 / ebayi %27.06, 6 MONIQUE DB SKG SK TJK %12.04 / ebayi %12.06, 7 POWER OF LIGHT DB SKG SK TJK %2.16 / ebayi %2.15, 8 VICTORY MARIA DB SKG SK TJK %9.79 / ebayi %9.81, 9 ASYA KIZ K DB TJK %0.38 / ebayi %0.39, 10 QUEEN CANSU KG K DB TJK %0.74 / ebayi %0.73, 11 PAPA CLAS TJK %6.22 / ebayi %6.23
+- Adana 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 SUBE LA MAREA K DB TJK %13.94 / ebayi %14.06, 2 WHITE WRIST KG DB SK GKR TJK %6.23 / ebayi %6.21, 3 BED OF ROSES KG SK TJK %1.02 / ebayi %1.01, 4 BELIEVER KG K DB TJK %13.14 / ebayi %13.2, 5 BITTERSWEET KG K DB TJK %2.8 / ebayi %2.85, 6 CEYHAN SULTANI K DB TJK %0.53 / ebayi %0.54, 7 DEFNE NELE K TJK %24.62 / ebayi %24.58, 9 PRINCESS DİDİ KG K DB TJK %2.07 / ebayi %2.09, 10 ROYAL PRYTANIA DB SK TJK %34.4 / ebayi %34.21
