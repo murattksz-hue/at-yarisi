@@ -1096,3 +1096,7 @@ Kullanıcı: mesafeyi çok artıran atlara dikkat, artan/azalan analizi olmalı.
 
 ## 28.11.2026 sentetik zemine geçiş testi (kullanıcı isteği)
 `scripts/sentetik_gecis_testi.py` → `veri/sentetik_gecis_testi.md` (bugünkü pist Sentetik, 41.778 at-koşu, 2022–2026, bölme 2024-07-26). Tüm atlarda: Kum→Sentetik kazanma %7,8, A/E 0,95 (z −1,4); Çim→Sentetik %10,7, A/E 1,04 (z +1,1); Sentetik→Sentetik %11,8, A/E 1,01. Çim→Sentetik, sentetikte ilk kez ve >=3 start: %11,5, A/E 1,23 (z +2,7; yarılar 1,07 / 1,38, 1.466 at). Uzun atlar (p<%10) Kum→Sentetik: A/E 0,85 (z −2,4; yarılar 0,83 / 0,87). Çoklu karşılaştırma, |z|<3 zayıf; çarpan uygulanmadı.
+
+## 28.11.2026 gözden kaçan kazananlar (İstanbul)
+- **İstanbul 1, Güzel Zehra** (ganyan 19,80, AGF son %4,6; `G+A10+AS10+A5`; 9 at, Şartlı 5 / 3 yaşlı Arap dişi, 1400 m sentetik): −12 dk sistem listesi 4 atlıydı (risk orta), Güzel Zehra 7. sıradaydı (BİRLEŞİK_10 %4, hipodrom sicili 3/0/0 ×0,93). Kısa tipli (1400 ±200 m: 15 start 1 gal 6 ilk üç; kısa sicil 16/2/8), kum sever (13 startta %62 ilk üç) ama sentetikte 2 start ilk üçsüz (14 Ekim 5./13, 21 Kasım 7./15, ikisi Handikap). Sınıf: Handikap 15 → Şartlı 5, HP 51 (alanda 3., +2,9). AGF sabah %10,0 (4.) → son %4,6 (7.). Ganyan −60 dk 27,45 → −30 dk 7,4 → son görüntü 13,15 (kesin 19,80). `surpriz_ayri.csv`: `para` bayrağı 0 (−12 dk analiz listesinde 💰 GİRİŞ görünüyordu, iki ölçü farklı), model sırası AGF'li 7., AGF'siz 7., HP sırası 3. Soy: Oğuzboylu × Ayşeana (anne babası Zigana). Kullanıcı: hepsiyle analiz için sürpriz listesinde tutulacak.
+
