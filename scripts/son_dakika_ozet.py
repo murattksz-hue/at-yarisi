@@ -174,7 +174,7 @@ try:
     else: A.append('| v2 modeli | bu koşu için hesaplanmadı | — |')
     A.append('')
     if _GS and _ti:
-        _gk=[(f"hipodrom: {hip}",f'hip:{hip}'),(f"çeşit: {_ti['irk']} {_ti['aile']}",f"cesit:{_ti['irk']} {_ti['aile']}"),(f"mesafe: {_ti['mesafe_band']}",f"mesafe:{_ti['mesafe_band']}"),(f"at sayısı: {_atb}",f'at:{_atb}'),(f"zemin: {_ti['pist']}",f"zemin:{_ti['pist']}"),(f"kombinasyon: {hip} | {_ti['irk']} {_ti['aile']} | {_atb}",f"kombo:{hip}|{_ti['irk']} {_ti['aile']}|{_atb}")]
+        _gk=[(f"hipodrom: {hip}",f'hip:{hip}'),(f"çeşit: {_ti['irk']} {_ti['aile']}",f"cesit:{_ti['irk']} {_ti['aile']}"),(f"mesafe: {_ti['mesafe_band']}",f"mesafe:{_ti['mesafe_band']}"),(f"at sayısı: {_atb}",f'at:{_atb}'),(f"zemin: {_ti['pist']}",f"zemin:{_ti['pist']}"),(f"yaş grubu: {_ti['yas']}",f"yas:{_ti['yas']}"),(f"çeşit + yaş: {_ti['irk']} {_ti['aile']} {_ti['yas']}",f"cesityas:{_ti['irk']} {_ti['aile']} {_ti['yas']}"),(f"çeşit + at sayısı: {_ti['irk']} {_ti['aile']} / {_atb}",f"cesitat:{_ti['irk']} {_ti['aile']}|{_atb}"),(f"kombinasyon: {hip} / {_ti['irk']} {_ti['aile']} / {_atb}",f"kombo:{hip}|{_ti['irk']} {_ti['aile']}|{_atb}")]
         _gt=[sum(v[i] for k,v in _GS.items() if k.startswith('at:')) for i in range(4)]
         A.append('| Geçmiş segment (2022+) | Koşu | Favori kazandı | Ganyan>=10 kazanan | Kazanan ilk 3 dışı |'); A.append('|---|---|---|---|---|')
         for ad_,key in _gk:

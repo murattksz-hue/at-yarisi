@@ -21,13 +21,14 @@ for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','202[2-6]','*.csv.
         sira=1+sum(1 for x in g if x<g[wi]); fav=min(range(len(rs)),key=lambda i:g[i])==wi
         t=KT.tur(rs[0]['tur'] or ''); aile=KT.aile(t); irk='Arap' if (rs[0]['grup'] or '').strip().endswith('A') else 'İngiliz'
         mb=KT.mesafe_band(rs[0]['mesafe']); a=atb(len(rs)); h=rs[0]['hip']; z=(rs[0]['pist'] or '').strip()
-        for k in (f'hip:{h}',f'cesit:{irk} {aile}',f'mesafe:{mb}',f'at:{a}',f'zemin:{z}',f'kombo:{h}|{irk} {aile}|{a}'):
+        yas=((rs[0]['grup'] or '').strip().rstrip('Aİ') or '?')
+        for k in (f'hip:{h}',f'cesit:{irk} {aile}',f'mesafe:{mb}',f'at:{a}',f'zemin:{z}',f'kombo:{h}|{irk} {aile}|{a}',f'yas:{yas}',f'cesitat:{irk} {aile}|{a}',f'cesityas:{irk} {aile} {yas}'):
             x=S[k]; x[0]+=1; x[1]+=fav; x[2]+=g[wi]>=10; x[3]+=sira>3
 od=os.path.join(K,'veri','kosu_riski'); os.makedirs(od,exist_ok=True)
 J={k:v for k,v in S.items() if v[0]>=50}
 json.dump(J,open(os.path.join(od,'gecmis_segment.json'),'w',encoding='utf-8'),ensure_ascii=False)
 tab=lambda ks:[f'| {k} | {S[k][0]:,} | %{100*S[k][1]/S[k][0]:.0f} | %{100*S[k][2]/S[k][0]:.0f} | %{100*S[k][3]/S[k][0]:.0f} |' for k in ks]
-tum=[k for k in J if not k.startswith('kombo:')]; kombo=[k for k in J if k.startswith('kombo:') and J[k][0]>=150]
+tum=[k for k in J if not k.startswith(('kombo:','cesitat:','cesityas:'))]; kombo=[k for k in J if k.startswith('kombo:') and J[k][0]>=150]
 L=['# Geçmişten öğrenilen koşu riski (segment bazında)','',f'Kaynak at_gecmisi 2022–{SINIR}, ganyan ve tek kazanan tam koşular. Risk ölçüsü: **kazananın piyasa ilk 3 dışından gelmesi** ve **gözden kaçan kazanan (ganyan >=10)**. Genel ortalama bu iki ölçüde yaklaşık %31 ve %14.','',
    '## Tek boyutlu segmentler','','| Segment | Koşu | Favori kazandı | Ganyan>=10 kazanan | İlk 3 dışı kazanan |','|---|---|---|---|---|']+tab(sorted(tum,key=lambda k:-J[k][3]/J[k][0]))
 L+=['','## En riskli kombinasyonlar (hipodrom | ırk çeşit | at sayısı, >=150 koşu)','','| Segment | Koşu | Favori kazandı | Ganyan>=10 kazanan | İlk 3 dışı kazanan |','|---|---|---|---|---|']+tab(sorted(kombo,key=lambda k:-J[k][3]/J[k][0])[:20])

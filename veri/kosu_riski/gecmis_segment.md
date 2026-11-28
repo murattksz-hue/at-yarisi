@@ -9,14 +9,18 @@ Kaynak at_gecmisi 2022–2026-11-28, ganyan ve tek kazanan tam koşular. Risk ö
 | at:15+ at | 1,807 | %26 | %29 | %48 |
 | cesit:Arap Handikap | 4,205 | %28 | %20 | %43 |
 | hip:Şanlıurfa | 2,154 | %29 | %20 | %40 |
+| yas:5+ | 206 | %24 | %15 | %40 |
 | at:12-14 at | 5,602 | %30 | %22 | %40 |
 | hip:Diyarbakır | 540 | %26 | %16 | %40 |
 | hip:Elazığ | 1,978 | %33 | %15 | %35 |
+| yas:4+ | 7,865 | %34 | %16 | %35 |
 | cesit:İngiliz Handikap | 4,818 | %32 | %15 | %34 |
 | cesit:Arap Satış | 359 | %30 | %17 | %34 |
 | at:9-11 at | 10,716 | %34 | %14 | %33 |
 | mesafe:1700-1999 | 5,123 | %33 | %14 | %33 |
 | hip:Bursa | 3,771 | %35 | %14 | %32 |
+| yas:3+ | 4,038 | %34 | %14 | %32 |
+| yas:4 | 3,929 | %34 | %14 | %32 |
 | zemin:Çim | 8,293 | %35 | %15 | %32 |
 | cesit:Arap Maiden (kazanmamışlar) | 3,191 | %35 | %16 | %32 |
 | mesafe:1200-1399 | 8,299 | %35 | %14 | %31 |
@@ -29,6 +33,7 @@ Kaynak at_gecmisi 2022–2026-11-28, ganyan ve tek kazanan tam koşular. Risk ö
 | hip:İstanbul | 5,693 | %37 | %14 | %29 |
 | cesit:İngiliz Grup | 436 | %41 | %16 | %29 |
 | mesafe:2000+ | 5,618 | %36 | %12 | %29 |
+| yas:3 | 10,815 | %36 | %14 | %29 |
 | cesit:Arap Grup | 271 | %43 | %16 | %29 |
 | hip:Ankara | 3,706 | %36 | %13 | %29 |
 | hip:Adana | 3,765 | %37 | %14 | %29 |
@@ -38,6 +43,7 @@ Kaynak at_gecmisi 2022–2026-11-28, ganyan ve tek kazanan tam koşular. Risk ö
 | cesit:Arap KV | 1,292 | %38 | %12 | %27 |
 | hip:Antalya | 1,879 | %40 | %11 | %26 |
 | cesit:İngiliz Diğer | 109 | %40 | %5 | %26 |
+| yas:2 | 3,567 | %40 | %10 | %24 |
 | cesit:İngiliz Şartlı | 5,225 | %40 | %10 | %24 |
 | cesit:İngiliz KV | 1,961 | %40 | %9 | %23 |
 | at:5-8 at | 12,305 | %41 | %8 | %22 |
