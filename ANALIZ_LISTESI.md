@@ -1,6 +1,6 @@
 # Analiz listesi: tüm analizler, tek yerde (birleştirilmiş, 28.11)
 
-Her koşu için `veri/analiz_listesi/<gün>/<hipodrom>_<koşu>.md` dosyası otomatik yazılır (−12 dk, `scripts/son_dakika_ozet.py`): önce mevcut kart (bölüm 0), sonra 15 bölüm. Veri: `veri/hipodrom_sicil/<gün>_analiz.json` (günlük, `hipodrom_sicil.py`), `<gün>_mesafe.json`, `<gün>.json`, program CSV, eBayi görüntüleri. Hiçbir eski analiz silinmedi; aynı olanlar birleştirildi, eksik olanlar eklendi. Testlerin sonuçları ve durumları `ANALIZ_INDEKSI.md`'de.
+Her koşu için `veri/analiz_listesi/<gün>/<hipodrom>_<koşu>.md` dosyası otomatik yazılır (−12 dk, `scripts/son_dakika_ozet.py`): önce mevcut kart (bölüm 0), sonra 16 bölüm. Veri: `veri/hipodrom_sicil/<gün>_analiz.json` (günlük, `hipodrom_sicil.py`), `<gün>_mesafe.json`, `<gün>.json`, program CSV, eBayi görüntüleri. Hiçbir eski analiz silinmedi; aynı olanlar birleştirildi, eksik olanlar eklendi. Testlerin sonuçları ve durumları `ANALIZ_INDEKSI.md`'de.
 
 ## Koşu başına dosyadaki bölümler
 
@@ -23,6 +23,7 @@ Her koşu için `veri/analiz_listesi/<gün>/<hipodrom>_<koşu>.md` dosyası otom
 | 13 | Yaş / cinsiyet, kulvar, KGS, son 6 yarış, takı, antrenör, ekuri | YENİ (eksik olanlar tamamlandı) | |
 | 14 | Form ve sınıf: tabela (son 8 ort. sıra), son koşu, tür değişimi, ilk kez hipodrom / mesafe / zemin | YENİ (eksik olanlar tamamlandı) | |
 | 15 | Baş-başa (h2h) skoru ve BİRLEŞİK % | ESKİ (kartta yoktu, eklendi) | |
+| 16 | Jokey: genel ve bu hipodromda A/E (biniş / gal / A/E, JK çarpanı) | YENİ (28.11, kullanıcı isteği; `veri/jokey_ae/jokey_ae.json`) | |
 
 ## Gün sonu ve ayrı raporlar (silinmedi)
 

@@ -230,6 +230,20 @@ try:
     tablo('13. Atın temel bilgileri','Kulvar testi: iç kulvar (1-3) uzun atlarda göreli A/E 1,05; Bursa çimde iç kulvar A/E 1,10, kumda fark yok (tek seferlik tablo). Yaş-cinsiyet: e/d genç, a/k 4+, g iğdiş.',['Yaş / cinsiyet','Kulvar','KGS (gün)','Son 6 yarış','Takı','Antrenör','Ekuri'],lambda k,v,d:[d.get('yas') or '—',d.get('kulvar') or '—',d.get('kgs') or '—',d.get('son6') or '—',d.get('taki') or '—',d.get('antrenor') or '—','EKURİ' if d.get('ekuri') else '—'])
     tablo('14. Form ve sınıf','Tabela = son 8 koşunun ortalama bitiş sırası (düşük iyi). Test: tabela, sınıf düşüşü, ilk kez hipodrom/mesafe/yüzey piyasa ötesi bilgi vermedi (zayıf/etkisiz).',['Tabela (son 8 ort. sıra)','Son koşu (tarih, hip, sıra/at)','Tür: önceki → bugün','İlk kez (hip / mesafe / zemin)'],lambda k,v,d:[_f(d.get('ort_sira_8')),(f"{d['son']['tarih']} {d['son']['hip']} {d['son']['sira'] or '—'}/{d['son']['kosan']}" if d.get('son') else 'ilk koşu'),f"{d.get('son_tur') or '—'} → {d.get('bugun_tur') or '—'}",', '.join([x for x,t in (('hipodrom',not (_s.get(k) or [0])[0]),('mesafe',not ((_m.get(k) or {}).get('bugun') or [0])[0]),('zemin',str(d.get('zemin_gecis') or '').endswith('İLK KEZ)'))) if t]) or '—'])
     tablo('15. Baş-başa (h2h) skoru','Aynı koşudaki diğer atlara karşı geçmiş karşılaşma skoru (BİRLEŞİK_10 = piyasa + 0,5 x baş-başa). Test: h2h A/E 1,13 lider ama log-kazanç anlamsız.',['Baş-başa skoru','BİRLEŞİK % (sicil çarpanlı)'],lambda k,v,d:[next((a.get('h2h') for a in (R10 or {}).get('atlar',[]) if ak(a['ad'])==k),'—'),fm(PB.get(k))])
+    try: _JT=json.load(open(os.path.join(K,'veri','jokey_ae','jokey_ae.json'),encoding='utf-8'))
+    except Exception: _JT={'jokeyler':{},'anahtar':{},'hipodrom':{}}
+    def _jok16(k,v,d):
+        jk=d.get('jokey')
+        if not jk: return ['—','—','—','—']
+        t=re.sub(r'\bAP\b','',jk.upper().replace('.',' ')).split()
+        ns=_JT.get('anahtar',{}).get(f'{t[-1]}|{t[0][0]}',[]) if t else []
+        if len(ns)!=1: return [jk,'eşleşmedi / belirsiz','—','1']
+        g=_JT['jokeyler'].get(ns[0]); h=(_JT.get('hipodrom',{}).get(ns[0]) or {}).get(hip)
+        gs=f"{g['n']} / {g['w']} / {g['ae']:.2f}" if g and g.get('ae') else '—'
+        hs=f"{h['n']} / {h['w']} / {h['w']/h['e']:.2f}" if h and h['e']>0 else '—'
+        c=1.0 if not g or g['n']<200 or not g.get('ae') else (1.08 if g['ae']>=1.10 else 0.90 if g['ae']<=0.90 else 1.0)
+        return [ns[0],gs,hs,f'{c:g}']
+    tablo('16. Jokey: genel ve bu hipodromda A/E','Test (jokey_hipodrom_testi, birlesik_carpan_testi): jokeyin geçmiş genel A/E\'si piyasanın ötesinde bilgi verir (>=1,10: A/E 1,09; <=0,90: 0,88), hipodromdaki A/E\'nin genel A/E\'den farkı bilgi vermez. Çarpan: genel A/E >=1,10 ×1,08, <=0,90 ×0,90 (>=200 biniş).',['Jokey (tam ad)','Genel biniş / gal / A/E','Bu hipodromda biniş / gal / A/E (>=20)','Çarpan'],_jok16)
     ad_=os.path.join(K,'veri','analiz_listesi',gun); os.makedirs(ad_,exist_ok=True)
     open(os.path.join(ad_,f'{hip}_{kno}.md'),'w',encoding='utf-8').write('\n'.join(A)+'\n')
 except Exception as e: print('analiz listesi eklenemedi:',e,file=sys.stderr)
