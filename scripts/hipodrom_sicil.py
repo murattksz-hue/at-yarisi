@@ -81,7 +81,7 @@ def _prog(hip):
         c=l.split(';')
         if race and c[0].isdigit() and len(c)>11:
             kg=re.match(r'[\d,.]+',c[5]); hp=re.match(r'\d+',c[11])
-            out[race]['atlar'][c[0]]={'jokey':_temiz(c[6]),'kilo':_fl(kg.group(0)) if kg else None,'hp':float(hp.group(0)) if hp else None,'st':c[9],'adham':c[1],'yas':_temiz(c[2]),'antrenor':_temiz(c[8]),'son6':_temiz(c[12]) if len(c)>12 else '','kgs':_temiz(c[13]) if len(c)>13 else ''}
+            out[race]['atlar'][c[0]]={'jokey':_temiz(c[6]),'kilo':_fl(kg.group(0)) if kg else None,'hp':float(hp.group(0)) if hp else None,'st':c[9],'adham':c[1],'yas':_temiz(c[2]),'antrenor':_temiz(c[8]),'sahip':_temiz(c[7]),'son6':_temiz(c[12]) if len(c)>12 else '','kgs':_temiz(c[13]) if len(c)>13 else ''}
     return out
 def _jk_key(n):   # program 'M.UYAR AP' ile sonuç 'MERT UYAR' aynı jokey: soyad + ilk harf
     t=re.sub(r'\bAP\b','',n.upper().replace('.',' ')).split()
@@ -119,7 +119,7 @@ for hip,J in hiplar.items():
                 'son':({'tarih':son[0],'hip':son[1],'mesafe':sm,'zemin':son[3],'sira':son[4],'kosan':son[5],'jokey':onceki_jk,'kilo':son[7],'hp':son[8]} if son else None),
                 'mesafe_degisim':mdeg,'en_uzun_onceki':(max(int(x[2] or 0) for x in _all) if _all else None),'en_kisa_onceki':(min(int(x[2] or 0) for x in _all if x[2]) if _all else None),'onceki_start':len(_all),'jokey':jk,'onceki_jokey':onceki_jk,'jokey_degisti':(None if not jk or not onceki_jk else _jk_key(jk)!=_jk_key(onceki_jk)),
                 'apranti':bool(jk and re.search(r'\bAP\b',jk)),'kilo':kln,'kilo_sira':kl_sira,'kilo_fark_son':(round(kln-son[7],1) if kln and son and son[7] else None),
-                'yas':pg.get('yas'),'kulvar':pg.get('st'),'kgs':pg.get('kgs'),'son6':pg.get('son6'),'antrenor':pg.get('antrenor'),'taki':(_temiz(pg['adham'][len(ad):]) if pg.get('adham','').upper().startswith(ad.upper()) else ''),'ekuri':bool(a.get('ekuri')),'ort_sira_8':(round(sum(x[4] for x in _all[-8:] if x[4])/max(1,sum(1 for x in _all[-8:] if x[4])),1) if any(x[4] for x in _all[-8:]) else None),'son_tur':(son[9] if son and len(son)>9 else None),'bugun_tur':P.get('tur'),'hp':hpn,'hp_sira':hp_sira,'hp_fark_ort':(round(hpn-_ort,1) if hpn and _ort else None),'hp_fark_son':(round(hpn-son[8],1) if hpn and son and son[8] else None)}
+                'yas':pg.get('yas'),'kulvar':pg.get('st'),'kgs':pg.get('kgs'),'son6':pg.get('son6'),'antrenor':pg.get('antrenor'),'sahip':pg.get('sahip'),'taki':(_temiz(pg['adham'][len(ad):]) if pg.get('adham','').upper().startswith(ad.upper()) else ''),'ekuri':bool(a.get('ekuri')),'ort_sira_8':(round(sum(x[4] for x in _all[-8:] if x[4])/max(1,sum(1 for x in _all[-8:] if x[4])),1) if any(x[4] for x in _all[-8:]) else None),'son_tur':(son[9] if son and len(son)>9 else None),'bugun_tur':P.get('tur'),'hp':hpn,'hp_sira':hp_sira,'hp_fark_ort':(round(hpn-_ort,1) if hpn and _ort else None),'hp_fark_son':(round(hpn-son[8],1) if hpn and son and son[8] else None)}
 os.makedirs(os.path.join(K,'veri','hipodrom_sicil'),exist_ok=True)
 json.dump(JS,open(os.path.join(K,'veri','hipodrom_sicil',f'{GUN}.json'),'w',encoding='utf-8'),ensure_ascii=False)
 json.dump(JM,open(os.path.join(K,'veri','hipodrom_sicil',f'{GUN}_mesafe.json'),'w',encoding='utf-8'),ensure_ascii=False)

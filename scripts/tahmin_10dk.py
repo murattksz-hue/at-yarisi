@@ -124,7 +124,7 @@ def _sic(ad):
             if gl/st>=0.30: f=1.08
             if t3/st>=0.5: f=max(f,1.12)
     return st,gl,t3,f
-_SC=np.array([_sic(a)[3] for a in atlar]); pc=pc*_SC; pc=pc/pc.sum()
+_SC=np.array([_sic(a)[3] for a in atlar])   # eski HS çarpanı yalnız karşılaştırma için; 29.11'den itibaren birleşik eğitilmiş ağırlıklar (aşağıda) uygulanır
 # mesafe sicili (MS) ve apranti/handikap ağırlığı (AP) çarpanları (28.11, kullanıcı onayı; birlesik_carpan_testi.py: HS+MS+AP iki yarıda da log-kaybı iyileştirir, zemin geçişi (ZG) iyileştirmez, uygulanmadı). Veri yoksa çarpan 1.
 try: _AJ=(json.load(open(os.path.join(K,'veri','hipodrom_sicil',f'{gun}_analiz.json'),encoding='utf-8')).get(hip,{}) or {}).get(str(kno)) or {}
 except Exception: _AJ={}
@@ -163,7 +163,51 @@ def _jk(ad):
     if not d or d['n']<200 or not d.get('ae'): return 1.0
     return 1.08 if d['ae']>=1.10 else 0.90 if d['ae']<=0.90 else 1.0
 _JK=np.array([_jk(a) for a in atlar])
-_MS=np.array([_ms(a,float(pm[i])) for i,a in enumerate(atlar)]); _AP=np.array([_ap(a) for a in atlar]); pc=pc*_MS*_AP*_JK; pc=pc/pc.sum()
+_MS=np.array([_ms(a,float(pm[i])) for i,a in enumerate(atlar)]); _AP=np.array([_ap(a) for a in atlar])   # eski sabit çarpanlar (karşılaştırma)
+# 29.11 çarpan eğitimi (kullanıcı onayı "ikisi bir"): 17 özellik, ağırlıklar veri/carpan_agirliklar.json 'canli_agirlik' (carpan_egit.py, 2022–2026 tüm veri; sınamada 2025–26: sabit çarpanlar +5,70, eğitilmiş 18 özellik +8,54 ×1000 log-kayıp farkı).
+# Özellik tanımları carpan_egit.py ile aynı. Veri yoksa özellik 0. skor = log(piyasa)+0,5 h2h + sum b x
+try:
+    _CW=json.load(open(os.path.join(K,'veri','carpan_agirliklar.json'),encoding='utf-8'))['canli_agirlik']; _WB=dict(zip(_CW['ozellik'],_CW['b']))
+except Exception: _WB=None
+def _sl(ad,sozluk,n_min,k):
+    d=sozluk.get(ad)
+    return math.log((d['w']+k)/(d['e']+k)) if d and d['n']>=n_min and d['e']+k>0 else 0.0
+def _anah(n):
+    t=re.sub(r'\bAP\b','',(n or '').upper().replace('.',' ')).split()
+    return f'{t[-1]}|{t[0][0]}' if t else None
+def _ozellik(ad,p):
+    f={k:0.0 for k in _WB}
+    st_,gl,t3=_SJ.get(ad,[0,0,0])
+    if st_>=3: f['hs_win30']=float(gl/st_>=.30); f['hs_top50']=float(t3/st_>=.5); f['hs_nowin']=float(gl==0)
+    d=_MJ.get(ad) or {}; m=d.get('mesafe') or 0
+    if m:
+        yak=d.get('bugun') or [0,0,0]; ks=d.get('kisa') or [0,0,0]
+        w30=yak[0]>=3 and yak[1]/yak[0]>=.30; t50=yak[0]>=3 and yak[2]/yak[0]>=.50
+        f['ms_win30']=float(w30); f['ms_top50_only']=float(t50 and not w30); f['ms_nodist_long']=float(p<.10 and yak[0]==0); f['ms_nowin_long']=float(p<.10 and yak[0]>=3 and yak[1]==0)
+        f['ms_kisa_kotu']=float(m<=1500 and ks[0]>=4 and ks[2]==0); f['ms_kisa_iyi']=float(m<=1500 and ks[0]>=3 and ks[2]/ks[0]>=.5)
+    g=_AJ.get('grup') or {}; a=(_AJ.get('atlar') or {}).get(ad) or {}
+    hand=str(g.get('tur','')).lower().startswith('handikap'); ka=g.get('kilo_aralik') or [0,0]; sp=ka[1]-ka[0]; kr=a.get('kilo_sira') or 99
+    if a.get('apranti') and hand:
+        if sp>=8 and kr<=3: f['ap_agir']=1.0
+        else: f['ap_hand']=1.0
+    ns=_JT['anahtar'].get(_anah(a.get('jokey')),[]) if a.get('jokey') else []
+    if len(ns)==1:
+        dj=_JT['jokeyler'].get(ns[0])
+        if dj and dj.get('ae') and dj['n']>=200: f['jk_hi']=float(dj['ae']>=1.10); f['jk_lo']=float(dj['ae']<=0.90)
+        if dj and dj['n']>=50: f['jk_cont']=math.log((dj['w']+20)/(dj['e']+20))
+    na=_JT.get('antrenor_anahtar',{}).get(_anah(a.get('antrenor')),[]) if a.get('antrenor') else []
+    if len(na)==1: f['ant_cont']=_sl(na[0],_JT.get('antrenorler',{}),50,20)
+    if a.get('sahip'): f['sahip_cont']=_sl((a['sahip'] or '').strip(),_JT.get('sahipler',{}),50,20)
+    f['at_cont']=_sl(ad,_JT.get('atlar',{}),3,0.5)
+    return f
+if _WB:
+    _FE=[_ozellik(a,float(pm[i])) for i,a in enumerate(atlar)]
+    _LW=np.array([sum(_WB[k]*v for k,v in f_.items()) for f_ in _FE])
+    pc=pc*np.exp(_LW); pc=pc/pc.sum()
+    _grp=lambda pre:np.array([math.exp(sum(_WB[k]*v for k,v in f_.items() if k.startswith(pre))) for f_ in _FE])
+    _SC=_grp('hs_'); _MS=_grp('ms_'); _AP=_grp('ap_'); _JK=_grp('jk_'); _ANT=_grp('ant_'); _SAH=_grp('sahip_'); _AT=_grp('at_')
+else:
+    _SC=np.array([_sic(a)[3] for a in atlar]); pc=pc*_SC*_MS*_AP*_JK; pc=pc/pc.sum(); _ANT=_SAH=_AT=np.ones(len(atlar))
 def kol(p):
     A=yukle(p)
     if not A: return None
@@ -185,7 +229,7 @@ for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
     if str(_k['kosu'])==kno: _b=_k.get('baslik','')
 D['kosular'][anah]={'tip':kosu_tipi.sinif(_b) if _b else None,'hip':hip,'kosu':int(kno),'saat':saat,'olusturma_tr':datetime.datetime.now(TR).isoformat(timespec='seconds'),'goruntu_utc':b,'goruntu_koşuya_dk':once,'piyasa_kaynak':kaynak,
   'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'risk_piyasa':risk_ps,'risk_v2':_v2,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
-  'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':_sic(atlar[i])[3],'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3),'jokey_carpan':round(float(_JK[i]),3)} for i in range(len(atlar))]}
+  'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':round(float(_SC[i]),3),'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3),'jokey_carpan':round(float(_JK[i]),3),'antrenor_carpan':round(float(_ANT[i]),3),'sahip_carpan':round(float(_SAH[i]),3),'at_carpan':round(float(_AT[i]),3)} for i in range(len(atlar))]}
 json.dump(D,open(yol,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 L=[f'# −10 dk tahminleri — {gun}','','| Koşu | Saat | Liste (BİRLEŞİK_10; açık koşu riskine göre 3/4/5 at) | Risk | Güven | Piyasa favorisi | Görüntü (koşuya dk) |','|---|---|---|---|---|---|---|']
 for k,v in sorted(D['kosular'].items(),key=lambda kv:(kv[1]['saat'],kv[1]['hip'])):

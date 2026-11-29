@@ -16,12 +16,17 @@ for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','*','*.csv.gz'))):
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(fn),encoding='utf-8')):
         if r['tarih']<SINIR: R[(r['tarih'],r['hip'],r['kosu'])].append(r)
 T={}; SON={}; AKT=collections.Counter(); TH={}
+TT={}; SS={}; AA={}; AKT_T=collections.Counter()   # antrenör, sahip, at: n,w,e (28-29.11 çarpan eğitimi: ant_cont, sahip_cont, at_cont)
 BIR_YIL=(datetime.date.fromisoformat(SINIR)-datetime.timedelta(days=365)).isoformat()
 for key,rs in R.items():
     g=[f(r['ganyan']) for r in rs]
     if len(rs)<5 or any(x is None or x<=1 for x in g) or sum(r['sonuc'].strip()=='1' for r in rs)!=1: continue
     sv=sum(1/x for x in g)
     for r,x in zip(rs,g):
+        w1=(r['sonuc'].strip()=='1'); e1=(1/x)/sv
+        for tab,nm in ((TT,(r.get('antrenor') or '').strip()),(SS,(r.get('sahip') or '').strip()),(AA,(r.get('at') or '').strip())):
+            if nm: a=tab.setdefault(nm,[0,0,0.0]); a[0]+=1; a[1]+=w1; a[2]+=e1
+        if key[0]>=(datetime.date.fromisoformat(SINIR)-datetime.timedelta(days=365)).isoformat() and (r.get('antrenor') or '').strip(): AKT_T[(r.get('antrenor') or '').strip()]+=1
         j=(r['jokey'] or '').strip()
         if not anahtar(j): continue
         a=T.setdefault(j,[0,0,0.0]); a[0]+=1; a[1]+=(r['sonuc'].strip()=='1'); a[2]+=(1/x)/sv
@@ -35,5 +40,11 @@ od=os.path.join(K,'veri','jokey_ae'); os.makedirs(od,exist_ok=True)
 HP={}
 for (j,hp),a in TH.items():
     if j in J and a[0]>=20: HP.setdefault(j,{})[hp]={'n':a[0],'w':a[1],'e':round(a[2],3)}
-json.dump({'sinir':SINIR,'jokeyler':J,'anahtar':AN,'hipodrom':HP},open(os.path.join(od,'jokey_ae.json'),'w',encoding='utf-8'),ensure_ascii=False)
-print(f'jokey_ae: {len(J)} jokey, son 1 yılda aktif anahtar {len(AN)}, belirsiz anahtar {sum(1 for v in AN.values() if len(v)>1)}, sınır {SINIR}')
+TN={j:{'n':a[0],'w':a[1],'e':round(a[2],3)} for j,a in TT.items() if a[0]>=50}
+SN={j:{'n':a[0],'w':a[1],'e':round(a[2],3)} for j,a in SS.items() if a[0]>=50}
+ATN={j:{'n':a[0],'w':a[1],'e':round(a[2],3)} for j,a in AA.items() if a[0]>=3}
+ANT=collections.defaultdict(list)
+for j,n in AKT_T.items():
+    if n>=10 and anahtar(j): ANT[anahtar(j)].append(j)
+json.dump({'sinir':SINIR,'jokeyler':J,'anahtar':AN,'hipodrom':HP,'antrenorler':TN,'antrenor_anahtar':ANT,'sahipler':SN,'atlar':ATN},open(os.path.join(od,'jokey_ae.json'),'w',encoding='utf-8'),ensure_ascii=False)
+print(f'jokey_ae: {len(J)} jokey, {len(TN)} antrenör, {len(SN)} sahip, {len(ATN)} at, son 1 yılda aktif anahtar {len(AN)}, belirsiz anahtar {sum(1 for v in AN.values() if len(v)>1)}, sınır {SINIR}')

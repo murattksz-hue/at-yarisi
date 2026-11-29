@@ -151,3 +151,9 @@ OUT+=ek
 open(os.path.join(K,'veri','carpan_egit.md'),'w',encoding='utf-8').write('\n'.join(OUT)+'\n')
 json.dump(SON,open(os.path.join(K,'veri','carpan_agirliklar.json'),'w',encoding='utf-8'),ensure_ascii=False)
 print('\n'.join(ek))
+
+# --- canlı kullanım: jokey-at uyumu (katkı yok) çıkarılmış 17 özellik, tüm veriyle (2022–2026) eğitilmiş ağırlıklar
+c17=list(range(17)); b17,se17=fit(np.ones(len(X),bool),c17)
+SON['canli_agirlik']={'ozellik':NAMES[:17],'b':b17.tolist(),'se':se17.tolist(),'egitim':'2022-2026 tüm veri, ridge lam=1','not':'tahmin_10dk.py bu ağırlıkları kullanır: skor = log(piyasa)+0,5*h2h + sum b*x'}
+json.dump(SON,open(os.path.join(K,'veri','carpan_agirliklar.json'),'w',encoding='utf-8'),ensure_ascii=False)
+print('canlı 17 ağırlık yazıldı')
