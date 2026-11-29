@@ -22,8 +22,9 @@ R=collections.defaultdict(list)
 for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','*','*.csv.gz'))):
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(fn),encoding='utf-8')): R[(r['tarih'],r['hip'],r['kosu'])].append(r)
 H=collections.defaultdict(list); HS=collections.defaultdict(lambda:[0,0,0]); JA=collections.defaultdict(lambda:[0,0,0.0])
+TA=collections.defaultdict(lambda:[0,0,0.0]); SA=collections.defaultdict(lambda:[0,0,0.0]); KA=collections.defaultdict(lambda:[0,0,0.0]); JP=collections.defaultdict(lambda:[0,0,0.0])   # antrenör, sahip, at, jokey-at: n,w,e
 def st(L): return (len(L),sum(1 for x in L if x[1]==1),sum(1 for x in L if x[1] and x[1]<=3))
-NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont']
+NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont']
 XS=[];LP=[];Y=[];RID=[];DT=[]
 rid=0
 for key in sorted(R):
@@ -44,12 +45,16 @@ for key in sorted(R):
                float(ap and hand and not (sp>=8 and kr<=3)),float(ap and hand and sp>=8 and kr<=3),
                float(ae is not None and ae>=1.10),float(ae is not None and ae<=0.90),
                math.log((ja[1]+20)/(ja[2]+20)) if ja[0]>=50 else 0.0]
+            ta=TA[(r['antrenor'] or '').strip()]; sa=SA[(r['sahip'] or '').strip()]; ka=KA[r['kod']]; jp=JP[((r['jokey'] or '').strip(),r['kod'])]
+            x+=[math.log((ta[1]+20)/(ta[2]+20)) if ta[0]>=50 else 0.0, math.log((sa[1]+20)/(sa[2]+20)) if sa[0]>=50 else 0.0,
+                math.log((ka[1]+0.5)/(ka[2]+0.5)) if ka[0]>=3 else 0.0, math.log((jp[1]+0.3)/(jp[2]+0.3)) if jp[0]>=3 else 0.0]
             XS.append(x);LP.append(math.log(p));Y.append(float(r['sonuc'].strip()=='1'));RID.append(rid);DT.append(key[0])
         rid+=1
     if gecerli:
         sv2=sum(1/x for x in g)
         for r,x in zip(rs,g):
-            a=JA[(r['jokey'] or '').strip()]; a[0]+=1; a[1]+=(r['sonuc'].strip()=='1'); a[2]+=(1/x)/sv2
+            w1=(r['sonuc'].strip()=='1'); e1=(1/x)/sv2
+            for a in (JA[(r['jokey'] or '').strip()],TA[(r['antrenor'] or '').strip()],SA[(r['sahip'] or '').strip()],KA[r['kod']],JP[((r['jokey'] or '').strip(),r['kod'])]): a[0]+=1; a[1]+=w1; a[2]+=e1
     for r in rs:
         sn=r['sonuc'].strip(); s=int(sn) if sn.isdigit() else None
         H[r['kod']].append((f(r['mesafe']) or 0,s,(r['pist'] or '').strip()))
@@ -99,13 +104,19 @@ SAB=sabit_log()
 base=kayip(te,None,None,sabit=np.zeros(len(X)))
 def fark(L):
     d=base-L; return 1000*d.mean(),1000*d.std(ddof=1)/math.sqrt(len(d))
+ESKI=list(range(14)); YENI=[14,15,16,17]
 modeller=[('Mevcut sabit çarpanlar (HS+MS+AP+JK)',None,None,False,SAB),
- ('Eğitilmiş: bayraklar (jokey bayrağı)',list(range(13)),None,False,None),
- ('Eğitilmiş: bayraklar + sürekli jokey (jk_cont), bayrak yok',list(range(11))+[13],None,False,None),
- ('Eğitilmiş: tüm 14 özellik',list(range(14)),None,False,None),
- ('Eğitilmiş: tüm 14 + piyasa üssü',list(range(14)),None,True,None),
- ('Yalnız jokey (jk_hi, jk_lo, jk_cont)',[11,12,13],None,False,None),
- ('Yalnız jokey bayrakları (jk_hi, jk_lo)',[11,12],None,False,None)]
+ ('Eğitilmiş: eski 14 özellik',ESKI,None,False,None),
+ ('+ antrenör A/E',ESKI+[14],None,False,None),
+ ('+ sahip A/E',ESKI+[15],None,False,None),
+ ('+ antrenör ve sahip A/E',ESKI+[14,15],None,False,None),
+ ('+ atın kendi A/E',ESKI+[16],None,False,None),
+ ('+ jokey-at uyumu',ESKI+[17],None,False,None),
+ ('+ atın kendi A/E ve jokey-at uyumu',ESKI+[16,17],None,False,None),
+ ('Eğitilmiş: tüm 18 özellik',list(range(18)),None,False,None),
+ ('Eğitilmiş: tüm 18 + piyasa üssü',list(range(18)),None,True,None),
+ ('Yalnız yeni 4 özellik (antrenör, sahip, at, jokey-at)',YENI,None,False,None),
+ ('Yalnız jokey (jk_hi, jk_lo, jk_cont)',[11,12,13],None,False,None)]
 OUT=['# Çarpanları birlikte eğitme testi','',f'Eğitim 2022–2024 ({int(tr.sum()):,} at, {len(set(RID[tr])):,} koşu), sınama 2025–2026 ({int(te.sum()):,} at, {len(set(RID[te])):,} koşu). Ölçü: sınamada piyasaya göre kazananın log-kaybı farkı, koşu başına ×1000, ± eşleşmiş SE. Pozitif = piyasadan iyi. Ağırlıklar yalnız eğitim döneminde bulundu (ileri bakış yok).','',
  '| Model | Sınama farkı (×1000) |','|---|---|']
 SON={}
@@ -113,22 +124,22 @@ for ad,cols,_,pu,sab in modeller:
     if sab is not None: L=kayip(te,None,None,sabit=sab); mm,ss=fark(L); OUT.append(f'| {ad} | {mm:+.2f} ± {ss:.2f} |'); continue
     b,se=fit(tr,cols,piyasa_us=pu); L=kayip(te,cols,b,piyasa_us=pu); mm,ss=fark(L); OUT.append(f'| {ad} | {mm:+.2f} ± {ss:.2f} |')
     SON[ad]={'cols':[NAMES[c] for c in cols],'b':b.tolist(),'se':se.tolist(),'piyasa_us':pu}
-b,se=fit(tr,list(range(14)),piyasa_us=False)
-OUT+=['','## Eğitilmiş ağırlıklar (tüm 14 özellik; b = log-çarpan, çarpan = exp(b); eğitim dönemi)','','| Özellik | b | SE | çarpan |','|---|---|---|---|']
+b,se=fit(tr,list(range(18)),piyasa_us=False)
+OUT+=['','## Eğitilmiş ağırlıklar (tüm 18 özellik; b = log-çarpan, çarpan = exp(b); eğitim dönemi)','','| Özellik | b | SE | çarpan |','|---|---|---|---|']
 for n,bb,ss in zip(NAMES,b,se): OUT.append(f'| {n} | {bb:+.3f} | {ss:.3f} | ×{math.exp(bb):.3f} |')
 OUT+=['','Karşılaştırma için mevcut sabit çarpanlar: hs_win30 ×1,08, hs_top50 ×1,12, hs_nowin ×0,93, ms_win30 ×1,06, ms_top50_only ×1,04, ms_nodist_long ×0,87, ms_nowin_long ×0,92, ms_kisa_kotu ×0,90, ms_kisa_iyi ×1,05, ap_hand ×0,94, ap_agir ×0,85, jk_hi ×1,08, jk_lo ×0,90.']
-SON['tum14_agirlik']={'ozellik':NAMES,'b':b.tolist(),'se':se.tolist(),'egitim':'2022-2024'}
+SON['tum18_agirlik']={'ozellik':NAMES,'b':b.tolist(),'se':se.tolist(),'egitim':'2022-2024'}
 open(os.path.join(K,'veri','carpan_egit.md'),'w',encoding='utf-8').write('\n'.join(OUT)+'\n')
 json.dump(SON,open(os.path.join(K,'veri','carpan_agirliklar.json'),'w',encoding='utf-8'),ensure_ascii=False)
 print('\n'.join(OUT))
 
 # --- ek: eğitilmiş ve sabit çarpanlar arasında eşleşmiş fark; sınama döneminin yarıları; tüm veriyle yeniden eğitilmiş ağırlıklar
-colsF=list(range(14)); bF,_=fit(tr,colsF)
+colsF=list(range(18)); bF,_=fit(tr,colsF)
 LF=kayip(te,colsF,bF); LS=kayip(te,None,None,sabit=SAB); LB=kayip(te,None,None,sabit=np.zeros(len(X)))
-d=LS-LF; ek=['','## Eğitilmiş (14 özellik) ile mevcut sabit çarpanlar arasındaki fark (sınama, koşu başına ×1000)','',f'Eğitilmiş − sabit: {1000*d.mean():+.2f} ± {1000*d.std(ddof=1)/math.sqrt(len(d)):.2f} (pozitif = eğitilmiş daha iyi).','']
+d=LS-LF; ek=['','## Eğitilmiş (18 özellik) ile mevcut sabit çarpanlar arasındaki fark (sınama, koşu başına ×1000)','',f'Eğitilmiş − sabit: {1000*d.mean():+.2f} ± {1000*d.std(ddof=1)/math.sqrt(len(d)):.2f} (pozitif = eğitilmiş daha iyi).','']
 dtest=DT[parca(te)[0]][parca(te)[1]]
 orta=sorted(set(dtest))[len(set(dtest))//2]
-ek+=['| Sınama yarısı | Sabit çarpanlar | Eğitilmiş (14) |','|---|---|---|']
+ek+=['| Sınama yarısı | Sabit çarpanlar | Eğitilmiş (18) |','|---|---|---|']
 for ad,sel in (('2025 ve 2026 ilk yarı (<'+orta+')',dtest<orta),('sonraki yarı (>='+orta+')',dtest>=orta)):
     a=1000*(LB-LS)[sel]; c=1000*(LB-LF)[sel]
     ek.append(f'| {ad} | {a.mean():+.2f} ± {a.std(ddof=1)/math.sqrt(len(a)):.2f} | {c.mean():+.2f} ± {c.std(ddof=1)/math.sqrt(len(c)):.2f} |')
