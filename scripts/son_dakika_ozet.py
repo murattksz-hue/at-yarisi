@@ -3,7 +3,7 @@ Girdiler (yalnızca okur): veri/tahminler/<tarih>_<hip>[_agfsiz].json (dondurulm
 veri/tahminler_birlesik/<tarih>.json (varsa BİRLEŞİK). Çıktı: veri/son_dakika/<tarih>/<hip>_<koşu>.md (yeni dosya).
 İçerik: at başına bizim olasılıklar (v9 AGF'li, AGF'siz, varsa BİRLEŞİK), piyasa (şimdi, AGF), sabaha ve −60 dk'ya göre AGF/ganyan değişimi, işaretler; bizim ve piyasanın favorisi farklı mı; para girişi olan atlar.
 İşaretler (YALNIZCA bilgi, test edilmedi): 💰 ganyan −60 dk'ya göre >=%30 düştü (g60/g_şimdi >=1,4), 📈 AGF sabaha göre +%30 ve +3 puan, 📉 AGF sabaha göre −%30 ve −3 puan, ⚖ bizim olasılığımız piyasanın >=1,3 katı (değer adayı; kanıtlanmış değil), 🎯 uzun at (piyasa <%10) + bu mesafede atın geçmişi uyumlu (bantta >=4 koşu, ilk-3 >=%50) + babası bu bantta olumlu (26.11 genişletilmiş veriyle test: A/E ≈0,98, avantaj YOK; yalnızca bilgi)."""
-import os,sys,re,json,glob,datetime,csv
+import os,sys,re,json,glob,datetime,csv,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import kosu_tipi   # -I ile script dizini sys.path'te olmaz
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 gun,hip,kno=sys.argv[1:4]
@@ -241,9 +241,16 @@ try:
         g=_JT['jokeyler'].get(ns[0]); h=(_JT.get('hipodrom',{}).get(ns[0]) or {}).get(hip)
         gs=f"{g['n']} / {g['w']} / {g['ae']:.2f}" if g and g.get('ae') else '—'
         hs=f"{h['n']} / {h['w']} / {h['w']/h['e']:.2f}" if h and h['e']>0 else '—'
-        c=1.0 if not g or g['n']<200 or not g.get('ae') else (1.08 if g['ae']>=1.10 else 0.90 if g['ae']<=0.90 else 1.0)
-        return [ns[0],gs,hs,f'{c:g}']
-    tablo('16. Jokey: genel ve bu hipodromda A/E','Test (jokey_hipodrom_testi, birlesik_carpan_testi): jokeyin geçmiş genel A/E\'si piyasanın ötesinde bilgi verir (>=1,10: A/E 1,09; <=0,90: 0,88), hipodromdaki A/E\'nin genel A/E\'den farkı bilgi vermez. Çarpan: genel A/E >=1,10 ×1,08, <=0,90 ×0,90 (>=200 biniş).',['Jokey (tam ad)','Genel biniş / gal / A/E','Bu hipodromda biniş / gal / A/E (>=20)','Çarpan'],_jok16)
+        try: _WB=dict(zip(*[json.load(open(os.path.join(K,'veri','carpan_agirliklar.json'),encoding='utf-8'))['canli_agirlik'][x] for x in ('ozellik','b')]))
+        except Exception: _WB=None
+        if _WB and g:
+            lg=0.0
+            if g['n']>=200 and g.get('ae'): lg+=_WB['jk_hi']*float(g['ae']>=1.10)+_WB['jk_lo']*float(g['ae']<=0.90)
+            if g['n']>=50 and g.get('e') is not None: lg+=_WB['jk_cont']*math.log((g['w']+20)/(g['e']+20))
+            c=math.exp(lg)
+        else: c=1.0
+        return [ns[0],gs,hs,f'{c:.3f}']
+    tablo('16. Jokey: genel ve bu hipodromda A/E','Test (jokey_hipodrom_testi, birlesik_carpan_testi): jokeyin geçmiş genel A/E\'si piyasanın ötesinde bilgi verir (>=1,10: A/E 1,09; <=0,90: 0,88), hipodromdaki A/E\'nin genel A/E\'den farkı bilgi vermez. Çarpan: eğitilmiş ağırlıklar (veri/carpan_agirliklar.json: jk_hi, jk_lo, jk_cont), antrenör/sahip/at A/E ayrıca uygulanır (tahmin_10dk çıktısında).',['Jokey (tam ad)','Genel biniş / gal / A/E','Bu hipodromda biniş / gal / A/E (>=20)','Çarpan'],_jok16)
     ad_=os.path.join(K,'veri','analiz_listesi',gun); os.makedirs(ad_,exist_ok=True)
     open(os.path.join(ad_,f'{hip}_{kno}.md'),'w',encoding='utf-8').write('\n'.join(A)+'\n')
 except Exception as e: print('analiz listesi eklenemedi:',e,file=sys.stderr)
