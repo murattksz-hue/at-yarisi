@@ -13,6 +13,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Adana | 1 | 16:16 | 1. | 1 | 1 | ✓ | ✓ | 0.11 | 1→1 | 1→1 |
 | İzmir | 1 | 13:31 | 1. | 1 | 1 | ✓ | ✓ | 0.06 | 1→1 | 1→1 |
 | İzmir | 2 | 14:00 | 1. | 4 | 4 | ✓ | ✓ | 0.2 | 4→4 | 4→4 |
 | İzmir | 3 | 14:32 | 1. | 7 | 7 | ✓ | ✓ | 0.09 | 9→7 | 9→7 |
@@ -26,6 +27,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 ### Farklı çıkan atlar
 
+- Adana 1. koşu (1. altılı; TJK görüntüsü 16:16, ebayi 16:16): 1 ARKANBERK KG TJK %43.19 / ebayi %43.16, 2 HIZLI ÖZGÜN KG DB SK TJK %12.52 / ebayi %12.63, 3 KRALIN OĞLU KG DB SK TJK %1.17 / ebayi %1.15, 4 ONURKANBİR KG SK TJK %0.84 / ebayi %0.85, 5 YALKINOĞLU KG K DB GKR TJK %1.07 / ebayi %1.11, 8 ÇİRKİN VE GÜZEL KG DB SK TJK %26.54 / ebayi %26.55, 9 GÜLGÜLAY KG SK TJK %2.55 / ebayi %2.51, 10 MISRADA DB SKG SK TJK %8.37 / ebayi %8.33, 11 UYGURKIZI KG SK ÖG TJK %0.94 / ebayi %0.96
+- Adana 1. koşu: ebayi'de eşleşmeyen at: ALINCA KÖYLÜ KG K
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:31, ebayi 13:31): 3 EFSANEVİTAY KG K GKR TJK %14.08 / ebayi %14.02, 4 KANDAŞ KG DB SK TJK %0.82 / ebayi %0.81, 5 KINIK KG K TJK %14.94 / ebayi %15.0, 6 KÖPRÜCEK KG SK TJK %2.54 / ebayi %2.53, 7 MRS MALİBU KG K TJK %6.23 / ebayi %6.24, 8 PRENSES SUDE KG DB SK TJK %0.39 / ebayi %0.4, 9 VAHŞİ GÜZEL KG DB SK TJK %0.99 / ebayi %0.98, 10 YURTHİSAR KG DB SK GKR TJK %0.92 / ebayi %0.91
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 FASTEST ÇINAR K DB TJK %9.25 / ebayi %9.26, 2 DREAM FOR VICTORY DB SKG SK TJK %20.97 / ebayi %20.95, 3 GRAY EMPRESS DB SKG SK TJK %7.66 / ebayi %7.69, 4 LOVE WAY DB SK TJK %42.19 / ebayi %41.99, 5 RAMONA KG DB SKG SK TJK %10.35 / ebayi %10.4, 6 TOROS GÜZELİ KG DB SK TJK %0.49 / ebayi %0.5, 7 SAVE YOUR TEARS SK TJK %0.67 / ebayi %0.73, 8 STORM BELLE KG K TJK %7.09 / ebayi %7.12, 9 MYSTIC STRIKE KG DB SK GKR TJK %1.33 / ebayi %1.36
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 AFŞINTAY KG TJK %13.88 / ebayi %13.79, 2 SERTTAYKUT KG DB SK TJK %12.0 / ebayi %11.93, 3 DEMİRNAL KG DB SK TJK %9.62 / ebayi %9.64, 4 KUZEYHAN KG DB SK TJK %4.79 / ebayi %4.84, 5 İLBERK HAN KG DB SK TJK %8.48 / ebayi %8.51, 6 MERTCAN TAY KG DB SK TJK %11.07 / ebayi %11.08, 7 ŞİRO ÇAYI KG K DB TJK %15.46 / ebayi %15.48, 8 BABA ÇAKMAK KG DB TJK %6.83 / ebayi %6.89, 9 AĞAM URFALI KG K DB GKR TJK %15.42 / ebayi %15.39, 10 YOL GEZER KG DB TJK %1.79 / ebayi %1.77
