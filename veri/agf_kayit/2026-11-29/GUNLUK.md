@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:32 | 2. | 1 | 1 | ✓ | ✓ | 0.04 | 9→1 | 9→1 |
 | İzmir | 4 | 15:01 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 5→10 | 5→10 |
 | İzmir | 4 | 15:01 | 2. | 10 | 10 | ✓ | ✓ | 0.03 | 4→10 | 4→10 |
+| İzmir | 5 | 15:30 | 1. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
+| İzmir | 5 | 15:30 | 2. | 7 | 7 | ✓ | ✓ | 0.05 | 7→7 | 7→7 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 AFŞINTAY KG TJK %13.88 / ebayi %13.79, 2 SERTTAYKUT KG DB SK TJK %12.0 / ebayi %11.93, 3 DEMİRNAL KG DB SK TJK %9.62 / ebayi %9.64, 4 KUZEYHAN KG DB SK TJK %4.79 / ebayi %4.84, 5 İLBERK HAN KG DB SK TJK %8.48 / ebayi %8.51, 6 MERTCAN TAY KG DB SK TJK %11.07 / ebayi %11.08, 7 ŞİRO ÇAYI KG K DB TJK %15.46 / ebayi %15.48, 8 BABA ÇAKMAK KG DB TJK %6.83 / ebayi %6.89, 9 AĞAM URFALI KG K DB GKR TJK %15.42 / ebayi %15.39, 10 YOL GEZER KG DB TJK %1.79 / ebayi %1.77
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 AFŞINTAY KG TJK %15.79 / ebayi %15.76, 2 SERTTAYKUT KG DB SK TJK %12.54 / ebayi %12.52, 3 DEMİRNAL KG DB SK TJK %9.79 / ebayi %9.8, 5 İLBERK HAN KG DB SK TJK %7.91 / ebayi %7.94, 7 ŞİRO ÇAYI KG K DB TJK %14.76 / ebayi %14.73, 8 BABA ÇAKMAK KG DB TJK %6.2 / ebayi %6.24, 9 AĞAM URFALI KG K DB GKR TJK %15.63 / ebayi %15.61, 10 YOL GEZER KG DB TJK %1.5 / ebayi %1.52, 11 SARMAN RÜZGARI KG SK TJK %0.63 / ebayi %0.62
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 KONÇİÇEK KG TJK %2.03 / ebayi %2.02, 4 GÜMÜŞSU KG DB SK TJK %17.87 / ebayi %17.86, 5 KOLAYSA YAKALA KG SK TJK %12.43 / ebayi %12.41, 7 YAZIRBEYİ KG SK TJK %0.43 / ebayi %0.44, 8 DEMİR AĞABEY KG K TJK %7.21 / ebayi %7.2, 9 FAHRİ BABA KG K DB TJK %3.41 / ebayi %3.44, 10 HÜRKAL KG DB SK TJK %36.87 / ebayi %36.88, 11 TURGUL HAN KG K DB SK TJK %2.64 / ebayi %2.65
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 2 KAYAFATİH KG DB SK GKR TJK %2.7 / ebayi %2.71, 3 RÜZGARDAHAN KG SK TJK %5.53 / ebayi %5.54, 5 TAŞKENT KG DB TJK %13.55 / ebayi %13.56, 7 BEYAZIŞIK KG SK TJK %44.37 / ebayi %44.32, 8 CEVAHİRKAN KG SK TJK %4.16 / ebayi %4.19, 9 DEMON HUNTER KG DB SK TJK %2.63 / ebayi %2.62, 10 TAHSİN SEFA KG K DB TJK %14.86 / ebayi %14.89, 11 GÖZPINARI DB SKG SK TJK %6.97 / ebayi %6.95
