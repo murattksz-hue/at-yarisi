@@ -164,6 +164,8 @@ try:
     _fav=max([x for x in piyasa.values() if x is not None] or [0])
     _bs=next((k.get('baslik','') for k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []) if str(k['kosu'])==str(kno)),'')
     _ti=kosu_tipi.sinif(_bs) if _bs else None; _nat=len(N)
+    if _son_r=='düşük' and _nat>=9: _kk=4   # dinamik liste uzunluğu (tahmin_10dk ile aynı)
+    if _son_r=='yüksek': _kk=7 if _nat>=15 else 6 if _nat>=12 else 5
     _atb='5-8 at' if _nat<=8 else '9-11 at' if _nat<=11 else '12-14 at' if _nat<=14 else '15+ at'
     A.extend(['## Koşu riski (geçmiş koşulardan öğrenilen; iki ölçüden riskli olanı alınır)',''])
     A.append(f"**Sonuç: {_son_r.upper()} risk, liste {_kk} at.** Tek at izni: " + ('VAR (düşük risk ve favori >=%50)' if (_son_r=='düşük' and _fav>=0.5) else f"YOK (favori %{100*_fav:.0f}; tek at yalnızca düşük risk ve favori >=%50)")+'.')

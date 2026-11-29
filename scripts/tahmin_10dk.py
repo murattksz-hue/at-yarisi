@@ -237,7 +237,11 @@ p_sur=float(pm[pm<0.10].sum()); risk_ps='yüksek' if p_sur>0.31 else 'orta' if p
 # 28.11 kullanıcı kuralı: iki ölçüden RİSKLİ olanı al (piyasa ölçüsü + v2 modeli `veri/kosu_riski/<gün>.json`); v2 yoksa yalnızca piyasa ölçüsü
 try: _v2=(json.load(open(os.path.join(K,'veri','kosu_riski',f'{gun}.json'),encoding='utf-8')).get(f'{hip}|{kno}') or {}).get('sinif_v2')
 except Exception: _v2=None
-_SR={'düşük':0,'orta':1,'yüksek':2}; risk=max([x for x in (risk_ps,_v2) if x],key=lambda x:_SR[x]); KL={'düşük':3,'orta':4,'yüksek':5}[risk]; KL=min(KL,len(atlar))
+_SR={'düşük':0,'orta':1,'yüksek':2}; risk=max([x for x in (risk_ps,_v2) if x],key=lambda x:_SR[x]); KL={'düşük':3,'orta':4,'yüksek':5}[risk]
+# 29.11 dinamik liste uzunluğu (kullanıcı onayı, egitim_4_8.py bölüm 6: %80 kapsama hedefi): düşük riskte 9+ at 4; yüksek riskte 12–14 at 6, 15+ at 7
+if risk=='düşük' and len(atlar)>=9: KL=4
+if risk=='yüksek': KL=7 if len(atlar)>=15 else 6 if len(atlar)>=12 else 5
+KL=min(KL,len(atlar))
 _b=''
 for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
     if str(_k['kosu'])==kno: _b=_k.get('baslik','')
