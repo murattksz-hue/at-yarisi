@@ -23,9 +23,10 @@ for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','*','*.csv.gz'))):
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(fn),encoding='utf-8')): R[(r['tarih'],r['hip'],r['kosu'])].append(r)
 H=collections.defaultdict(list); HS=collections.defaultdict(lambda:[0,0,0]); JA=collections.defaultdict(lambda:[0,0,0.0])
 LAST={}   # kod -> son start tarihi (KGS)
+LASTJ={}  # kod -> önceki startındaki jokey (jup)
 TA=collections.defaultdict(lambda:[0,0,0.0]); SA=collections.defaultdict(lambda:[0,0,0.0]); KA=collections.defaultdict(lambda:[0,0,0.0]); JP=collections.defaultdict(lambda:[0,0,0.0])   # antrenör, sahip, at, jokey-at: n,w,e
 def st(L): return (len(L),sum(1 for x in L if x[1]==1),sum(1 for x in L if x[1] and x[1]<=3))
-NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont','hp_z','hp_rank','kilo_fark','kulvar_ic','kulvar_no','kgs_14','kgs_29_60','kgs_61_120','kgs_120p','kgs_ilk']
+NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont','hp_z','hp_rank','kilo_fark','kulvar_ic','kulvar_no','kgs_14','kgs_29_60','kgs_61_120','kgs_120p','kgs_ilk','jup']
 XS=[];LP=[];Y=[];RID=[];DT=[]
 rid=0
 for key in sorted(R):
@@ -53,6 +54,9 @@ for key in sorted(R):
             st_=f(r['start']); kul=float(st_ if st_ else 0); l_=LAST.get(r['kod']); kg=(d0-datetime.date.fromisoformat(l_)).days if l_ else -1
             x+=[((hpl[i]-mu)/10.0 if hpl[i] and mu is not None else 0.0),(sum(1 for v in hpv if v>hpl[i])/len(hpv) if hpl[i] and len(hpv)>2 else 0.5),((kl[i]-max(klv))/5.0 if kl[i] and len(klv)>2 else 0.0),
                 float(0<kul<=3),kul/10.0,float(0<=kg<=14),float(29<=kg<=60),float(61<=kg<=120),float(kg>120),float(kg<0)]
+            oj=LASTJ.get(r['kod']); jn=(r['jokey'] or '').strip(); b_=JA[oj] if oj is not None else None
+            aen=(ja[1]/ja[2]) if ja[0]>=50 and ja[2]>0 else None; aeo=(b_[1]/b_[2]) if b_ and b_[0]>=50 and b_[2]>0 else None
+            x+=[float(max(-1.0,min(1.0,aen-aeo))) if (oj is not None and oj!=jn and aen is not None and aeo is not None) else 0.0]   # jup: yeni jokey genel A/E - önceki jokey genel A/E (jokey değiştiyse)
             XS.append(x);LP.append(math.log(p));Y.append(float(r['sonuc'].strip()=='1'));RID.append(rid);DT.append(key[0])
         rid+=1
     if gecerli:
@@ -63,6 +67,7 @@ for key in sorted(R):
     for r in rs:
         sn=r['sonuc'].strip(); s=int(sn) if sn.isdigit() else None
         LAST[r['kod']]=key[0]
+        LASTJ[r['kod']]=(r['jokey'] or '').strip()
         H[r['kod']].append((f(r['mesafe']) or 0,s,(r['pist'] or '').strip()))
         x=HS[(r['kod'],key[1])]; x[0]+=1; x[1]+=(s==1); x[2]+=bool(s and s<=3)
 X=np.array(XS);LP=np.array(LP);Y=np.array(Y);RID=np.array(RID);DT=np.array(DT)
@@ -121,7 +126,7 @@ modeller=[('Mevcut sabit çarpanlar (HS+MS+AP+JK)',None,None,False,SAB),
  ('+ atın kendi A/E ve jokey-at uyumu',ESKI+[16,17],None,False,None),
  ('Eğitilmiş: tüm 18 özellik',list(range(18)),None,False,None),
  ('Eğitilmiş: tüm 18 + piyasa üssü',list(range(18)),None,True,None),
- ('Canlı seti: jokey-at hariç 27 özellik (+ HP z, HP sırası, kilo farkı, kulvar, KGS)',[i for i in range(28) if i!=17],None,False,None),
+ ('Canlı seti: jokey-at hariç 28 özellik (+ HP z, HP sırası, kilo farkı, kulvar, KGS, jokey yükselişi)',[i for i in range(len(NAMES)) if i!=17],None,False,None),
  ('Yalnız yeni 4 özellik (antrenör, sahip, at, jokey-at)',YENI,None,False,None),
  ('Yalnız jokey (jk_hi, jk_lo, jk_cont)',[11,12,13],None,False,None)]
 OUT=['# Çarpanları birlikte eğitme testi','',f'Eğitim 2022–2024 ({int(tr.sum()):,} at, {len(set(RID[tr])):,} koşu), sınama 2025–2026 ({int(te.sum()):,} at, {len(set(RID[te])):,} koşu). Ölçü: sınamada piyasaya göre kazananın log-kaybı farkı, koşu başına ×1000, ± eşleşmiş SE. Pozitif = piyasadan iyi. Ağırlıklar yalnız eğitim döneminde bulundu (ileri bakış yok).','',

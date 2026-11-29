@@ -195,6 +195,9 @@ def _ozellik(ad,p):
         dj=_JT['jokeyler'].get(ns[0])
         if dj and dj.get('ae') and dj['n']>=200: f['jk_hi']=float(dj['ae']>=1.10); f['jk_lo']=float(dj['ae']<=0.90)
         if dj and dj['n']>=50: f['jk_cont']=math.log((dj['w']+20)/(dj['e']+20))
+    if a.get('jokey_degisti') and a.get('onceki_jokey') and 'jup' in f and len(ns)==1:   # jup: yeni jokey genel A/E - önceki jokey genel A/E (29.11 jokey değişimi testi)
+        dn_=_JT['jokeyler'].get(ns[0]); do_=_JT['jokeyler'].get((a['onceki_jokey'] or '').strip())
+        if dn_ and do_ and dn_['n']>=50 and do_['n']>=50 and dn_.get('ae') and do_.get('ae'): f['jup']=max(-1.0,min(1.0,dn_['ae']-do_['ae']))
     na=_JT.get('antrenor_anahtar',{}).get(_anah(a.get('antrenor')),[]) if a.get('antrenor') else []
     if len(na)==1: f['ant_cont']=_sl(na[0],_JT.get('antrenorler',{}),50,20)
     if a.get('sahip'): f['sahip_cont']=_sl((a['sahip'] or '').strip(),_JT.get('sahipler',{}),50,20)
