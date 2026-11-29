@@ -14,6 +14,7 @@ Eğitim 2022–2024 (176,441 at, 18,809 koşu), sınama 2025–2026 (114,435 at,
 | + atın kendi A/E ve jokey-at uyumu | +7.81 ± 1.08 |
 | Eğitilmiş: tüm 18 özellik | +8.54 ± 1.11 |
 | Eğitilmiş: tüm 18 + piyasa üssü | +8.76 ± 1.14 |
+| Canlı seti: jokey-at hariç 27 özellik (+ HP z, HP sırası, kilo farkı, kulvar, KGS) | +11.69 ± 1.33 |
 | Yalnız yeni 4 özellik (antrenör, sahip, at, jokey-at) | +2.23 ± 0.60 |
 | Yalnız jokey (jk_hi, jk_lo, jk_cont) | +4.85 ± 0.68 |
 

@@ -199,7 +199,21 @@ def _ozellik(ad,p):
     if len(na)==1: f['ant_cont']=_sl(na[0],_JT.get('antrenorler',{}),50,20)
     if a.get('sahip'): f['sahip_cont']=_sl((a['sahip'] or '').strip(),_JT.get('sahipler',{}),50,20)
     f['at_cont']=_sl(ad,_JT.get('atlar',{}),3,0.5)
-    return f
+    # 29.11: v9 tarzı özellikler (HP farkı/sırası, kilo farkı, kulvar) ve KGS grupları (carpan_egit.py ile aynı tanım)
+    at_=(_AJ.get('atlar') or {}).values(); nh=[x for x in at_ if x.get('hp')]; nk=[x for x in at_ if x.get('kilo')]
+    if 'hp_rank' in f: f['hp_rank']=0.5
+    if a.get('hp') and a.get('hp_fark_ort') is not None and len(nh)>2:
+        f['hp_z']=a['hp_fark_ort']/10.0; f['hp_rank']=((a.get('hp_sira') or 1)-1)/len(nh)
+    if a.get('kilo') and ka[1] and len(nk)>2: f['kilo_fark']=(a['kilo']-ka[1])/5.0
+    try: kul=float(a.get('kulvar') or 0)
+    except Exception: kul=0.0
+    f['kulvar_ic']=float(0<kul<=3); f['kulvar_no']=kul/10.0
+    if a.get('onceki_start')==0: f['kgs_ilk']=1.0
+    else:
+        try:
+            kg=int(a.get('kgs')); f['kgs_14']=float(0<=kg<=14); f['kgs_29_60']=float(29<=kg<=60); f['kgs_61_120']=float(61<=kg<=120); f['kgs_120p']=float(kg>120)
+        except Exception: pass
+    return {k:v for k,v in f.items() if k in _WB}
 if _WB:
     _FE=[_ozellik(a,float(pm[i])) for i,a in enumerate(atlar)]
     _LW=np.array([sum(_WB[k]*v for k,v in f_.items()) for f_ in _FE])

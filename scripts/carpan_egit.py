@@ -2,7 +2,7 @@
 Model: koşu içi koşullu logit. skor_i = a*log(p_piyasa_i) + sum_k b_k * x_ik ; kazanan olasılığı = softmax(skor). Özellikler hipodrom sicili (HS), mesafe sicili (MS), apranti (AP), jokey A/E (JK) bayrakları; hepsi koşudan ÖNCEKİ geçmişten (kronolojik, sızıntısız).
 Eğitim 2022-01..2024-12, sınama 2025-01..2026 (ileri bakış yok: ağırlıklar yalnız eğitim döneminden). Karşılaştırma: piyasa, mevcut sabit çarpanlar, eğitilmiş ağırlıklar (bayrak jokey / sürekli jokey / piyasa üssü ile). Ölçü: sınama döneminde kazananın log-kaybı farkı (piyasa - model, x1000, koşu başına, ± SE eşleşmiş).
 Yalnızca okur; yazar veri/carpan_egit.md ve veri/carpan_agirliklar.json."""
-import os,glob,gzip,csv,io,math,collections,re,json
+import os,glob,gzip,csv,io,math,collections,re,json,datetime
 import numpy as np
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def f(v):
@@ -22,9 +22,10 @@ R=collections.defaultdict(list)
 for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','*','*.csv.gz'))):
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(fn),encoding='utf-8')): R[(r['tarih'],r['hip'],r['kosu'])].append(r)
 H=collections.defaultdict(list); HS=collections.defaultdict(lambda:[0,0,0]); JA=collections.defaultdict(lambda:[0,0,0.0])
+LAST={}   # kod -> son start tarihi (KGS)
 TA=collections.defaultdict(lambda:[0,0,0.0]); SA=collections.defaultdict(lambda:[0,0,0.0]); KA=collections.defaultdict(lambda:[0,0,0.0]); JP=collections.defaultdict(lambda:[0,0,0.0])   # antrenör, sahip, at, jokey-at: n,w,e
 def st(L): return (len(L),sum(1 for x in L if x[1]==1),sum(1 for x in L if x[1] and x[1]<=3))
-NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont']
+NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont','hp_z','hp_rank','kilo_fark','kulvar_ic','kulvar_no','kgs_14','kgs_29_60','kgs_61_120','kgs_120p','kgs_ilk']
 XS=[];LP=[];Y=[];RID=[];DT=[]
 rid=0
 for key in sorted(R):
@@ -33,6 +34,7 @@ for key in sorted(R):
     if gecerli and key[0]>='2022-01-01':
         sv=sum(1/x for x in g); m=f(rs[0]['mesafe']) or 0; hand=(rs[0]['tur'] or '').lower().startswith('handikap')
         kl=[f(r['kilo']) or 0 for r in rs]; sp=(max(kl)-min(kl)) if all(kl) else 0
+        hpl=[f(r['hp']) for r in rs]; hpv=[v for v in hpl if v]; mu=np.mean(hpv) if len(hpv)>2 else None; klv=[v for v in kl if v]; d0=datetime.date.fromisoformat(key[0])
         for i,r in enumerate(rs):
             p=(1/g[i])/sv; h=H[r['kod']]; hs=HS[(r['kod'],key[1])]; ja=JA[(r['jokey'] or '').strip()]
             yak=st([v for v in h if abs(v[0]-m)<=200]); ks=st([v for v in h if v[0]<=1500])
@@ -48,6 +50,9 @@ for key in sorted(R):
             ta=TA[(r['antrenor'] or '').strip()]; sa=SA[(r['sahip'] or '').strip()]; ka=KA[r['kod']]; jp=JP[((r['jokey'] or '').strip(),r['kod'])]
             x+=[math.log((ta[1]+20)/(ta[2]+20)) if ta[0]>=50 else 0.0, math.log((sa[1]+20)/(sa[2]+20)) if sa[0]>=50 else 0.0,
                 math.log((ka[1]+0.5)/(ka[2]+0.5)) if ka[0]>=3 else 0.0, math.log((jp[1]+0.3)/(jp[2]+0.3)) if jp[0]>=3 else 0.0]
+            st_=f(r['start']); kul=float(st_ if st_ else 0); l_=LAST.get(r['kod']); kg=(d0-datetime.date.fromisoformat(l_)).days if l_ else -1
+            x+=[((hpl[i]-mu)/10.0 if hpl[i] and mu is not None else 0.0),(sum(1 for v in hpv if v>hpl[i])/len(hpv) if hpl[i] and len(hpv)>2 else 0.5),((kl[i]-max(klv))/5.0 if kl[i] and len(klv)>2 else 0.0),
+                float(0<kul<=3),kul/10.0,float(0<=kg<=14),float(29<=kg<=60),float(61<=kg<=120),float(kg>120),float(kg<0)]
             XS.append(x);LP.append(math.log(p));Y.append(float(r['sonuc'].strip()=='1'));RID.append(rid);DT.append(key[0])
         rid+=1
     if gecerli:
@@ -57,6 +62,7 @@ for key in sorted(R):
             for a in (JA[(r['jokey'] or '').strip()],TA[(r['antrenor'] or '').strip()],SA[(r['sahip'] or '').strip()],KA[r['kod']],JP[((r['jokey'] or '').strip(),r['kod'])]): a[0]+=1; a[1]+=w1; a[2]+=e1
     for r in rs:
         sn=r['sonuc'].strip(); s=int(sn) if sn.isdigit() else None
+        LAST[r['kod']]=key[0]
         H[r['kod']].append((f(r['mesafe']) or 0,s,(r['pist'] or '').strip()))
         x=HS[(r['kod'],key[1])]; x[0]+=1; x[1]+=(s==1); x[2]+=bool(s and s<=3)
 X=np.array(XS);LP=np.array(LP);Y=np.array(Y);RID=np.array(RID);DT=np.array(DT)
@@ -115,6 +121,7 @@ modeller=[('Mevcut sabit çarpanlar (HS+MS+AP+JK)',None,None,False,SAB),
  ('+ atın kendi A/E ve jokey-at uyumu',ESKI+[16,17],None,False,None),
  ('Eğitilmiş: tüm 18 özellik',list(range(18)),None,False,None),
  ('Eğitilmiş: tüm 18 + piyasa üssü',list(range(18)),None,True,None),
+ ('Canlı seti: jokey-at hariç 27 özellik (+ HP z, HP sırası, kilo farkı, kulvar, KGS)',[i for i in range(28) if i!=17],None,False,None),
  ('Yalnız yeni 4 özellik (antrenör, sahip, at, jokey-at)',YENI,None,False,None),
  ('Yalnız jokey (jk_hi, jk_lo, jk_cont)',[11,12,13],None,False,None)]
 OUT=['# Çarpanları birlikte eğitme testi','',f'Eğitim 2022–2024 ({int(tr.sum()):,} at, {len(set(RID[tr])):,} koşu), sınama 2025–2026 ({int(te.sum()):,} at, {len(set(RID[te])):,} koşu). Ölçü: sınamada piyasaya göre kazananın log-kaybı farkı, koşu başına ×1000, ± eşleşmiş SE. Pozitif = piyasadan iyi. Ağırlıklar yalnız eğitim döneminde bulundu (ileri bakış yok).','',
@@ -152,8 +159,8 @@ open(os.path.join(K,'veri','carpan_egit.md'),'w',encoding='utf-8').write('\n'.jo
 json.dump(SON,open(os.path.join(K,'veri','carpan_agirliklar.json'),'w',encoding='utf-8'),ensure_ascii=False)
 print('\n'.join(ek))
 
-# --- canlı kullanım: jokey-at uyumu (katkı yok) çıkarılmış 17 özellik, tüm veriyle (2022–2026) eğitilmiş ağırlıklar
-c17=list(range(17)); b17,se17=fit(np.ones(len(X),bool),c17)
-SON['canli_agirlik']={'ozellik':NAMES[:17],'b':b17.tolist(),'se':se17.tolist(),'egitim':'2022-2026 tüm veri, ridge lam=1','not':'tahmin_10dk.py bu ağırlıkları kullanır: skor = log(piyasa)+0,5*h2h + sum b*x'}
+# --- canlı kullanım: jokey-at uyumu (katkı yok) çıkarılmış 27 özellik, tüm veriyle (2022–2026) eğitilmiş ağırlıklar
+c27=[i for i in range(len(NAMES)) if NAMES[i]!='jokeyat_cont']; b27,se27=fit(np.ones(len(X),bool),c27)
+SON['canli_agirlik']={'ozellik':[NAMES[i] for i in c27],'b':b27.tolist(),'se':se27.tolist(),'egitim':'2022-2026 tüm veri, ridge lam=1','not':'tahmin_10dk.py bu ağırlıkları kullanır: skor = log(piyasa)+0,5*h2h + sum b*x'}
 json.dump(SON,open(os.path.join(K,'veri','carpan_agirliklar.json'),'w',encoding='utf-8'),ensure_ascii=False)
-print('canlı 17 ağırlık yazıldı')
+print('canlı',len(c27),'ağırlık yazıldı')
