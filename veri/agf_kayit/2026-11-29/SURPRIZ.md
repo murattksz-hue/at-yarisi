@@ -1,8 +1,16 @@
 # Sürpriz kazananlar — 2026-11-29
 
-Kayıtlı kazanan: 7 · sürpriz (herhangi bir tanım): 2. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 16 · sürpriz (herhangi bir tanım): 3. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
+
+## Adana 7. koşu — ARKEN TAŞI  `G+A10`
+
+- Handikap 14 · 1800 m · Kum · 10 koşan · kesin ganyan **17.7** (ganyan sırası 6)
+- AGF sabah 15.86 (4.) → son 6.21 (4.) · ganyan −60 dk 8.55 → −30 dk 8.15 → son 6.65
+- Model sırası: AGF'li 4. (%16) · AGF'siz 5. · HP sırası 3. · start 9 · KGS 5
+- Önceki koşu: 2026-11-24 · 7. bitti (11 at, ganyan 12,75) · jokey değişti 1 · mesafe 500 m · pist değişti 0
+- **Olası notlar:** jokey değişti ; mesafe +500 m ; AGF düştü 15.9→6.2 ; ilk kez bu mesafe
 
 ## İzmir 4. koşu — BABA KUNTER  `A10+AS10`
 
@@ -22,17 +30,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 30 · **A10**: 51 · diğer kazananlar: 92
+Sürpriz **G**: 31 · **A10**: 52 · diğer kazananlar: 100
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %80 (24/30) | %71 (36/51) | %58 (53/92) |
-| iç kulvar (start ≤3) | %30 (9/30) | %29 (15/51) | %28 (26/92) |
-| 💰 para girişi | %14 (4/29) | %20 (10/49) | %44 (35/79) |
-| 🤫 AGF sessiz | %41 (12/29) | %31 (15/49) | %12 (9/78) |
-| AGF'li model ilk 3'te | %7 (2/30) | %18 (9/51) | %83 (76/92) |
-| AGF'siz model ilk 3'te | %3 (1/30) | %18 (9/51) | %87 (80/92) |
-| pist yüzeyi değişti | %28 (8/29) | %28 (13/47) | %21 (18/87) |
-| mesafe ≥200 m değişti | %52 (15/29) | %47 (22/47) | %45 (39/87) |
+| jokey değişti | %81 (25/31) | %71 (37/52) | %58 (58/100) |
+| iç kulvar (start ≤3) | %29 (9/31) | %29 (15/52) | %30 (30/100) |
+| 💰 para girişi | %13 (4/30) | %20 (10/50) | %43 (37/87) |
+| 🤫 AGF sessiz | %40 (12/30) | %30 (15/50) | %10 (9/86) |
+| AGF'li model ilk 3'te | %6 (2/31) | %17 (9/52) | %83 (83/100) |
+| AGF'siz model ilk 3'te | %3 (1/31) | %17 (9/52) | %83 (83/100) |
+| pist yüzeyi değişti | %27 (8/30) | %27 (13/48) | %21 (20/95) |
+| mesafe ≥200 m değişti | %53 (16/30) | %48 (23/48) | %44 (42/95) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
