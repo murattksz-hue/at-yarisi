@@ -1119,3 +1119,6 @@ Kullanıcı: risk grubu için at sayısı dışındaki koşu özellikleri de bil
 
 ## 29.11.2026 v2 risk modeli Actions'ta
 `kosu_riski_v2.py` lightgbm ister, `kayit.yml` yalnızca numpy kuruyordu: adım Actions'ta sessizce başarısız oluyor, `veri/kosu_riski/<gün>.json` oluşmuyordu (28.11 dosyaları elle üretilmişti, 29.11 sabahı dosya yoktu, elle üretildi). Düzeltme (kullanıcı onayı): `pip install numpy lightgbm`. İlk gerçek sınama 30.11 sabahı (hipodrom sicili adımı günde bir kez, öğle civarı): `veri/kosu_riski/2026-11-30.json` oluşmalı.
+
+## 29.11.2026 v2 risk modeli sabit dosya (kullanıcı: "ya oluşmasın, diğer analizler gibi sabit olamıyor mu")
+`kosu_riski_v2.py` artık eğitilmiş modeli `veri/kosu_riski/v2_model.json` dosyasından okur (300 ağaç x 2 hedef, saf Python tahmin, 3,4 MB). Eğitim yalnız `kosu_riski_v2.py egit` ile (lightgbm gerekir, 7 sn); egit çalışırken saf Python tahminin lightgbm ile uyuştuğu (<1e-9) doğrulanır. Günlük çalıştırma 0,2 sn, Actions'ta lightgbm gerekmez; önceki gün 17 koşunun v2 sınıfları ve olasılıkları aynı çıktı. `kayit.yml` yalnız numpy kurmaya geri alındı. Model 28.11'e kadar olan 30.447 koşuyla eğitildi; ayda bir yenilenmeli.
