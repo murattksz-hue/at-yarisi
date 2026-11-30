@@ -29,6 +29,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Şanlıurfa | 2 | 17:32 | 1. | 4 | 4 | ✓ | ✓ | 0.3 | 1→4 | 1→4 |
 | Şanlıurfa | 3 | 18:00 | 1. | 8 | 8 | ✓ | ✓ | 0.15 | 8→8 | 8→8 |
 | Şanlıurfa | 3 | 18:00 | 2. | 8 | 8 | ✓ | ✓ | 0.13 | 8→8 | 6→8 |
+| Şanlıurfa | 4 | 18:30 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 6→6 | 2→6 |
+| Şanlıurfa | 4 | 18:30 | 2. | 6 | 6 | ✓ | ✓ | 0.05 | 6→6 | 2→6 |
 
 ### Farklı çıkan atlar
 
@@ -40,3 +42,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:31, ebayi 17:31): 1 ARATŞAH KG DB SK TJK %17.91 / ebayi %17.92, 2 GARGARON KG K TJK %10.09 / ebayi %9.95, 3 KING SMART KG SK TJK %16.13 / ebayi %16.19, 4 SON ZAYN DB SKG SK TJK %41.92 / ebayi %42.22, 5 KOCA ÖMER DB SK TJK %3.97 / ebayi %3.9, 6 HOPE HEAD KG DB SK TJK %6.53 / ebayi %6.43, 7 LORD OF THE SEA KG DB SK TJK %3.44 / ebayi %3.39
 - Şanlıurfa 3. koşu (1. altılı; TJK görüntüsü 17:57, ebayi 18:00): 1 EYBERK SKG SK TJK %10.57 / ebayi %10.45, 2 KILIÇBAĞI KG TJK %6.49 / ebayi %6.47, 3 KING PELE KG DB SK TJK %5.49 / ebayi %5.44, 4 DEMİR ATLAS KG DB SK TJK %6.94 / ebayi %7.02, 5 PINAR RÜZGARI KG SK TJK %3.78 / ebayi %3.76, 6 POWER OF RED KG SK TJK %11.54 / ebayi %11.61, 7 SON AKTAŞ KG GKR TJK %14.26 / ebayi %14.31, 8 ZIMBA GİBİ DB SKG SK TJK %22.72 / ebayi %22.87, 9 PERVARİ KG DB SK TJK %10.45 / ebayi %10.53, 10 KRAL AHMET KG DB GKR TJK %5.29 / ebayi %5.15, 11 KINIK BEYİ KG SK TJK %2.48 / ebayi %2.39
 - Şanlıurfa 3. koşu (2. altılı; TJK görüntüsü 17:57, ebayi 18:00): 1 EYBERK SKG SK TJK %10.88 / ebayi %10.82, 2 KILIÇBAĞI KG TJK %6.34 / ebayi %6.37, 3 KING PELE KG DB SK TJK %4.35 / ebayi %4.33, 4 DEMİR ATLAS KG DB SK TJK %5.93 / ebayi %5.91, 5 PINAR RÜZGARI KG SK TJK %2.84 / ebayi %2.83, 6 POWER OF RED KG SK TJK %12.01 / ebayi %12.11, 7 SON AKTAŞ KG GKR TJK %15.04 / ebayi %15.08, 8 ZIMBA GİBİ DB SKG SK TJK %26.92 / ebayi %26.79, 9 PERVARİ KG DB SK TJK %8.83 / ebayi %8.9, 10 KRAL AHMET KG DB GKR TJK %4.88 / ebayi %4.89, 11 KINIK BEYİ KG SK TJK %1.99 / ebayi %1.95
+- Şanlıurfa 4. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 2 MİRZACAN DB SKG SK TJK %11.87 / ebayi %11.82, 3 RECEPPAŞA DB SKG SK TJK %4.1 / ebayi %4.11, 6 DOKTOR MEMO KG SK TJK %38.18 / ebayi %38.22, 8 MİRAÇHAT SKG SK TJK %3.81 / ebayi %3.8, 9 RUN FOR JOSEPH KG DB TJK %6.43 / ebayi %6.44, 11 DOĞAN HANIM KG SK TJK %1.7 / ebayi %1.69, 12 MERCAN ANA KG SK TJK %4.68 / ebayi %4.69
