@@ -17,8 +17,11 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 2 | 13:01 | 1. | 5 | 5 | ✓ | ✓ | 0.42 | 5→5 | 5→5 |
 | Bursa | 3 | 13:30 | 1. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
 | Bursa | 3 | 13:30 | 2. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 1→7 |
+| Bursa | 4 | 14:01 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 1→2 | 1→2 |
+| Bursa | 4 | 14:01 | 2. | 2 | 2 | ✓ | ✓ | 0.14 | 1→2 | 1→2 |
 
 ### Farklı çıkan atlar
 
 - Bursa 1. koşu (1. altılı; TJK görüntüsü 12:30, ebayi 12:30): 1 DRAGON FURIOUS KG DB SK TJK %21.66 / ebayi %21.61, 2 SANGARYAN KG SK TJK %14.32 / ebayi %14.29, 3 ALBORA KHAN KG DB SK TJK %0.67 / ebayi %0.66, 4 MY NOBLE SON KG K TJK %9.6 / ebayi %9.66, 5 ROGER KING KG K TJK %3.67 / ebayi %3.66, 6 SARPİKO KG K DB TJK %2.74 / ebayi %2.78, 7 SKY JACK KG DB SK TJK %3.7 / ebayi %3.71, 8 TRUST MY POWER KG DB SK TJK %3.07 / ebayi %3.04, 9 HOLD ON TO LIFE SK TJK %26.79 / ebayi %26.9, 10 PİSA BY PİSANO KG K TJK %11.79 / ebayi %11.76, 11 MAYS ARE OURS KG K DB TJK %1.98 / ebayi %1.94
 - Bursa 2. koşu (1. altılı; TJK görüntüsü 13:00, ebayi 13:00): 1 ALONE WOLF DB SKG SK TJK %7.41 / ebayi %7.46, 2 GRAND MISSION KG DB TJK %3.15 / ebayi %3.29, 3 MİKEA KG DB SK TJK %24.26 / ebayi %24.06, 4 STRAKHOV DB SK TJK %1.93 / ebayi %2.13, 5 ULTRA FAST KG SK TJK %31.76 / ebayi %31.34, 6 AĞUSTOS AHMET DB SKG SK TJK %17.34 / ebayi %17.2, 7 CESİ AFFETMEZ DB TJK %11.09 / ebayi %11.14, 8 TOULAYNA KG K TJK %2.35 / ebayi %2.53, 9 LITTLE BOSS KG DB SK TJK %0.71 / ebayi %0.86
+- Bursa 4. koşu (2. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 STEEL WINGS SK TJK %23.0 / ebayi %22.86, 2 SHADOW GENIUS DB SK TJK %25.81 / ebayi %25.67, 3 ANGEL FASTWING KG K DB TJK %9.14 / ebayi %9.16, 4 DERNIERE STAR KG DB SK TJK %0.88 / ebayi %0.89, 5 EZ ÇEKVARIM TJK %4.96 / ebayi %5.04, 6 LAMPO NERO KG K DB TJK %0.73 / ebayi %0.76, 7 LIVES IN THE SKY DB SK TJK %6.03 / ebayi %6.1, 8 MİR BEG KG DB SK TJK %11.66 / ebayi %11.62, 9 WAIT FOR ME DB SK TJK %2.23 / ebayi %2.21, 10 TONCHI SK TJK %1.22 / ebayi %1.26, 12 YOSEMITE GIRL KG DB SK TJK %2.68 / ebayi %2.73
