@@ -26,6 +26,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 7 | 15:30 | 2. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 1→4 |
 | Bursa | 8 | 16:00 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | Şanlıurfa | 1 | 17:00 | 1. | 7 | 7 | ✓ | ✓ | 0.01 | 1→7 | 1→7 |
+| Şanlıurfa | 2 | 17:32 | 1. | 4 | 4 | ✓ | ✓ | 0.3 | 1→4 | 1→4 |
 
 ### Farklı çıkan atlar
 
@@ -34,3 +35,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Bursa 4. koşu (2. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 STEEL WINGS SK TJK %23.0 / ebayi %22.86, 2 SHADOW GENIUS DB SK TJK %25.81 / ebayi %25.67, 3 ANGEL FASTWING KG K DB TJK %9.14 / ebayi %9.16, 4 DERNIERE STAR KG DB SK TJK %0.88 / ebayi %0.89, 5 EZ ÇEKVARIM TJK %4.96 / ebayi %5.04, 6 LAMPO NERO KG K DB TJK %0.73 / ebayi %0.76, 7 LIVES IN THE SKY DB SK TJK %6.03 / ebayi %6.1, 8 MİR BEG KG DB SK TJK %11.66 / ebayi %11.62, 9 WAIT FOR ME DB SK TJK %2.23 / ebayi %2.21, 10 TONCHI SK TJK %1.22 / ebayi %1.26, 12 YOSEMITE GIRL KG DB SK TJK %2.68 / ebayi %2.73
 - Bursa 5. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAYALARIN ŞAHI KG SK TJK %4.28 / ebayi %4.26, 2 ERKŞAN K TJK %19.99 / ebayi %20.0, 3 UÇAN YAPRAK KG K DB TJK %20.28 / ebayi %20.35, 4 AZERİ DAMAT KG K DB GKR TJK %5.98 / ebayi %5.93, 5 NEVERLAND DB SK TJK %27.16 / ebayi %27.19, 6 BAD REFTAR K DB ÖG TJK %2.39 / ebayi %2.38, 7 ŞANKUT HATUN KG K DB TJK %2.56 / ebayi %2.55, 8 DOĞAN KARDEŞLER KG K TJK %17.35 / ebayi %17.34
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 17:00, ebayi 17:00): 1 PİRİM ÖZER KG SK TJK %16.94 / ebayi %16.95, 2 BABA AKİF KG DB SK TJK %9.61 / ebayi %9.62, 3 ALTUNİKİ KG DB SK TJK %0.53 / ebayi %0.52, 7 RÜZGARLIHAN KG SK TJK %44.83 / ebayi %44.84, 8 SELANİK PAŞASI KG SK TJK %5.08 / ebayi %5.07, 12 ELMAS GÖZLÜM KG DB SK TJK %10.75 / ebayi %10.74, 13 FERİDEKIZ DB TJK %0.87 / ebayi %0.86
+- Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:31, ebayi 17:31): 1 ARATŞAH KG DB SK TJK %17.91 / ebayi %17.92, 2 GARGARON KG K TJK %10.09 / ebayi %9.95, 3 KING SMART KG SK TJK %16.13 / ebayi %16.19, 4 SON ZAYN DB SKG SK TJK %41.92 / ebayi %42.22, 5 KOCA ÖMER DB SK TJK %3.97 / ebayi %3.9, 6 HOPE HEAD KG DB SK TJK %6.53 / ebayi %6.43, 7 LORD OF THE SEA KG DB SK TJK %3.44 / ebayi %3.39
