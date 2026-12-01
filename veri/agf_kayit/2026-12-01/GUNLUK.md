@@ -20,6 +20,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 4 | 14:30 | 2. | 3 | 3 | ✓ | ✓ | 0.19 | 3→3 | 3→3 |
 | Adana | 5 | 15:01 | 1. | 11 | 11 | ✓ | ✓ | 0.0 | 1→11 | 1→11 |
 | Adana | 5 | 15:01 | 2. | 11 | 11 | ✓ | ✓ | 0.09 | 1→11 | 11→11 |
+| Adana | 6 | 15:30 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
+| Adana | 6 | 15:30 | 2. | 1 | 1 | ✓ | ✓ | 0.13 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
@@ -30,3 +32,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 4. koşu (2. altılı; TJK görüntüsü 14:28, ebayi 14:30): 1 ROSE WARRIOR KG SK TJK %15.27 / ebayi %15.24, 2 CRIMSON POWER DB SKG SK TJK %2.15 / ebayi %2.13, 3 ŞAHAP BAŞKAN KG K TJK %40.36 / ebayi %40.19, 4 EQUAL GOLD KG K DB TJK %9.9 / ebayi %9.94, 5 SPIDER SK TJK %5.25 / ebayi %5.18, 6 EMANET KG DB SK TJK %4.23 / ebayi %4.35, 7 AFAMIA K TJK %1.59 / ebayi %1.57, 8 HYPER ROCKER KG K TJK %4.56 / ebayi %4.5, 9 SUN OF POWER KG SK TJK %0.94 / ebayi %0.96, 11 ROHİRRİM KG DB SK TJK %3.32 / ebayi %3.51, 12 SON OF KEREM SK TJK %10.8 / ebayi %10.78
 - Adana 4. koşu: ebayi'de eşleşmeyen at: CANLİNARDA DB SK
 - Adana 5. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 FLY FOREVER KG K DB TJK %7.13 / ebayi %7.09, 2 GOLDEN PROMISE KG K TJK %10.07 / ebayi %10.13, 3 LUPELIUS DB SKG SK YP TJK %8.11 / ebayi %8.12, 6 BOUCHERON DB SKG SK TJK %1.08 / ebayi %1.1, 7 ATOMIC CAT KG DB SK TJK %0.88 / ebayi %0.9, 8 BORN TO TRUST DB SK TJK %10.87 / ebayi %10.83, 9 AZP STAR KG DB SK TJK %7.46 / ebayi %7.55, 10 LOVE SEA K TJK %3.52 / ebayi %3.53, 11 BİZON SKG SK TJK %34.08 / ebayi %34.0, 12 ANOTHER BANGER DB SK TJK %12.19 / ebayi %12.17, 13 HAWORTH KG SK TJK %0.86 / ebayi %0.87, 14 MY BLUE HEAVEN K SKG TJK %0.51 / ebayi %0.5, 15 SOLİDO HERMANOS DB SK TJK %1.27 / ebayi %1.25
+- Adana 6. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 DR NECO KG SK TJK %24.13 / ebayi %24.09, 2 VICTORY ADDICT K TJK %17.83 / ebayi %17.7, 4 EAGLE ARROW SK TJK %8.47 / ebayi %8.51, 5 KUKULA KG K TJK %0.78 / ebayi %0.77, 6 LIFE INSURANCE KG DB SK TJK %1.87 / ebayi %1.86, 7 MR AREK DB SKG SK TJK %3.78 / ebayi %3.8, 8 SAGENDOR KG DB SK TJK %7.33 / ebayi %7.36, 9 ÜNLÜ PAŞA KG DB SK TJK %0.32 / ebayi %0.33, 10 VEGVİSİR KG TJK %10.54 / ebayi %10.6, 11 VICTORMAN DB SKG SK TJK %2.35 / ebayi %2.37, 12 BELİNAY TAY K DB TJK %12.01 / ebayi %12.03, 13 SERSİVO KG K TJK %1.56 / ebayi %1.57
