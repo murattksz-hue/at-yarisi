@@ -1,44 +1,44 @@
 # Baba × koşul tercihleri (piyasa-düzeltmeli)
 
-Kaynak: at_gecmisi (2020-01-01 – 2026-11-29); n>=150 ve |z|>=2,5; 4592 hücreden 82 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
+Kaynak: at_gecmisi (2020-01-01 – 2026-11-30); n>=150 ve |z|>=2,5; 4595 hücreden 81 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
 
 | Baba | Boyut | Değer | n | Birinci | Beklenen | A/E | z | A/E (2. yarı) |
 |---|---|---|---|---|---|---|---|---|
 | FAST 'N' FAMOUS (AUS) | aile | Handikap | 218 | 49 | 26.1 | 1.88 | 5.0 | 1.57 |
 | KAYAYÜREKLİ | mesafe | 1500-1700 | 349 | 55 | 34.0 | 1.62 | 4.0 | 1.58 |
-| SUPER SAVER (USA) | hip | Şanlıurfa | 159 | 28 | 14.1 | 1.98 | 4.0 | 1.98 |
+| SUPER SAVER (USA) | hip | Şanlıurfa | 161 | 28 | 14.2 | 1.97 | 4.0 | 1.97 |
 | GOOD CURRY | pist | Kum | 465 | 92 | 65.1 | 1.41 | 3.9 | 1.41 |
 | KAYAYÜREKLİ | aile | Handikap | 631 | 89 | 61.1 | 1.46 | 3.9 | 1.52 |
 | TOUGH GUY | pist | Kum | 200 | 54 | 35.9 | 1.51 | 3.7 | 1.48 |
 | ŞİMŞEĞİNOĞLU | hip | Şanlıurfa | 855 | 109 | 79.0 | 1.38 | 3.7 | 1.47 |
-| RUN AWAY AND HIDE (USA) | mesafe | ≤1200 | 288 | 52 | 33.6 | 1.55 | 3.6 | 1.41 |
-| TAMERİNOĞLU | pist | Kum | 3063 | 298 | 358.6 | 0.83 | -3.6 | 0.87 |
-| KAYAYÜREKLİ | aile | Maiden (kazanmamışlar) | 477 | 64 | 43.4 | 1.48 | 3.5 | 1.5 |
-| TAMERİNOĞLU | aile | Şartlı | 1487 | 132 | 172.7 | 0.76 | -3.5 | 0.76 |
+| RUN AWAY AND HIDE (USA) | mesafe | ≤1200 | 289 | 52 | 33.7 | 1.54 | 3.6 | 1.4 |
+| TAMERİNOĞLU | pist | Kum | 3064 | 298 | 358.7 | 0.83 | -3.6 | 0.87 |
+| KAYAYÜREKLİ | aile | Maiden (kazanmamışlar) | 479 | 64 | 43.5 | 1.47 | 3.5 | 1.49 |
+| TAMERİNOĞLU | aile | Şartlı | 1488 | 132 | 172.8 | 0.76 | -3.5 | 0.76 |
 | DERVİŞ AĞA | pist | Kum | 280 | 38 | 23.3 | 1.63 | 3.3 | 0.0 |
 | FAST 'N' FAMOUS (AUS) | pist | Çim | 329 | 64 | 45.0 | 1.42 | 3.3 | 1.12 |
 | HİSARBEY | pist | Kum | 449 | 18 | 36.0 | 0.5 | -3.3 | 0.43 |
 | KINOWA | aile | Maiden (kazanmamışlar) | 180 | 4 | 15.8 | 0.25 | -3.3 | 0.25 |
 | TÜMÖZ BEY | hip | Kocaeli | 280 | 49 | 32.3 | 1.51 | 3.3 | 1.39 |
-| ÖZHABER | hip | Bursa | 669 | 99 | 74.2 | 1.33 | 3.3 | 1.09 |
+| ÖZHABER | hip | Bursa | 670 | 99 | 74.2 | 1.33 | 3.3 | 1.09 |
 | ŞİMŞEĞİNOĞLU | pist | Kum | 2429 | 275 | 229.4 | 1.2 | 3.3 | 1.26 |
 | SON MARTI | aile | Handikap | 301 | 16 | 32.5 | 0.49 | -3.2 | 0.49 |
 | AUTHORIZED (IRE) | hip | İstanbul | 458 | 25 | 43.4 | 0.58 | -3.1 | 0.5 |
-| HAKEEM (USA) | mesafe | 1300-1400 | 1320 | 196 | 161.5 | 1.21 | 3.1 | 1.1 |
+| HAKEEM (USA) | mesafe | 1300-1400 | 1321 | 196 | 161.7 | 1.21 | 3.1 | 1.1 |
 | POWERSCOURT (GB) | mesafe | 1300-1400 | 304 | 13 | 27.5 | 0.47 | -3.1 | 0.29 |
 | ÖZDURAN | mesafe | ≤1200 | 400 | 55 | 37.6 | 1.46 | 3.1 | 1.52 |
-| JOKER | hip | Şanlıurfa | 280 | 35 | 21.9 | 1.6 | 3.0 | 1.84 |
+| JOKER | hip | Şanlıurfa | 281 | 35 | 22.0 | 1.59 | 3.0 | 1.83 |
 | KAYAYÜREKLİ | pist | Çim | 695 | 94 | 71.2 | 1.32 | 3.0 | 1.32 |
-| TÜMÖZ BEY | mesafe | 1800-2100 | 796 | 123 | 97.2 | 1.27 | 3.0 | 1.19 |
-| TÜMÖZ BEY | pist | Kum | 2290 | 293 | 251.4 | 1.17 | 3.0 | 1.14 |
+| TÜMÖZ BEY | mesafe | 1800-2100 | 797 | 123 | 97.3 | 1.26 | 3.0 | 1.19 |
 | EXPANSION (USA) | pist | Kum | 277 | 47 | 32.6 | 1.44 | 2.9 | 1.58 |
 | KLUGER (JPN) | mesafe | ≤1200 | 151 | 24 | 14.4 | 1.67 | 2.9 | 1.67 |
 | ROCKMASTER (IRE) | pist | Kum | 514 | 69 | 50.3 | 1.37 | 2.9 | 1.39 |
+| TÜMÖZ BEY | pist | Kum | 2293 | 293 | 251.5 | 1.16 | 2.9 | 1.14 |
 | ÖZDURAN | pist | Kum | 1177 | 140 | 112.0 | 1.25 | 2.9 | 1.26 |
 | BANKNOTE (GB) | pist | Kum | 239 | 5 | 14.9 | 0.34 | -2.8 | 0.0 |
 | BİTİRİMKARINCA | aile | Handikap | 160 | 22 | 12.9 | 1.7 | 2.8 | 1.53 |
 | CAPTAIN RIO (GB) | aile | Maiden (kazanmamışlar) | 556 | 73 | 54.9 | 1.33 | 2.8 | 1.35 |
-| MADRABAZ | mesafe | 1300-1400 | 155 | 24 | 14.4 | 1.67 | 2.8 | 1.67 |
+| MADRABAZ | mesafe | 1300-1400 | 156 | 24 | 14.4 | 1.67 | 2.8 | 1.67 |
 | RED GIANT (USA) | aile | Handikap | 337 | 19 | 34.0 | 0.56 | -2.8 | 0.48 |
 | TRAPPE SHOT (USA) | pist | Çim | 325 | 16 | 29.8 | 0.54 | -2.8 | 0.51 |
 | VICTORY GALLOP (CAN) | aile | Maiden (kazanmamışlar) | 989 | 99 | 126.9 | 0.78 | -2.8 | 0.79 |
@@ -50,10 +50,10 @@ Kaynak: at_gecmisi (2020-01-01 – 2026-11-29); n>=150 ve |z|>=2,5; 4592 hücred
 | GÜNTAY | hip | Elazığ | 187 | 7 | 17.2 | 0.41 | -2.7 | 0.46 |
 | JOKER | mesafe | 1500-1700 | 293 | 35 | 23.1 | 1.52 | 2.7 | 1.21 |
 | KARA YAĞIZ | hip | Elazığ | 183 | 33 | 21.7 | 1.52 | 2.7 | 1.74 |
-| KLUGER (JPN) | mesafe | 1300-1400 | 284 | 42 | 29.2 | 1.44 | 2.7 | 1.44 |
+| KLUGER (JPN) | mesafe | 1300-1400 | 285 | 42 | 29.3 | 1.43 | 2.7 | 1.43 |
 | LUXOR | hip | İstanbul | 1645 | 261 | 225.9 | 1.16 | 2.7 | 1.12 |
 | SEMEND | mesafe | 1800-2100 | 168 | 25 | 15.3 | 1.63 | 2.7 | 1.63 |
-| TÜMÖZ BEY | aile | Maiden (kazanmamışlar) | 643 | 75 | 56.7 | 1.32 | 2.7 | 1.19 |
+| TÜMÖZ BEY | aile | Maiden (kazanmamışlar) | 644 | 75 | 56.7 | 1.32 | 2.7 | 1.18 |
 | APPROVE (IRE) | mesafe | ≤1200 | 967 | 138 | 113.0 | 1.22 | 2.6 | 1.14 |
 | AUTHORIZED (IRE) | mesafe | ≤1200 | 185 | 11 | 22.0 | 0.5 | -2.6 | 0.51 |
 | BABA MEVLÜT | hip | Antalya | 198 | 10 | 20.5 | 0.49 | -2.6 | 0.54 |
