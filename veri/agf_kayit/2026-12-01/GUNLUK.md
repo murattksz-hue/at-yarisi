@@ -26,6 +26,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 8 | 16:31 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 1→2 | 1→2 |
 | Adana | 9 | 17:00 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 1→3 | 1→3 |
 | Antalya | 1 | 17:31 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
+| Antalya | 2 | 18:00 | 1. | 2 | 2 | ✓ | ✓ | 0.14 | 3→2 | 7→2 |
 
 ### Farklı çıkan atlar
 
@@ -37,3 +38,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 4. koşu: ebayi'de eşleşmeyen at: CANLİNARDA DB SK
 - Adana 5. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 FLY FOREVER KG K DB TJK %7.13 / ebayi %7.09, 2 GOLDEN PROMISE KG K TJK %10.07 / ebayi %10.13, 3 LUPELIUS DB SKG SK YP TJK %8.11 / ebayi %8.12, 6 BOUCHERON DB SKG SK TJK %1.08 / ebayi %1.1, 7 ATOMIC CAT KG DB SK TJK %0.88 / ebayi %0.9, 8 BORN TO TRUST DB SK TJK %10.87 / ebayi %10.83, 9 AZP STAR KG DB SK TJK %7.46 / ebayi %7.55, 10 LOVE SEA K TJK %3.52 / ebayi %3.53, 11 BİZON SKG SK TJK %34.08 / ebayi %34.0, 12 ANOTHER BANGER DB SK TJK %12.19 / ebayi %12.17, 13 HAWORTH KG SK TJK %0.86 / ebayi %0.87, 14 MY BLUE HEAVEN K SKG TJK %0.51 / ebayi %0.5, 15 SOLİDO HERMANOS DB SK TJK %1.27 / ebayi %1.25
 - Adana 6. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 DR NECO KG SK TJK %24.13 / ebayi %24.09, 2 VICTORY ADDICT K TJK %17.83 / ebayi %17.7, 4 EAGLE ARROW SK TJK %8.47 / ebayi %8.51, 5 KUKULA KG K TJK %0.78 / ebayi %0.77, 6 LIFE INSURANCE KG DB SK TJK %1.87 / ebayi %1.86, 7 MR AREK DB SKG SK TJK %3.78 / ebayi %3.8, 8 SAGENDOR KG DB SK TJK %7.33 / ebayi %7.36, 9 ÜNLÜ PAŞA KG DB SK TJK %0.32 / ebayi %0.33, 10 VEGVİSİR KG TJK %10.54 / ebayi %10.6, 11 VICTORMAN DB SKG SK TJK %2.35 / ebayi %2.37, 12 BELİNAY TAY K DB TJK %12.01 / ebayi %12.03, 13 SERSİVO KG K TJK %1.56 / ebayi %1.57
+- Antalya 2. koşu (1. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 ESKİ KALELİ KG SK TJK %2.05 / ebayi %2.0, 2 ÖZGÜNALP KG TJK %44.87 / ebayi %44.73, 3 EFE METE BEY SK TJK %7.76 / ebayi %7.84, 4 KULAGER DB SKG SK YP TJK %4.75 / ebayi %4.79, 5 TABİP BEY KG DB GKR ÖG TJK %9.51 / ebayi %9.48, 6 KÖKŞUBAR KG DB TJK %4.3 / ebayi %4.4, 7 RÜZGARSU DB SKG SK TJK %10.12 / ebayi %10.17, 8 DERYADİL K DB TJK %3.25 / ebayi %3.21, 9 ÖZKEHRİBAR DB TJK %1.77 / ebayi %1.76, 10 NALDÖKEN AĞASI KG DB SK TJK %11.62 / ebayi %11.63
