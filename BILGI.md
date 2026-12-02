@@ -1177,3 +1177,7 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 ## 2.12 Tahminde baba + anne analizi (kullanıcı kuralı)
 - `mesafe_tipi.py` artık annenin (dam) mesafe tipini de çıkarır: `veri/mesafe_profil/anne_tipi.csv` (>=60 yavru start, bant >=20 start; küçük örnek, baba/anne babasından daha gürültülü). `hipodrom_sicil.py` analiz json'una `anne`, `anne_tip` ekler; `son_dakika_ozet.py` kartında "Mesafe tipi (at / baba / anne / anne babası)" ve analiz listesi bölüm 5'te Anne (tip) sütunu vardır.
 - Çarpan değil, açıklama: soy mesafe uyumu çarpanı sınamada katkı vermedi (yukarıdaki bölüm).
+
+## 2.12 Günlük sonuç (İstanbul 1–8, Şanlıurfa 1–9)
+- −12 dk listesi 13/17 (%76): yüksek 8/10, orta 4/5, düşük 1/2. Kaçanlar: İstanbul 8 Shining Life (g17,10), Şanlıurfa 6 General Female (g16,10), Şanlıurfa 7 Göze Çarpan (g15,25), Şanlıurfa 8 Black Breeze (g10,05).
+- Gözden kaçan kazanan 9 (ganyan≥10 veya AGF<%10): Konaklı, Shining Life, Meryemcan, Çılgınkral, Doğan Ayşe, General Female, Göze Çarpan, Black Breeze, Aziz Geçgelhat (Şanlıurfa 9, g10,50, listede 4.). Ayrıca sabah AGF<%10: Nuriye Yenge, Nemosis. `surpriz_ayri.csv` 11 satır (bugün).
