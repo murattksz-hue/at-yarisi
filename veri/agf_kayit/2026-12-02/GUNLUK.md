@@ -13,3 +13,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| İstanbul | 1 | 13:30 | 1. | 4 | 4 | ✓ | ✓ | 0.05 | 4→4 | 4→4 |
+
+### Farklı çıkan atlar
+
+- İstanbul 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 2 AYAZ DEFNE KG K DB TJK %12.19 / ebayi %12.17, 3 KIR PAPATYASI K TJK %3.18 / ebayi %3.16, 4 DOĞUYURT K DB TJK %49.34 / ebayi %49.39, 5 GÖKSAGUN KG DB TJK %2.16 / ebayi %2.14, 6 AL SEHER KG K TJK %15.34 / ebayi %15.38, 7 SONZEYBEK DB SKG SK TJK %1.16 / ebayi %1.15, 8 YAĞIZ TURBO KG K TJK %5.74 / ebayi %5.72, 9 SEVDA ŞAMPİYONU KG K DB TJK %0.73 / ebayi %0.71, 10 YALIKIZI KG DB TJK %0.99 / ebayi %1.0
