@@ -15,8 +15,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | İstanbul | 1 | 13:30 | 1. | 4 | 4 | ✓ | ✓ | 0.05 | 4→4 | 4→4 |
 | İstanbul | 2 | 14:01 | 1. | 1 | 1 | ✓ | ✓ | 0.02 | 1→1 | 1→1 |
+| İstanbul | 3 | 14:31 | 1. | 1 | 1 | ✓ | ✓ | 0.53 | 1→1 | 1→1 |
+| İstanbul | 3 | 14:31 | 2. | 1 | 1 | ✓ | ✓ | 0.07 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 2 AYAZ DEFNE KG K DB TJK %12.19 / ebayi %12.17, 3 KIR PAPATYASI K TJK %3.18 / ebayi %3.16, 4 DOĞUYURT K DB TJK %49.34 / ebayi %49.39, 5 GÖKSAGUN KG DB TJK %2.16 / ebayi %2.14, 6 AL SEHER KG K TJK %15.34 / ebayi %15.38, 7 SONZEYBEK DB SKG SK TJK %1.16 / ebayi %1.15, 8 YAĞIZ TURBO KG K TJK %5.74 / ebayi %5.72, 9 SEVDA ŞAMPİYONU KG K DB TJK %0.73 / ebayi %0.71, 10 YALIKIZI KG DB TJK %0.99 / ebayi %1.0
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 ÇINARALTI KIZI KG K DB TJK %24.48 / ebayi %24.47, 4 ARZUELA K TJK %5.67 / ebayi %5.66, 9 KUKLACI KIZ KG DB TJK %14.23 / ebayi %14.24, 10 KÜÇÜK CAMGÖZ KG K TJK %0.87 / ebayi %0.86, 11 MEBRURE K DB TJK %12.69 / ebayi %12.71
+- İstanbul 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ALLER YILDIZI K TJK %30.12 / ebayi %29.59, 2 ÖZGÜNDEN KG DB SK GKR TJK %8.57 / ebayi %8.66, 3 ŞADİNİN GÜLÜ KG DB SK TJK %13.41 / ebayi %13.44, 4 ALNAAR KG DB SK TJK %0.74 / ebayi %0.72, 5 BOZMAVİ KG K TJK %4.46 / ebayi %4.54, 6 DEMİR VARGAS KG DB SK TJK %0.67 / ebayi %0.66, 7 GÜNEŞÇEKER KG DB SK TJK %9.39 / ebayi %9.5, 8 İFTİHAR KG K TJK %1.71 / ebayi %1.7, 9 KISRAĞINGÜCÜ KG SK TJK %2.8 / ebayi %2.86, 10 KIZILİNCİ KG SK TJK %0.29 / ebayi %0.32, 12 NURİYE YENGE KG K DB TJK %27.11 / ebayi %27.28
+- İstanbul 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ALLER YILDIZI K TJK %32.09 / ebayi %32.08, 4 ALNAAR KG DB SK TJK %1.01 / ebayi %0.99, 5 BOZMAVİ KG K TJK %4.52 / ebayi %4.48, 6 DEMİR VARGAS KG DB SK TJK %0.79 / ebayi %0.8, 7 GÜNEŞÇEKER KG DB SK TJK %9.78 / ebayi %9.8, 8 İFTİHAR KG K TJK %2.09 / ebayi %2.08, 9 KISRAĞINGÜCÜ KG SK TJK %2.94 / ebayi %2.9, 10 KIZILİNCİ KG SK TJK %0.36 / ebayi %0.35, 12 NURİYE YENGE KG K DB TJK %24.07 / ebayi %24.14
