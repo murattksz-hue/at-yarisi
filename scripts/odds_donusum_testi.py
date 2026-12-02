@@ -1,4 +1,4 @@
-"""Ganyan → olasılık dönüşümü karşılaştırması (2.12): normalize, güç (p∝(1/g)^k), Shin, goto_conversion fikri (ters oranlardan aynı standart hata birimi kadar çıkar; gotoConversion/goto_conversion MIT, kod kopyalanmadı, yöntem tarifinden sıfırdan yazıldı).
+"""Ganyan → olasılık dönüşümü karşılaştırması (2.12, goto düzeltildi): normalize, güç (p∝(1/g)^k), Shin, goto_conversion fikri (ters oranlardan aynı standart hata birimi kadar çıkar; gotoConversion/goto_conversion MIT, kod kopyalanmadı, yöntem tarifinden sıfırdan yazıldı).
 Ölçü: kazananın log-kaybı (koşu başına, düşük = iyi), at_gecmisi 2022+, >=5 at, ganyan tam, tek kazanan. k eğitim 2022–24'te seçilir, sınama 2025–26. Fark ham normalizasyona göre ×1000 ± eşleşmiş SE. Yazar veri/odds_donusum_testi.md."""
 import os,glob,gzip,csv,io,math
 import numpy as np
@@ -9,7 +9,10 @@ def f(v):
 def norm(g): q=1/g; return q/q.sum()
 def power(g,k): q=(1/g)**k; return q/q.sum()
 def goto(g):
-    inv=1/g; se=np.sqrt((inv-inv**2)/g); step=(inv.sum()-1)/se.sum(); q=np.clip(inv-se*step,1e-6,None); return q/q.sum()
+    # repo formülü: SE=sqrt((p-p²)/p)=sqrt(1-p); step=(sum p - 1)/sum SE; çıkış p-SE*step; <=0 çıkarsa çarpımsal normalizasyon
+    inv=1/g; se=np.sqrt(1-inv); q=inv-se*(inv.sum()-1)/se.sum()
+    if (q<=0).any() or inv.sum()<=1: q=inv
+    return q/q.sum()
 def shin(g):
     inv=1/g; S=inv.sum()
     def pz(z): return (np.sqrt(z*z+4*(1-z)*inv**2/S)-z)/(2*(1-z))

@@ -1203,4 +1203,7 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 - Güç k=1,05 (şimdiki): +1,40 ± 0,34. Eğitimde seçilen k=1,09: +1,44 ± 0,62 (fark yok).
 - Shin: −13,01 ± 2,25. goto_conversion fikri: −23,08 ± 4,46; güce göre −24,48 ± 4,38 (iki yarıda da negatif).
 - p<%10 A/E: güç 0,984, goto 1,028, ham 0,939.
-- Sonuç: mevcut k=1,05 kalır, canlı sisteme değişiklik yok.
+- (goto satırları hatalı SE ile; aşağıdaki düzeltmeye bak.) Sonuç: k=1,05 kalır.
+
+### 2.12 düzeltme: goto_conversion resmi formülle
+Önceki koşuda SE yanlıştı. Repodaki formül SE=sqrt(1−p), çıkış p−SE·step. Düzeltilmiş sonuç (sınama 2025–26, ×1000): goto −6,70 ± 1,30 (ham normalizasyona göre), güç k=1,05'e göre −8,09 ± 1,27, iki yarıda da negatif (−11,2; −4,9). p<%10 A/E 0,969. Yine güç k=1,05 daha iyi, k değişmez. (Eski −23,08 sonucu hatalıydı.)
