@@ -25,6 +25,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 6 | 16:00 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | İstanbul | 7 | 16:30 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 3→2 | 3→2 |
 | Şanlıurfa | 1 | 16:15 | 1. | 3 | 3 | ✓ | ✓ | 0.69 | 3→3 | 3→3 |
+| Şanlıurfa | 2 | 16:46 | 1. | 3 | 3 | ✓ | ✓ | 0.28 | 3→3 | 3→3 |
 
 ### Farklı çıkan atlar
 
@@ -35,3 +36,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 BERTUĞHAN KG DB SK TJK %2.49 / ebayi %2.51, 2 DESPOTLU KG DB SK TJK %7.98 / ebayi %8.03, 3 SAMET EFENDİ KG DB SK TJK %6.07 / ebayi %6.08, 4 GÜMBÜRHAN SKG SK TJK %22.14 / ebayi %22.12, 5 HARŞİT BEYİ KG DB SK TJK %11.21 / ebayi %11.17, 6 ZEMBEREK SKG SK TJK %13.2 / ebayi %13.17, 8 TUTKUNLAR KG TJK %21.66 / ebayi %21.62, 9 DAMLA SUYU KG DB TJK %3.83 / ebayi %3.86, 11 GÜRHANZADE KG DB SK TJK %3.25 / ebayi %3.28
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 SUPER TOMO SK TJK %7.59 / ebayi %7.68, 2 BİKATİ K DB TJK %9.41 / ebayi %9.61, 3 KOÇARSLAN KG K TJK %1.36 / ebayi %1.34, 4 VOLITIVO KG SK TJK %14.44 / ebayi %14.49, 5 COOL STAR SKG SK TJK %6.01 / ebayi %5.85, 6 ŞAFAKATEŞ DB SKG SK TJK %4.05 / ebayi %4.09, 7 SOCIAL BEE KG SK TJK %26.1 / ebayi %25.35, 8 PLAYMAKER DB SK TJK %29.51 / ebayi %30.04, 9 ASRA İNAT K TJK %1.52 / ebayi %1.55
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 ADDISON DB SKG SK TJK %12.81 / ebayi %12.83, 2 QUEEN IQRA DB SK TJK %14.56 / ebayi %14.42, 3 BALİ GIRL SK TJK %38.11 / ebayi %37.77, 4 CELESTARA KG K TJK %1.85 / ebayi %1.9, 5 CEYLAN KG DB SK TJK %6.45 / ebayi %6.37, 6 LADY ALİS KG DB SK TJK %3.29 / ebayi %3.21, 8 NEBULA STAR KG DB SK TJK %1.64 / ebayi %1.65, 9 PORSHIA SKG SK TJK %0.89 / ebayi %0.86, 10 QUEEN LAGERTHA KG K DB TJK %3.74 / ebayi %4.43, 11 SWEETY CAMELIA SKG SK TJK %0.79 / ebayi %0.78, 12 ŞAKRAK KG K TJK %1.19 / ebayi %1.17, 13 VESPERLUNA SKG SK TJK %2.8 / ebayi %2.83, 14 ZÜMRA ATEŞİ DB SKG SK TJK %8.37 / ebayi %8.28
+- Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 HAMDİ AĞA KG DB TJK %5.12 / ebayi %5.05, 2 İREM HATUN DB SK TJK %2.61 / ebayi %2.62, 3 TAYKUTBEY KG SK TJK %40.2 / ebayi %40.48, 4 SADIKEFE SKG SK TJK %6.91 / ebayi %6.83, 6 AY FERİDE K DB TJK %1.68 / ebayi %1.65, 8 KRALİÇE SEZİN KG K TJK %9.41 / ebayi %9.28, 9 MANGA PARBAT KG DB SK TJK %11.47 / ebayi %11.5, 10 TURBO BEYİ KG DB SK TJK %16.11 / ebayi %16.12, 11 SULTAN FERMANI KG DB SK TJK %0.46 / ebayi %0.44
