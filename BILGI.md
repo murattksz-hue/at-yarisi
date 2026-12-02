@@ -1173,3 +1173,7 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 - `SOY=1 python3 scripts/carpan_egit.py` (canlı ağırlık dosyalarını yazmaz) → `veri/soy_mesafe_testi.md`. Özellik: yavruların bu mesafe bandındaki log(A/E) − tüm bantlar log(A/E) (kısa ≤1400, orta, uzun ≥1800), yalnız koşudan önceki yavrular, yumuşatmalı. Eğitim 2022–24, sınama 2025–26 (11.687 koşu).
 - Canlı set +12,28 ± 1,34. Baba ek −0,00 ± 0,10, anne −0,02 ± 0,06, anne babası +0,01 ± 0,01, üçü birden −0,02 ± 0,13. Piyasa soy mesafe bilgisini zaten fiyatlıyor; çarpana eklenmedi.
 - pistokur.com.tr aygır mesafe oranları (ilk 20 İngiliz + 20 Arap, `veri/pistokur/`) bizim baba A/E farkıyla Spearman +0,41 (26 aygır). Site koşulları otomatik çekmeyi yasaklıyor; toplu çekim yapılmadı (güvenlik denetimi engelledi), ek çekim yok.
+
+## 2.12 Tahminde baba + anne analizi (kullanıcı kuralı)
+- `mesafe_tipi.py` artık annenin (dam) mesafe tipini de çıkarır: `veri/mesafe_profil/anne_tipi.csv` (>=60 yavru start, bant >=20 start; küçük örnek, baba/anne babasından daha gürültülü). `hipodrom_sicil.py` analiz json'una `anne`, `anne_tip` ekler; `son_dakika_ozet.py` kartında "Mesafe tipi (at / baba / anne / anne babası)" ve analiz listesi bölüm 5'te Anne (tip) sütunu vardır.
+- Çarpan değil, açıklama: soy mesafe uyumu çarpanı sınamada katkı vermedi (yukarıdaki bölüm).
