@@ -25,8 +25,18 @@ H=collections.defaultdict(list); HS=collections.defaultdict(lambda:[0,0,0]); JA=
 LAST={}   # kod -> son start tarihi (KGS)
 LASTJ={}  # kod -> önceki startındaki jokey (jup)
 TA=collections.defaultdict(lambda:[0,0,0.0]); SA=collections.defaultdict(lambda:[0,0,0.0]); KA=collections.defaultdict(lambda:[0,0,0.0]); JP=collections.defaultdict(lambda:[0,0,0.0])   # antrenör, sahip, at, jokey-at: n,w,e
+SOY=os.environ.get('SOY')=='1'   # SOY=1: baba/anne/anne babası mesafe uyumu testi (canlı ağırlık dosyalarını YAZMAZ)
+BND=lambda m:0 if m<=1400 else 1 if m<1800 else 2
+SD={a:collections.defaultdict(lambda:[[0,0,0.0] for _ in range(3)]) for a in ('baba','anne','annebaba')}
+SK={'baba':(20,100),'anne':(5,10),'annebaba':(20,100)}
+def soy_x(a,ad,bd):
+    k,nm=SK[a]; T=SD[a][ad] if ad in SD[a] else None
+    if not T or bd<0 or T[bd][0]<nm: return 0.0
+    n=sum(t[0] for t in T); w=sum(t[1] for t in T); e=sum(t[2] for t in T)
+    return math.log((T[bd][1]+k)/(T[bd][2]+k))-math.log((w+k)/(e+k))
 def st(L): return (len(L),sum(1 for x in L if x[1]==1),sum(1 for x in L if x[1] and x[1]<=3))
 NAMES=['hs_win30','hs_top50','hs_nowin','ms_win30','ms_top50_only','ms_nodist_long','ms_nowin_long','ms_kisa_kotu','ms_kisa_iyi','ap_hand','ap_agir','jk_hi','jk_lo','jk_cont','ant_cont','sahip_cont','at_cont','jokeyat_cont','hp_z','hp_rank','kilo_fark','kulvar_ic','kulvar_no','kgs_14','kgs_29_60','kgs_61_120','kgs_120p','kgs_ilk','jup']
+if SOY: NAMES+=['baba_mes','anne_mes','annebaba_mes']
 XS=[];LP=[];Y=[];RID=[];DT=[]
 rid=0
 for key in sorted(R):
@@ -57,12 +67,21 @@ for key in sorted(R):
             oj=LASTJ.get(r['kod']); jn=(r['jokey'] or '').strip(); b_=JA[oj] if oj is not None else None
             aen=(ja[1]/ja[2]) if ja[0]>=50 and ja[2]>0 else None; aeo=(b_[1]/b_[2]) if b_ and b_[0]>=50 and b_[2]>0 else None
             x+=[float(max(-1.0,min(1.0,aen-aeo))) if (oj is not None and oj!=jn and aen is not None and aeo is not None) else 0.0]   # jup: yeni jokey genel A/E - önceki jokey genel A/E (jokey değiştiyse)
+            if SOY:
+                bd=BND(m) if m else -1
+                x+=[soy_x('baba',(r['baba'] or '').strip(),bd),soy_x('anne',(r['anne'] or '').strip(),bd),soy_x('annebaba',(r['annebaba'] or '').strip(),bd)]
             XS.append(x);LP.append(math.log(p));Y.append(float(r['sonuc'].strip()=='1'));RID.append(rid);DT.append(key[0])
         rid+=1
     if gecerli:
         sv2=sum(1/x for x in g)
         for r,x in zip(rs,g):
             w1=(r['sonuc'].strip()=='1'); e1=(1/x)/sv2
+            if SOY and (f(rs[0]['mesafe']) or 0):
+                bd2=BND(f(rs[0]['mesafe']))
+                for an in ('baba','anne','annebaba'):
+                    nm_=(r[an] or '').strip()
+                    if nm_:
+                        t=SD[an][nm_][bd2]; t[0]+=1; t[1]+=w1; t[2]+=e1
             for a in (JA[(r['jokey'] or '').strip()],TA[(r['antrenor'] or '').strip()],SA[(r['sahip'] or '').strip()],KA[r['kod']],JP[((r['jokey'] or '').strip(),r['kod'])]): a[0]+=1; a[1]+=w1; a[2]+=e1
     for r in rs:
         sn=r['sonuc'].strip(); s=int(sn) if sn.isdigit() else None
@@ -115,6 +134,20 @@ SAB=sabit_log()
 base=kayip(te,None,None,sabit=np.zeros(len(X)))
 def fark(L):
     d=base-L; return 1000*d.mean(),1000*d.std(ddof=1)/math.sqrt(len(d))
+if SOY:
+    BAZ=[i for i in range(len(NAMES)) if NAMES[i] not in ('jokeyat_cont','baba_mes','anne_mes','annebaba_mes')]
+    ix={n:i for i,n in enumerate(NAMES)}
+    sets=[('Canlı seti (28 özellik, soy yok)',BAZ),('+ baba mesafe uyumu',BAZ+[ix['baba_mes']]),('+ anne mesafe uyumu',BAZ+[ix['anne_mes']]),('+ anne babası mesafe uyumu',BAZ+[ix['annebaba_mes']]),('+ baba + anne',BAZ+[ix['baba_mes'],ix['anne_mes']]),('+ baba + anne + anne babası',BAZ+[ix['baba_mes'],ix['anne_mes'],ix['annebaba_mes']]),('Yalnız 3 soy özelliği',[ix['baba_mes'],ix['anne_mes'],ix['annebaba_mes']])]
+    O=['# Soy mesafe uyumu testi (baba, anne, anne babası)','',f'Eğitim 2022–2024, sınama 2025–2026 ({len(set(RID[te])):,} koşu). Özellik = yavruların bu mesafe bandındaki log(A/E) eksi tüm bantlardaki log(A/E) (kısa <=1400, orta 1500–1799, uzun >=1800), yalnızca koşudan ÖNCEKİ yavrular, küçük örnek için yumuşatma (baba/anne babası k=20, bant >=100 start; anne k=5, bant >=10 start). Fark = piyasaya göre sınama log-kaybı iyileşmesi ×1000 ± SE (pozitif = iyi).','','| Model | Sınama farkı | Canlı sete göre ek |','|---|---|---|']
+    LB0=None
+    for ad,cols in sets:
+        b,se=fit(tr,cols); L=kayip(te,cols,b); mm,ss=fark(L)
+        if LB0 is None: LB0=L; O.append(f'| {ad} | {mm:+.2f} ± {ss:.2f} | - |')
+        else:
+            dd=1000*(LB0-L); O.append(f'| {ad} | {mm:+.2f} ± {ss:.2f} | {dd.mean():+.2f} ± {dd.std(ddof=1)/math.sqrt(len(dd)):.2f} |')
+        if 'Yalnız' not in ad and len(cols)>len(BAZ):
+            O.append('|  ↳ b: '+', '.join(f'{NAMES[c]} {bb:+.3f}±{s_:.3f}' for c,bb,s_ in zip(cols,b,se) if c not in BAZ)+' | |')
+    open(os.path.join(K,'veri','soy_mesafe_testi.md'),'w',encoding='utf-8').write('\n'.join(O)+'\n'); print('\n'.join(O)); raise SystemExit
 ESKI=list(range(14)); YENI=[14,15,16,17]
 modeller=[('Mevcut sabit çarpanlar (HS+MS+AP+JK)',None,None,False,SAB),
  ('Eğitilmiş: eski 14 özellik',ESKI,None,False,None),
