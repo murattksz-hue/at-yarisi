@@ -1197,3 +1197,10 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 - Güç kalibratörü p^k: AGF'li ilk yarıda k=0,50, ama ikinci yarıda log-kayıp kötüleşti (2,0625 → 2,0799); AGF'siz k=0,85, ikinci yarıda yine kötüleşti (1,9685 → 1,9828). **Kalibratör kullanılmadı** (örnek az, kararsız).
 - Alt gruplar: AGF'li eğim 0,29 (Arap hipodromları, 34 koşu) … 0,75; AGF'siz 0,84–1,12. Not: sabah AGF'si (dondurma anı) kapanışla kıyaslanamaz, piyasa log-kaybı karşılaştırması adil değil.
 - Sonuç: AGF'li v9'un %30+ olasılıkları fazla iddialı okunmalı; AGF'siz v9 olasılıkları olduğu gibi okunabilir. Liste BİRLEŞİK_10'dan geldiği için canlı sistem etkilenmiyor.
+
+## 2.12 — Ganyan → olasılık dönüşümü (goto_conversion fikri)
+`scripts/odds_donusum_testi.py` → `veri/odds_donusum_testi.md`. Sınama 2025–26, 11.704 koşu, fark ×1000 (ham normalizasyona göre):
+- Güç k=1,05 (şimdiki): +1,40 ± 0,34. Eğitimde seçilen k=1,09: +1,44 ± 0,62 (fark yok).
+- Shin: −13,01 ± 2,25. goto_conversion fikri: −23,08 ± 4,46; güce göre −24,48 ± 4,38 (iki yarıda da negatif).
+- p<%10 A/E: güç 0,984, goto 1,028, ham 0,939.
+- Sonuç: mevcut k=1,05 kalır, canlı sisteme değişiklik yok.
