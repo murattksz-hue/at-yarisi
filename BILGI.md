@@ -1189,3 +1189,11 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 
 ## 2.12 Sürpriz profili tüm koşan atlarda testi (`scripts/surpriz_profil_testi.py` → `veri/surpriz_profil_testi.md`)
 - Canlı 45 sürprizin normal kazananlardan ayrıldığı özellikler (önceki koşuda 7+, 13+ atlı koşu, HP sırası ilk 3 dışı, jokey değişti) uzun atlarda (p<%10, 174.727 at-koşu, 2022–26) piyasa ötesinde bilgi VERMEDİ: özellik sayısı 0→4 için A/E 0,96 / 0,91 / 0,92 / 0,93 / 0,98 (uzun at genel A/E 0,93); 4 özelliği birden taşıyanlar bile ≈ genel uzun at düzeyi. Tek tek: 7+ 0,94 (z −3,1), 13+ atlı 0,96, HP ilk 3 dışı 0,92, jokey değişti 0,93; hepsi genel 0,93'e yakın. Profil uzun atların zaten çoğunun ortak özelliği (ör. %72'sinde jokey değişmiş); sürprizleri diğer kazananlardan ayırır ama atı önceden seçtirmez.
+
+## 2.12 v9 kalibrasyonu (`scripts/v9_kalibrasyon.py` → `veri/v9_kalibrasyon.md`, calibration-and-ranking adımları)
+- Veri: dondurulmuş canlı v9 tahminleri (19.11–2.12), 222 koşu, 2.366 at-satırı. Örnek küçük, yön göstergesi.
+- **AGF'siz v9 iyi kalibre:** ortalama p / gerçek oran 1,00, eğim 0,97, Brier 0,0772 (sabit oran 0,0850). Güvenilirlik terimi 0,0002.
+- **AGF'li v9 yüksek olasılıklarda fazla uç:** eğim 0,65, sabit −0,66. En üst onlukta ort. p 0,337 → gerçek 0,249; p 0,4+ bölgesinde gerçek oran 0,22–0,38 (az at). Orta/alt bölgede kalibre. Brier 0,0814, güvenilirlik 0,0012.
+- Güç kalibratörü p^k: AGF'li ilk yarıda k=0,50, ama ikinci yarıda log-kayıp kötüleşti (2,0625 → 2,0799); AGF'siz k=0,85, ikinci yarıda yine kötüleşti (1,9685 → 1,9828). **Kalibratör kullanılmadı** (örnek az, kararsız).
+- Alt gruplar: AGF'li eğim 0,29 (Arap hipodromları, 34 koşu) … 0,75; AGF'siz 0,84–1,12. Not: sabah AGF'si (dondurma anı) kapanışla kıyaslanamaz, piyasa log-kaybı karşılaştırması adil değil.
+- Sonuç: AGF'li v9'un %30+ olasılıkları fazla iddialı okunmalı; AGF'siz v9 olasılıkları olduğu gibi okunabilir. Liste BİRLEŞİK_10'dan geldiği için canlı sistem etkilenmiyor.
