@@ -90,6 +90,8 @@ for key in sorted(R):
         H[r['kod']].append((f(r['mesafe']) or 0,s,(r['pist'] or '').strip()))
         x=HS[(r['kod'],key[1])]; x[0]+=1; x[1]+=(s==1); x[2]+=bool(s and s<=3)
 X=np.array(XS);LP=np.array(LP);Y=np.array(Y);RID=np.array(RID);DT=np.array(DT)
+if os.environ.get('DUMP'):   # DUMP=<dosya.npz>: özellik matrisini yaz ve çık (liste_egit.py kullanır; canlı dosyaları yazmaz)
+    np.savez_compressed(os.environ['DUMP'],X=X,LP=LP,Y=Y,RID=RID,DT=DT,NAMES=np.array(NAMES)); print('dump',X.shape); raise SystemExit
 tr=DT<'2025-01-01';te=~tr
 def parca(mask):
     idx=np.where(mask)[0]; r=RID[idx]; ofs=np.r_[0,np.where(np.diff(r)!=0)[0]+1]
