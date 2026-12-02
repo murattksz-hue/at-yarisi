@@ -1,6 +1,6 @@
 # Sürpriz kazananlar — 2026-12-01
 
-Kayıtlı kazanan: 15 · sürpriz (herhangi bir tanım): 8. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 16 · sürpriz (herhangi bir tanım): 8. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
@@ -70,17 +70,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 37 · **A10**: 64 · diğer kazananlar: 115
+Sürpriz **G**: 44 · **A10**: 71 · diğer kazananlar: 122
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %81 (30/37) | %72 (46/64) | %57 (66/115) |
-| iç kulvar (start ≤3) | %24 (9/37) | %25 (16/64) | %30 (35/115) |
-| 💰 para girişi | %11 (4/36) | %19 (12/62) | %42 (42/100) |
-| 🤫 AGF sessiz | %36 (13/36) | %26 (16/62) | %9 (9/99) |
-| AGF'li model ilk 3'te | %5 (2/37) | %17 (11/64) | %83 (95/115) |
-| AGF'siz model ilk 3'te | %3 (1/37) | %16 (10/64) | %84 (97/115) |
-| pist yüzeyi değişti | %31 (11/36) | %32 (19/60) | %20 (22/108) |
-| mesafe ≥200 m değişti | %50 (18/36) | %45 (27/60) | %45 (49/108) |
+| jokey değişti | %77 (34/44) | %70 (50/71) | %60 (73/122) |
+| iç kulvar (start ≤3) | %23 (10/44) | %24 (17/71) | %30 (37/122) |
+| 💰 para girişi | %14 (6/43) | %20 (14/69) | %42 (45/108) |
+| 🤫 AGF sessiz | %30 (13/43) | %23 (16/69) | %8 (9/107) |
+| AGF'li model ilk 3'te | %5 (2/44) | %15 (11/71) | %83 (101/122) |
+| AGF'siz model ilk 3'te | %5 (2/44) | %15 (11/71) | %84 (103/122) |
+| pist yüzeyi değişti | %30 (13/43) | %31 (21/67) | %19 (22/115) |
+| mesafe ≥200 m değişti | %51 (22/43) | %46 (31/67) | %44 (51/115) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
