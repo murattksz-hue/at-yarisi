@@ -1210,3 +1210,6 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 
 ## 3.12 — Hava ve gözden kaçan kazanan (kullanıcı fikri: hava koşuyu süpriz bitirir)
 `scripts/hava_surpriz_testi.py` → `veri/hava_surpriz_testi.md`. Hava verisi olan günler (1.5–18.11.2026), 3.410 koşu, gözden kaçan kazanan (ganyan ≥10) gerçek/beklenen (piyasa güç k=1,05): genel 0,97. Islaklığa göre kuru 0,99 (z −0,27), hafif 1,00, ıslak 0,89 (z −1,13). Sıcaklık: soğuk 0,73 (n=70, z −0,92), ılık 0,97, sıcak 0,99. Pist türü içinde (kum/sentetik/çim) ıslak da anlamsız (|z|≤1,4). Sonuç: hava, gözden kaçan kazananı piyasanın beklediğinden fazla çıkarmıyor (ıslakta yönü tersine, anlamsız). Önceki hava_etkisi ile uyumlu.
+
+## 3.12 — Hava takibi başladı
+`scripts/hava_kayit.py` (yeni) + `canli_takip.py`'ye try/except sarılı tek çağrı. Biten her koşu için hava/pist durumu `veri/agf_kayit/hava_takip.csv` (kaynak ebayi 'hava'). 19.11–3.12 geçmişi (30 hipodrom-günü, 236 koşu) gün sonu okumasıyla dolduruldu. Süpriz gruplarına göre gözlem (kullanıcı isteği): kum nemli/ıslak 5 hip-gün 43 koşu 17 süpriz (%40), kum normal 186 koşuda 53 (%28); 2.12 Şanlıurfa (puslu, nemli kum) 9 koşunun 7'si süpriz. Gruplar küçük.

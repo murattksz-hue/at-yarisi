@@ -17,6 +17,9 @@ def ebayi_bitis():   # {kosu_no: {at: bitiş}} ; koşmayan at dahil edilmez
         if d: out[str(k['NO'])]=d
     return out
 EBB=ebayi_bitis()
+if not SURUM:   # hava takibi (3.12): biten koşular için hava/pist durumu kaydı; hata canlı akışı bozmaz
+    try: subprocess.run([sys.executable,'-I',os.path.join(os.path.dirname(os.path.abspath(__file__)),'hava_kayit.py'),sys.argv[1],hip],timeout=90)
+    except Exception: pass
 era='today' if g==datetime.date.today() else 'past'
 tq=urllib.parse.quote(g.strftime('%d/%m/%Y'),safe='')
 ana=subprocess.run(['curl','-sS','--max-time','90',f"https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih={tq}"],capture_output=True).stdout.decode('utf-8','replace')
