@@ -1207,3 +1207,6 @@ Canlıya uygulanmadı (onay bekliyor): KGS + v9 tarzı özelliklerin eklenmesi, 
 
 ### 2.12 düzeltme: goto_conversion resmi formülle
 Önceki koşuda SE yanlıştı. Repodaki formül SE=sqrt(1−p), çıkış p−SE·step. Düzeltilmiş sonuç (sınama 2025–26, ×1000): goto −6,70 ± 1,30 (ham normalizasyona göre), güç k=1,05'e göre −8,09 ± 1,27, iki yarıda da negatif (−11,2; −4,9). p<%10 A/E 0,969. Yine güç k=1,05 daha iyi, k değişmez. (Eski −23,08 sonucu hatalıydı.)
+
+## 3.12 — Hava ve gözden kaçan kazanan (kullanıcı fikri: hava koşuyu süpriz bitirir)
+`scripts/hava_surpriz_testi.py` → `veri/hava_surpriz_testi.md`. Hava verisi olan günler (1.5–18.11.2026), 3.410 koşu, gözden kaçan kazanan (ganyan ≥10) gerçek/beklenen (piyasa güç k=1,05): genel 0,97. Islaklığa göre kuru 0,99 (z −0,27), hafif 1,00, ıslak 0,89 (z −1,13). Sıcaklık: soğuk 0,73 (n=70, z −0,92), ılık 0,97, sıcak 0,99. Pist türü içinde (kum/sentetik/çim) ıslak da anlamsız (|z|≤1,4). Sonuç: hava, gözden kaçan kazananı piyasanın beklediğinden fazla çıkarmıyor (ıslakta yönü tersine, anlamsız). Önceki hava_etkisi ile uyumlu.
