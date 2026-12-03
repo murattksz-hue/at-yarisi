@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:31 | 2. | 4 | 4 | ✓ | ✓ | 0.02 | 4→4 | 4→4 |
 | İzmir | 4 | 15:00 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
 | İzmir | 4 | 15:00 | 2. | 1 | 1 | ✓ | ✓ | 0.04 | 1→1 | 1→1 |
+| İzmir | 5 | 15:31 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 3→6 | 3→6 |
+| İzmir | 5 | 15:31 | 2. | 6 | 6 | ✓ | ✓ | 0.58 | 6→6 | 6→6 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 TİMBİRBİKE KG SK TJK %2.45 / ebayi %2.48, 2 HAREMLİ KIZ KG SK TJK %2.31 / ebayi %2.32, 3 KIVIRCIKKIZ KG DB TJK %4.72 / ebayi %4.73, 4 GÖKDİL KG K DB TJK %26.56 / ebayi %26.42, 5 YILDIZTEPE KG DB SK TJK %7.99 / ebayi %8.07, 6 KIZIM MERYEM DB SKG SK TJK %16.85 / ebayi %16.8, 7 EFOR DB SK TJK %15.78 / ebayi %15.72, 8 TAM YOL KG DB SK TJK %8.97 / ebayi %9.05, 9 YILDIZ SULTAN KG DB SK TJK %2.87 / ebayi %2.89, 10 FIGHT FOR ME DB SK SGKR TJK %11.49 / ebayi %11.52
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 TİMBİRBİKE KG SK TJK %1.77 / ebayi %1.76, 2 HAREMLİ KIZ KG SK TJK %2.07 / ebayi %2.08, 4 GÖKDİL KG K DB TJK %32.6 / ebayi %32.59, 5 YILDIZTEPE KG DB SK TJK %6.92 / ebayi %6.93, 6 KIZIM MERYEM DB SKG SK TJK %16.98 / ebayi %16.97, 8 TAM YOL KG DB SK TJK %7.64 / ebayi %7.66, 10 FIGHT FOR ME DB SK SGKR TJK %9.79 / ebayi %9.78
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 SERİNTEPE KG DB SK TJK %20.85 / ebayi %20.84, 2 BER KEMAL KG GKR TJK %10.67 / ebayi %10.71, 3 BABY ARYA KG DB SK TJK %12.63 / ebayi %12.6, 4 KIVILCIM ATEŞİ KG DB TJK %5.21 / ebayi %5.22, 5 YETİM AMCA KG DB SK TJK %13.7 / ebayi %13.66, 7 ŞİFNE EFESİ DB SK TJK %1.47 / ebayi %1.48, 8 TEKİR BEYİ KG DB SK TJK %2.52 / ebayi %2.5, 9 GÜRSELHAN DB SKG SK TJK %17.71 / ebayi %17.74
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 DAELLA K DB TJK %6.39 / ebayi %6.44, 2 NO BRAKES KG K DB TJK %4.45 / ebayi %4.46, 3 SONANDA SK TJK %29.86 / ebayi %29.28, 5 SUPERTRAMP KG DB SK TJK %5.06 / ebayi %5.09, 6 HOLY SK TJK %32.87 / ebayi %33.2, 7 SMYRNA POWER DB SKG SK TJK %17.47 / ebayi %17.59, 8 FIREBLADE SKG SK TJK %2.42 / ebayi %2.46
