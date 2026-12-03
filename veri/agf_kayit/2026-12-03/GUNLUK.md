@@ -14,6 +14,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Antalya | 1 | 16:16 | 1. | 2 | 2 | ✓ | ✓ | 0.33 | 2→2 | 2→2 |
+| Antalya | 2 | 16:46 | 1. | 1 | 1 | ✓ | ✓ | 0.29 | 8→1 | 8→1 |
 | İzmir | 1 | 13:30 | 1. | 3 | 3 | ✓ | ✓ | 0.03 | 3→3 | 3→3 |
 | İzmir | 2 | 14:00 | 1. | 4 | 4 | ✓ | ✓ | 0.04 | 4→4 | 4→4 |
 | İzmir | 3 | 14:31 | 1. | 4 | 4 | ✓ | ✓ | 0.14 | 4→4 | 4→4 |
@@ -29,6 +30,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 ### Farklı çıkan atlar
 
 - Antalya 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 AKÇİVİ KG SK TJK %14.64 / ebayi %14.38, 2 MUKATOVİÇ KG K GKR TJK %66.75 / ebayi %67.08, 3 AĞIR ŞEKİL KG SK TJK %4.46 / ebayi %4.54, 4 OMAÇ BEY KG K DB SK GKR TJK %2.01 / ebayi %1.98, 5 REKOR TAY KG K DB TJK %1.3 / ebayi %1.28, 6 SENAN KG DB SK TJK %3.83 / ebayi %3.79, 7 ÜNYE BEYİ KG DB SK TJK %1.37 / ebayi %1.35, 8 ZOR AĞA KG K DB TJK %1.98 / ebayi %1.93, 9 ASUMAN ABLA KG SK GKR TJK %0.56 / ebayi %0.6, 10 DERİN DERYA KG DB SK TJK %1.45 / ebayi %1.43, 11 KIR PENÇE KG K TJK %1.65 / ebayi %1.63
+- Antalya 2. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 DRAGON IS FATHER SK TJK %39.41 / ebayi %39.7, 2 KING BALDWIN KG K TJK %13.34 / ebayi %13.38, 3 ARASIN KIZI KG K DB TJK %1.62 / ebayi %1.65, 4 BEAUTY ALYA K DB TJK %11.84 / ebayi %11.75, 5 BERNAMCAN KG DB SK TJK %1.89 / ebayi %1.86, 6 DUM SPIRO SPERO SK TJK %3.83 / ebayi %3.73, 8 OKLOHAMA SK TJK %10.8 / ebayi %10.72, 9 ALPERİN KIZI KG SK TJK %1.02 / ebayi %1.06, 10 KING İZZET KG DB SK TJK %10.81 / ebayi %10.73, 11 VİLDANIM KG DB SK TJK %0.56 / ebayi %0.57, 12 DELICIAS TURCAS SK TJK %4.3 / ebayi %4.28
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 REBEL HOOF KG SK TJK %6.51 / ebayi %6.5, 3 BOLD VOFİ KG DB SKG SK TJK %78.64 / ebayi %78.62, 4 GOOD LUCK LADY KG K DB TJK %3.65 / ebayi %3.68, 5 NIGHTMARE ENEMY KG K TJK %3.85 / ebayi %3.86
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 2 EKİNOX KG K TJK %1.84 / ebayi %1.85, 3 FIRTINA FEDAİSİ KG DB SK GKR TJK %10.52 / ebayi %10.53, 4 HIRÇIN DADAŞ KG K DB TJK %42.57 / ebayi %42.53, 5 TORUNUM FATİH KG SK TJK %3.96 / ebayi %3.97, 6 BALKAN SULTAN KG K DB GKR TJK %3.14 / ebayi %3.13, 7 HIRAETH KG DB SK TJK %24.23 / ebayi %24.26, 8 MİSKİ AMBER KG K DB TJK %1.74 / ebayi %1.73
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 TİMBİRBİKE KG SK TJK %2.45 / ebayi %2.48, 2 HAREMLİ KIZ KG SK TJK %2.31 / ebayi %2.32, 3 KIVIRCIKKIZ KG DB TJK %4.72 / ebayi %4.73, 4 GÖKDİL KG K DB TJK %26.56 / ebayi %26.42, 5 YILDIZTEPE KG DB SK TJK %7.99 / ebayi %8.07, 6 KIZIM MERYEM DB SKG SK TJK %16.85 / ebayi %16.8, 7 EFOR DB SK TJK %15.78 / ebayi %15.72, 8 TAM YOL KG DB SK TJK %8.97 / ebayi %9.05, 9 YILDIZ SULTAN KG DB SK TJK %2.87 / ebayi %2.89, 10 FIGHT FOR ME DB SK SGKR TJK %11.49 / ebayi %11.52
