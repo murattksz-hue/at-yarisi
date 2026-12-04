@@ -30,6 +30,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 5 | 19:00 | 2. | 4 | 4 | ✓ | ✓ | 0.78 | 4→4 | 4→4 |
 | İzmir | 6 | 19:30 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 5→2 | 5→2 |
 | İzmir | 6 | 19:30 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 4→2 | 4→2 |
+| İzmir | 7 | 20:02 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 9→3 | 9→3 |
 
 ### Farklı çıkan atlar
 
