@@ -22,6 +22,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 7 | 17:01 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | İzmir | 1 | 16:46 | 1. | 5 | 5 | ✓ | ✓ | 0.05 | 3→5 | 5→5 |
 | İzmir | 2 | 17:30 | 1. | 1 | 1 | ✓ | ✓ | 0.08 | 5→1 | 5→1 |
+| İzmir | 3 | 18:01 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 5→6 | 5→6 |
+| İzmir | 3 | 18:01 | 2. | 6 | 6 | ✓ | ✓ | 0.09 | 9→6 | 9→6 |
 
 ### Farklı çıkan atlar
 
@@ -30,3 +32,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Antalya 4. koşu (1. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 SALONIKATOR DB SKG SK TJK %18.08 / ebayi %18.32, 3 KING MAHİR SK TJK %30.49 / ebayi %30.16, 6 VAN KALESİ KG DB SK TJK %1.46 / ebayi %1.49, 7 ATOMİC FORCE K DB TJK %20.81 / ebayi %20.84, 8 MELİS HANIM DB SK TJK %7.83 / ebayi %7.88, 9 BLACK RUBY SK TJK %4.95 / ebayi %4.92
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 AKARCA URAS SK TJK %4.8 / ebayi %4.81, 2 DRAGON BLAZE DB SK TJK %4.48 / ebayi %4.43, 3 ERRAYN DB SK TJK %10.98 / ebayi %10.97, 4 HAN YUSUF KG DB SK TJK %8.49 / ebayi %8.54, 5 HEART OF ÖNER DB SKG SK TJK %58.76 / ebayi %58.75, 6 PRODUCER MAN KG K DB TJK %0.94 / ebayi %0.93, 7 VICTORY DRUNKEN KG DB SK TJK %6.17 / ebayi %6.2, 8 DO IT FOR LOVE KG K TJK %5.38 / ebayi %5.37
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 1 AVANOS EFESİ KG SK TJK %53.84 / ebayi %53.76, 2 ERSELEFE KG DB SK TJK %10.75 / ebayi %10.77, 3 AYBUGA KG TJK %1.53 / ebayi %1.52, 4 CİHAN ŞAHI KG GKR TJK %2.08 / ebayi %2.11, 5 KOPUK UÇURTMA KG DB SK TJK %20.68 / ebayi %20.7, 6 GÜNDEĞER KG DB SK TJK %1.65 / ebayi %1.67, 7 GÜRLER EFE KG SK TJK %0.62 / ebayi %0.63, 9 SUARTE KG DB SK TJK %0.63 / ebayi %0.62
+- İzmir 3. koşu (2. altılı; TJK görüntüsü 18:01, ebayi 18:01): 2 AYDİNÇ KG DB SK ÖG TJK %19.56 / ebayi %19.57, 3 İLKEJDER KG K DB TJK %2.75 / ebayi %2.84, 4 BOZ FELHAN KG SK SGKR TJK %0.88 / ebayi %0.89, 5 TEKNİKTAKTİK KG DB SK TJK %8.81 / ebayi %8.78, 6 TUĞRAPTAY KG K DB TJK %38.59 / ebayi %38.52, 10 TÜMERK SK TJK %7.14 / ebayi %7.17, 11 ILGARCAN K DB TJK %1.23 / ebayi %1.2
