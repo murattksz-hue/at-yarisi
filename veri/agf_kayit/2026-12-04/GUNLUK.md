@@ -19,9 +19,11 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 4 | 15:30 | 1. | 3 | 3 | ✓ | ✓ | 0.33 | 3→3 | 3→3 |
 | Antalya | 5 | 16:00 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 1→4 |
 | Antalya | 6 | 16:30 | 1. | 5 | 5 | ✓ | ✓ | 0.0 | 5→5 | 5→5 |
+| İzmir | 1 | 16:46 | 1. | 5 | 5 | ✓ | ✓ | 0.05 | 3→5 | 5→5 |
 
 ### Farklı çıkan atlar
 
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ÇİLDUTAY KG DB SK TJK %14.39 / ebayi %14.4, 2 AYOLA KG K DB TJK %1.88 / ebayi %1.92, 3 BUZLUBADEM K DB TJK %7.22 / ebayi %7.26, 5 FERATUN KG K DB TJK %12.28 / ebayi %12.26, 6 GÜZEL BANU KG K TJK %4.79 / ebayi %4.81, 7 HÜMANIN GÜLÜ KG SK TJK %3.61 / ebayi %3.6, 8 MENESSAL KG SK TJK %2.12 / ebayi %2.17, 9 MOSKOVALI TANYA KG SK TJK %35.44 / ebayi %35.26, 10 ÜZMEZ KG DB SK GKR TJK %4.94 / ebayi %4.97, 11 VİÇE HANIM DB SK TJK %12.27 / ebayi %12.32
 - Antalya 3. koşu (1. altılı; TJK görüntüsü 14:57, ebayi 15:00): 1 DİLHUN KG K DB TJK %15.81 / ebayi %15.79, 3 HAYATIMINCANI KG DB SK TJK %8.79 / ebayi %8.84, 5 DAĞ YONCASI KG K DB TJK %3.71 / ebayi %3.68, 6 BERNAHANIM KG SK TJK %1.37 / ebayi %1.35, 8 MİSS KÜBRA KG DB SK TJK %14.13 / ebayi %14.21, 9 LAVİN FIRTINASI KG SK TJK %1.26 / ebayi %1.25, 10 SUFLE KG DB SK TJK %13.45 / ebayi %13.5, 11 BUDABEŞTE GÜLÜ KG DB SK GKR TJK %2.57 / ebayi %2.54, 12 CAVİDANCAN KG K TJK %3.36 / ebayi %3.35, 13 ZAMAN HARİKA KG K TJK %12.35 / ebayi %12.37, 14 AYSUNAR KG DB SK TJK %0.55 / ebayi %0.53, 15 CÜDA KG K TJK %7.23 / ebayi %7.25
 - Antalya 4. koşu (1. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 SALONIKATOR DB SKG SK TJK %18.08 / ebayi %18.32, 3 KING MAHİR SK TJK %30.49 / ebayi %30.16, 6 VAN KALESİ KG DB SK TJK %1.46 / ebayi %1.49, 7 ATOMİC FORCE K DB TJK %20.81 / ebayi %20.84, 8 MELİS HANIM DB SK TJK %7.83 / ebayi %7.88, 9 BLACK RUBY SK TJK %4.95 / ebayi %4.92
+- İzmir 1. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 AKARCA URAS SK TJK %4.8 / ebayi %4.81, 2 DRAGON BLAZE DB SK TJK %4.48 / ebayi %4.43, 3 ERRAYN DB SK TJK %10.98 / ebayi %10.97, 4 HAN YUSUF KG DB SK TJK %8.49 / ebayi %8.54, 5 HEART OF ÖNER DB SKG SK TJK %58.76 / ebayi %58.75, 6 PRODUCER MAN KG K DB TJK %0.94 / ebayi %0.93, 7 VICTORY DRUNKEN KG DB SK TJK %6.17 / ebayi %6.2, 8 DO IT FOR LOVE KG K TJK %5.38 / ebayi %5.37
