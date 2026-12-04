@@ -15,7 +15,9 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Antalya | 1 | 14:00 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
 | Antalya | 2 | 14:30 | 1. | 9 | 9 | ✓ | ✗ | 0.18 | 9→9 | 9→9 |
+| Antalya | 3 | 15:01 | 1. | 1 | 1 | ✓ | ✓ | 0.08 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ÇİLDUTAY KG DB SK TJK %14.39 / ebayi %14.4, 2 AYOLA KG K DB TJK %1.88 / ebayi %1.92, 3 BUZLUBADEM K DB TJK %7.22 / ebayi %7.26, 5 FERATUN KG K DB TJK %12.28 / ebayi %12.26, 6 GÜZEL BANU KG K TJK %4.79 / ebayi %4.81, 7 HÜMANIN GÜLÜ KG SK TJK %3.61 / ebayi %3.6, 8 MENESSAL KG SK TJK %2.12 / ebayi %2.17, 9 MOSKOVALI TANYA KG SK TJK %35.44 / ebayi %35.26, 10 ÜZMEZ KG DB SK GKR TJK %4.94 / ebayi %4.97, 11 VİÇE HANIM DB SK TJK %12.27 / ebayi %12.32
+- Antalya 3. koşu (1. altılı; TJK görüntüsü 14:57, ebayi 15:00): 1 DİLHUN KG K DB TJK %15.81 / ebayi %15.79, 3 HAYATIMINCANI KG DB SK TJK %8.79 / ebayi %8.84, 5 DAĞ YONCASI KG K DB TJK %3.71 / ebayi %3.68, 6 BERNAHANIM KG SK TJK %1.37 / ebayi %1.35, 8 MİSS KÜBRA KG DB SK TJK %14.13 / ebayi %14.21, 9 LAVİN FIRTINASI KG SK TJK %1.26 / ebayi %1.25, 10 SUFLE KG DB SK TJK %13.45 / ebayi %13.5, 11 BUDABEŞTE GÜLÜ KG DB SK GKR TJK %2.57 / ebayi %2.54, 12 CAVİDANCAN KG K TJK %3.36 / ebayi %3.35, 13 ZAMAN HARİKA KG K TJK %12.35 / ebayi %12.37, 14 AYSUNAR KG DB SK TJK %0.55 / ebayi %0.53, 15 CÜDA KG K TJK %7.23 / ebayi %7.25
