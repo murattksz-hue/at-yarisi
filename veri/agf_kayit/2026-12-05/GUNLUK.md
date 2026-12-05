@@ -22,6 +22,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 7 | 17:01 | 1. | 12 | 12 | ✓ | ✓ | 0.0 | 12→12 | 12→12 |
 | İstanbul | 1 | 16:46 | 1. | 1 | 1 | ✓ | ✓ | 0.13 | 1→1 | 1→1 |
 | İstanbul | 2 | 17:30 | 1. | 2 | 2 | ✓ | ✓ | 0.12 | 2→2 | 2→2 |
+| İstanbul | 3 | 18:00 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| İstanbul | 3 | 18:00 | 2. | 2 | 2 | ✓ | ✓ | 0.13 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -29,3 +31,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 3. koşu (1. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 FUAT HAN DB SKG SK TJK %0.57 / ebayi %0.56, 3 SAND PIPER SKG SK TJK %53.94 / ebayi %54.06, 4 SAVCI BEY KG K TJK %17.07 / ebayi %17.01, 6 SOWER KG SK TJK %9.42 / ebayi %9.4, 7 TEMERARIO KG SK TJK %4.08 / ebayi %4.07, 8 LO SIENTO BB DB SK TJK %3.28 / ebayi %3.29, 9 QUEEN LARA KG K DB TJK %1.51 / ebayi %1.49, 10 WHITE WRIST KG DB SK TJK %3.89 / ebayi %3.88
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 DON ÇİÇİ K TJK %55.59 / ebayi %55.46, 2 ADRASTOS TJK %0.97 / ebayi %0.96, 3 BAYHAKAN DB SK TJK %0.5 / ebayi %0.48, 4 BEST LINE KG DB SK TJK %12.7 / ebayi %12.75, 5 JOHNY BLAZE KG K DB SKG SK TJK %0.3 / ebayi %0.29, 6 MARMARALI KG K DB TJK %18.6 / ebayi %18.65, 8 SUPER NATA KG DB SK TJK %4.08 / ebayi %4.11, 9 ULTİMATOR KG K DB TJK %3.4 / ebayi %3.47, 10 WIND OF FEAR KG K DB TJK %0.92 / ebayi %0.9, 11 STORM OF SARYA DB SK TJK %2.7 / ebayi %2.68
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 1 MAKİNİST SKG SK TJK %32.94 / ebayi %33.03, 2 SARUNAS DB SK TJK %39.77 / ebayi %39.65, 3 VENUS DOOM KG SK TJK %17.99 / ebayi %17.96, 4 MR HERMES DB TJK %7.04 / ebayi %7.08, 6 SWEET LADY SKG SK TJK %1.42 / ebayi %1.44
+- İstanbul 3. koşu (2. altılı; TJK görüntüsü 17:58, ebayi 18:00): 1 ARNAVUT KIZ K TJK %11.68 / ebayi %11.64, 3 BOUNDLESS POWER KG K DB TJK %12.7 / ebayi %12.67, 4 HERKHAN STAR SK TJK %12.94 / ebayi %13.07, 6 HAMA DESTINATION DB SKG SK TJK %2.28 / ebayi %2.27, 7 ANGEL OF TIME K DB TJK %9.32 / ebayi %9.27, 8 LADY BEGÜM KG DB SK TJK %13.22 / ebayi %13.2, 9 SHELDON KG SK TJK %2.38 / ebayi %2.37, 10 HEAVEN LIGHT KG DB SK TJK %4.33 / ebayi %4.35, 11 NO MORE SORROW KG DB SK TJK %4.45 / ebayi %4.47
