@@ -24,6 +24,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 2 | 17:30 | 1. | 2 | 2 | ✓ | ✓ | 0.12 | 2→2 | 2→2 |
 | İstanbul | 3 | 18:00 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | İstanbul | 3 | 18:00 | 2. | 2 | 2 | ✓ | ✓ | 0.13 | 2→2 | 2→2 |
+| İstanbul | 4 | 18:30 | 1. | 12 | 12 | ✓ | ✓ | 0.0 | 3→12 | 3→12 |
+| İstanbul | 4 | 18:30 | 2. | 12 | 12 | ✓ | ✓ | 0.18 | 12→12 | 12→12 |
 
 ### Farklı çıkan atlar
 
@@ -32,3 +34,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 DON ÇİÇİ K TJK %55.59 / ebayi %55.46, 2 ADRASTOS TJK %0.97 / ebayi %0.96, 3 BAYHAKAN DB SK TJK %0.5 / ebayi %0.48, 4 BEST LINE KG DB SK TJK %12.7 / ebayi %12.75, 5 JOHNY BLAZE KG K DB SKG SK TJK %0.3 / ebayi %0.29, 6 MARMARALI KG K DB TJK %18.6 / ebayi %18.65, 8 SUPER NATA KG DB SK TJK %4.08 / ebayi %4.11, 9 ULTİMATOR KG K DB TJK %3.4 / ebayi %3.47, 10 WIND OF FEAR KG K DB TJK %0.92 / ebayi %0.9, 11 STORM OF SARYA DB SK TJK %2.7 / ebayi %2.68
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 1 MAKİNİST SKG SK TJK %32.94 / ebayi %33.03, 2 SARUNAS DB SK TJK %39.77 / ebayi %39.65, 3 VENUS DOOM KG SK TJK %17.99 / ebayi %17.96, 4 MR HERMES DB TJK %7.04 / ebayi %7.08, 6 SWEET LADY SKG SK TJK %1.42 / ebayi %1.44
 - İstanbul 3. koşu (2. altılı; TJK görüntüsü 17:58, ebayi 18:00): 1 ARNAVUT KIZ K TJK %11.68 / ebayi %11.64, 3 BOUNDLESS POWER KG K DB TJK %12.7 / ebayi %12.67, 4 HERKHAN STAR SK TJK %12.94 / ebayi %13.07, 6 HAMA DESTINATION DB SKG SK TJK %2.28 / ebayi %2.27, 7 ANGEL OF TIME K DB TJK %9.32 / ebayi %9.27, 8 LADY BEGÜM KG DB SK TJK %13.22 / ebayi %13.2, 9 SHELDON KG SK TJK %2.38 / ebayi %2.37, 10 HEAVEN LIGHT KG DB SK TJK %4.33 / ebayi %4.35, 11 NO MORE SORROW KG DB SK TJK %4.45 / ebayi %4.47
+- İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:27, ebayi 18:30): 2 GÜROBASI DB SKG SK YP TJK %1.29 / ebayi %1.3, 3 HARESE KG DB SK TJK %19.72 / ebayi %19.54, 4 SİNSİNATEŞİ SK TJK %2.5 / ebayi %2.46, 5 KAFKAESQUE KG DB SK TJK %2.01 / ebayi %2.0, 6 KOŞAN NUR KG DB SK TJK %4.73 / ebayi %4.71, 7 SUBİKE KG DB TJK %0.93 / ebayi %0.92, 8 PENÇSİR KG DB SK GKR TJK %2.97 / ebayi %3.0, 9 LEONİDAS DB SK YP TJK %1.42 / ebayi %1.41, 10 GÜMBÜR ŞAH KG K TJK %7.61 / ebayi %7.68, 11 EGETAY KG GKR TJK %0.96 / ebayi %0.95, 12 GELİLEO KG K DB SK TJK %43.32 / ebayi %43.5, 13 ÖNCÜER K TJK %6.09 / ebayi %6.08
