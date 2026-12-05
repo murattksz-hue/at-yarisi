@@ -1,52 +1,52 @@
 # Geçmişten öğrenilen koşu riski (segment bazında)
 
-Kaynak at_gecmisi 2022–2026-12-04, ganyan ve tek kazanan tam koşular. Risk ölçüsü: **kazananın piyasa ilk 3 dışından gelmesi** ve **gözden kaçan kazanan (ganyan >=10)**. Genel ortalama bu iki ölçüde yaklaşık %31 ve %14.
+Kaynak at_gecmisi 2022–2026-12-05, ganyan ve tek kazanan tam koşular. Risk ölçüsü: **kazananın piyasa ilk 3 dışından gelmesi** ve **gözden kaçan kazanan (ganyan >=10)**. Genel ortalama bu iki ölçüde yaklaşık %31 ve %14.
 
 ## Tek boyutlu segmentler
 
 | Segment | Koşu | Favori kazandı | Ganyan>=10 kazanan | İlk 3 dışı kazanan |
 |---|---|---|---|---|
-| at:15+ at | 1,818 | %26 | %29 | %49 |
-| cesit:Arap Handikap | 4,219 | %28 | %20 | %43 |
+| at:15+ at | 1,819 | %26 | %29 | %49 |
+| cesit:Arap Handikap | 4,222 | %28 | %20 | %43 |
 | hip:Şanlıurfa | 2,171 | %29 | %20 | %40 |
 | yas:5+ | 206 | %24 | %15 | %40 |
-| at:12-14 at | 5,624 | %30 | %22 | %40 |
+| at:12-14 at | 5,626 | %30 | %22 | %40 |
 | hip:Diyarbakır | 540 | %26 | %16 | %40 |
 | hip:Elazığ | 1,978 | %33 | %15 | %35 |
-| yas:4+ | 7,886 | %34 | %16 | %35 |
-| cesit:İngiliz Handikap | 4,839 | %32 | %15 | %34 |
+| yas:4+ | 7,888 | %34 | %16 | %35 |
+| cesit:İngiliz Handikap | 4,841 | %32 | %15 | %34 |
 | cesit:Arap Satış | 365 | %30 | %16 | %34 |
-| at:9-11 at | 10,756 | %34 | %14 | %33 |
-| mesafe:1700-1999 | 5,132 | %33 | %14 | %33 |
+| at:9-11 at | 10,761 | %34 | %14 | %33 |
+| mesafe:1700-1999 | 5,133 | %33 | %14 | %33 |
 | hip:Bursa | 3,779 | %35 | %14 | %32 |
-| yas:3+ | 4,055 | %34 | %14 | %32 |
-| yas:4 | 3,936 | %34 | %14 | %32 |
-| cesit:Arap Maiden (kazanmamışlar) | 3,201 | %35 | %16 | %32 |
+| yas:3+ | 4,057 | %34 | %14 | %32 |
+| yas:4 | 3,938 | %34 | %14 | %32 |
+| cesit:Arap Maiden (kazanmamışlar) | 3,203 | %35 | %16 | %32 |
 | zemin:Çim | 8,293 | %35 | %15 | %32 |
-| mesafe:1200-1399 | 8,333 | %35 | %14 | %31 |
-| zemin:Kum | 17,798 | %35 | %14 | %31 |
+| mesafe:1200-1399 | 8,335 | %35 | %14 | %31 |
+| zemin:Kum | 17,811 | %35 | %14 | %31 |
 | hip:Kocaeli | 2,172 | %35 | %13 | %30 |
-| cesit:Arap Şartlı | 4,613 | %36 | %14 | %30 |
-| mesafe:1400-1699 | 10,649 | %37 | %14 | %30 |
+| cesit:Arap Şartlı | 4,616 | %36 | %14 | %30 |
+| mesafe:1400-1699 | 10,657 | %37 | %14 | %30 |
 | mesafe:<1200 | 785 | %38 | %15 | %30 |
-| cesit:İngiliz Satış | 603 | %39 | %14 | %30 |
+| cesit:İngiliz Satış | 604 | %39 | %14 | %30 |
 | hip:İstanbul | 5,710 | %37 | %14 | %29 |
 | cesit:Arap Grup | 272 | %43 | %16 | %29 |
 | cesit:İngiliz Grup | 436 | %41 | %16 | %29 |
-| mesafe:2000+ | 5,631 | %36 | %12 | %29 |
-| yas:3 | 10,847 | %36 | %14 | %29 |
+| mesafe:2000+ | 5,635 | %36 | %12 | %29 |
+| yas:3 | 10,853 | %36 | %14 | %29 |
 | hip:Adana | 3,791 | %37 | %14 | %29 |
 | hip:Ankara | 3,706 | %36 | %13 | %29 |
-| hip:İzmir | 4,788 | %36 | %13 | %29 |
-| zemin:Sentetik | 4,439 | %38 | %13 | %28 |
-| cesit:İngiliz Maiden (kazanmamışlar) | 3,335 | %38 | %14 | %28 |
+| hip:İzmir | 4,796 | %36 | %13 | %29 |
+| zemin:Sentetik | 4,441 | %38 | %13 | %28 |
+| cesit:İngiliz Maiden (kazanmamışlar) | 3,337 | %38 | %14 | %28 |
 | cesit:Arap KV | 1,295 | %38 | %12 | %27 |
-| hip:Antalya | 1,895 | %40 | %11 | %26 |
+| hip:Antalya | 1,902 | %40 | %11 | %26 |
 | cesit:İngiliz Diğer | 109 | %40 | %5 | %26 |
-| yas:2 | 3,590 | %40 | %10 | %24 |
-| cesit:İngiliz Şartlı | 5,237 | %40 | %10 | %24 |
-| cesit:İngiliz KV | 1,965 | %40 | %9 | %23 |
-| at:5-8 at | 12,332 | %41 | %8 | %22 |
+| yas:2 | 3,593 | %40 | %10 | %24 |
+| cesit:İngiliz Şartlı | 5,238 | %40 | %10 | %24 |
+| cesit:İngiliz KV | 1,966 | %40 | %9 | %23 |
+| at:5-8 at | 12,339 | %41 | %8 | %22 |
 
 ## En riskli kombinasyonlar (hipodrom | ırk çeşit | at sayısı, >=150 koşu)
 
@@ -77,7 +77,7 @@ Kaynak at_gecmisi 2022–2026-12-04, ganyan ve tek kazanan tam koşular. Risk ö
 
 | Segment | Koşu | Favori kazandı | Ganyan>=10 kazanan | İlk 3 dışı kazanan |
 |---|---|---|---|---|
-| kombo:Antalya|İngiliz Şartlı|5-8 at | 206 | %51 | %5 | %14 |
+| kombo:Antalya|İngiliz Şartlı|5-8 at | 207 | %51 | %5 | %14 |
 | kombo:İzmir|İngiliz Şartlı|5-8 at | 509 | %43 | %6 | %15 |
 | kombo:Adana|İngiliz Şartlı|5-8 at | 396 | %44 | %6 | %15 |
 | kombo:İzmir|Arap Şartlı|5-8 at | 254 | %43 | %7 | %16 |
@@ -87,8 +87,8 @@ Kaynak at_gecmisi 2022–2026-12-04, ganyan ve tek kazanan tam koşular. Risk ö
 | kombo:Ankara|İngiliz Şartlı|5-8 at | 502 | %39 | %8 | %19 |
 | kombo:Adana|İngiliz KV|5-8 at | 168 | %46 | %8 | %19 |
 | kombo:Elazığ|İngiliz Şartlı|5-8 at | 177 | %44 | %7 | %19 |
+| kombo:İzmir|İngiliz KV|5-8 at | 250 | %36 | %5 | %20 |
 | kombo:İstanbul|İngiliz KV|5-8 at | 369 | %41 | %6 | %20 |
-| kombo:İzmir|İngiliz KV|5-8 at | 249 | %37 | %5 | %20 |
-| kombo:İzmir|İngiliz Maiden (kazanmamışlar)|5-8 at | 169 | %44 | %7 | %21 |
 | kombo:İstanbul|Arap KV|5-8 at | 194 | %48 | %8 | %21 |
+| kombo:İzmir|İngiliz Maiden (kazanmamışlar)|5-8 at | 170 | %44 | %7 | %21 |
 | kombo:İstanbul|İngiliz Maiden (kazanmamışlar)|9-11 at | 211 | %38 | %11 | %21 |
