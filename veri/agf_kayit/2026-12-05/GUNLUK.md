@@ -19,8 +19,10 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 4 | 15:30 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 6→1 |
 | Adana | 5 | 16:01 | 1. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
 | Adana | 6 | 16:30 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
+| İstanbul | 1 | 16:46 | 1. | 1 | 1 | ✓ | ✓ | 0.13 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
 - Adana 2. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 2 REŞATBEYLİ DB SKG SK TJK %4.02 / ebayi %4.0, 3 ROYAL WARRIOR DB SKG SK TJK %10.48 / ebayi %10.47, 4 EL QUİMİCO SK TJK %5.66 / ebayi %5.69, 5 THAT BEATS ALL K DB TJK %24.73 / ebayi %24.74, 7 BABA DOÇKA K TJK %11.4 / ebayi %11.39, 9 MY BOY GÖKSU KG SK TJK %4.58 / ebayi %4.59, 10 SİGUEME SK TJK %1.82 / ebayi %1.84, 11 KING GÖKALP SKG SK TJK %13.77 / ebayi %13.74, 12 FAST FOTON KG K DB GKR TJK %2.2 / ebayi %2.22
 - Adana 3. koşu (1. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 FUAT HAN DB SKG SK TJK %0.57 / ebayi %0.56, 3 SAND PIPER SKG SK TJK %53.94 / ebayi %54.06, 4 SAVCI BEY KG K TJK %17.07 / ebayi %17.01, 6 SOWER KG SK TJK %9.42 / ebayi %9.4, 7 TEMERARIO KG SK TJK %4.08 / ebayi %4.07, 8 LO SIENTO BB DB SK TJK %3.28 / ebayi %3.29, 9 QUEEN LARA KG K DB TJK %1.51 / ebayi %1.49, 10 WHITE WRIST KG DB SK TJK %3.89 / ebayi %3.88
+- İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:46, ebayi 16:46): 1 DON ÇİÇİ K TJK %55.59 / ebayi %55.46, 2 ADRASTOS TJK %0.97 / ebayi %0.96, 3 BAYHAKAN DB SK TJK %0.5 / ebayi %0.48, 4 BEST LINE KG DB SK TJK %12.7 / ebayi %12.75, 5 JOHNY BLAZE KG K DB SKG SK TJK %0.3 / ebayi %0.29, 6 MARMARALI KG K DB TJK %18.6 / ebayi %18.65, 8 SUPER NATA KG DB SK TJK %4.08 / ebayi %4.11, 9 ULTİMATOR KG K DB TJK %3.4 / ebayi %3.47, 10 WIND OF FEAR KG K DB TJK %0.92 / ebayi %0.9, 11 STORM OF SARYA DB SK TJK %2.7 / ebayi %2.68
