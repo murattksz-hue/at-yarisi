@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:30 | 2. | 7 | 7 | ✓ | ✓ | 0.08 | 7→7 | 7→7 |
 | İzmir | 4 | 15:01 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | İzmir | 4 | 15:01 | 2. | 3 | 3 | ✓ | ✓ | 0.16 | 2→3 | 2→3 |
+| İzmir | 5 | 15:30 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| İzmir | 5 | 15:30 | 2. | 2 | 2 | ✓ | ✓ | 0.44 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ÖZTUĞ KG SK TJK %1.67 / ebayi %1.63, 2 ŞİMŞEKKIRAN KG DB SK TJK %4.09 / ebayi %4.11, 3 KAPTANPAŞALI KG DB TJK %7.01 / ebayi %7.18, 4 KOĞ TEPESİ KG SK TJK %7.33 / ebayi %7.43, 5 ABUZER BABA DB SKG SK YP TJK %18.11 / ebayi %18.03, 6 SEMEND BATUR KG DB SK TJK %2.82 / ebayi %2.83, 7 FREE BLOOD DB SK TJK %28.84 / ebayi %28.59, 8 JÖN ROME KG SK TJK %13.59 / ebayi %13.68, 9 CANYAMAN KG DB GKR TJK %16.52 / ebayi %16.53
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 ÖZTUĞ KG SK TJK %1.69 / ebayi %1.68, 2 ŞİMŞEKKIRAN KG DB SK TJK %3.86 / ebayi %3.84, 3 KAPTANPAŞALI KG DB TJK %6.78 / ebayi %6.83, 4 KOĞ TEPESİ KG SK TJK %7.3 / ebayi %7.36, 5 ABUZER BABA DB SKG SK YP TJK %19.12 / ebayi %19.09, 6 SEMEND BATUR KG DB SK TJK %2.93 / ebayi %2.94, 7 FREE BLOOD DB SK TJK %26.76 / ebayi %26.68, 8 JÖN ROME KG SK TJK %14.35 / ebayi %14.36
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 RED STORM KG DB SK TJK %16.05 / ebayi %16.14, 2 DROWZEE DB SK TJK %24.11 / ebayi %24.09, 3 EMREEFE KG K TJK %25.48 / ebayi %25.32, 4 FEBRİS KG SK TJK %14.26 / ebayi %14.19, 5 OBRADA DB SKG SK ÖG TJK %2.84 / ebayi %2.87, 6 AGE OF FIRE SK TJK %8.81 / ebayi %8.84, 7 MANCUNIAN BEDİİ KG DB SK TJK %1.61 / ebayi %1.62, 8 ESRARENGİZ SK TJK %3.62 / ebayi %3.67, 9 ICE BEAR DB SK TJK %3.22 / ebayi %3.26
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 EFSANEVİTAY KG K GKR TJK %15.47 / ebayi %15.4, 2 SENOZ FIRTINASI KG K DB TJK %42.21 / ebayi %41.77, 3 SONEJDER KG DB SK GKR TJK %0.58 / ebayi %0.6, 4 TRANSİSTHOR KG K TJK %7.04 / ebayi %7.3, 5 ÜNLÜ YİĞİT KG K TJK %20.24 / ebayi %20.38, 6 ALYA HANIM KG K GKR TJK %0.73 / ebayi %0.78, 7 LAYLA KG K TJK %4.36 / ebayi %4.37, 8 SAADIN CEVHERİ TJK %2.56 / ebayi %2.6, 9 YURTHİSAR KG DB SK GKR TJK %1.43 / ebayi %1.46, 10 YURTKURAN KG K TJK %5.39 / ebayi %5.34
