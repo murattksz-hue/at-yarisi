@@ -46,25 +46,25 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## İzmir 6. koşu — SHAWSHANK  `A10+AS10+A5`
 
-- KV-8 · 1400 m · Kum · 8 koşan · kesin ganyan **** (ganyan sırası 8)
-- AGF sabah 4.35 (4.) → son 4.33 (6.) · ganyan −60 dk — → −30 dk — → son —
+- KV-8 · 1400 m · Kum · 8 koşan · kesin ganyan **6.95** (ganyan sırası 4)
+- AGF sabah 4.35 (4.) → son 4.33 (6.) · ganyan −60 dk 19.65 → −30 dk 11.55 → son 7.0
 - Model sırası: AGF'li 6. (%5) · AGF'siz 5. · HP sırası 8. · start 6 · KGS 22
 - Önceki koşu: 2026-11-14 · 3. bitti (8 at, ganyan 5,35) · jokey değişti 1 · mesafe 200 m · pist değişti 0
-- **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim) ; AGF'siz model daha üstte (5. / AGF'li 6.)
+- **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim) ; ganyan son 30 dk'da 11.55→7 (💰) ; AGF'siz model daha üstte (5. / AGF'li 6.)
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 53 · **A10**: 82 · diğer kazananlar: 161
+Sürpriz **G**: 55 · **A10**: 87 · diğer kazananlar: 170
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %77 (41/53) | %70 (57/82) | %57 (92/161) |
-| iç kulvar (start ≤3) | %23 (12/53) | %23 (19/82) | %33 (53/161) |
-| 💰 para girişi | %15 (8/52) | %20 (16/79) | %40 (59/147) |
-| 🤫 AGF sessiz | %25 (13/52) | %20 (16/79) | %8 (11/146) |
-| AGF'li model ilk 3'te | %4 (2/53) | %13 (11/82) | %85 (137/161) |
-| AGF'siz model ilk 3'te | %8 (4/53) | %15 (12/82) | %86 (138/161) |
-| pist yüzeyi değişti | %31 (16/52) | %32 (25/78) | %20 (30/153) |
-| mesafe ≥200 m değişti | %54 (28/52) | %49 (38/78) | %40 (61/153) |
+| jokey değişti | %78 (43/55) | %71 (62/87) | %57 (97/170) |
+| iç kulvar (start ≤3) | %24 (13/55) | %23 (20/87) | %32 (54/170) |
+| 💰 para girişi | %17 (9/53) | %23 (19/84) | %40 (63/157) |
+| 🤫 AGF sessiz | %25 (13/53) | %19 (16/84) | %7 (11/156) |
+| AGF'li model ilk 3'te | %5 (3/55) | %15 (13/87) | %85 (145/170) |
+| AGF'siz model ilk 3'te | %9 (5/55) | %15 (13/87) | %85 (145/170) |
+| pist yüzeyi değişti | %30 (16/54) | %31 (26/83) | %19 (31/162) |
+| mesafe ≥200 m değişti | %56 (30/54) | %49 (41/83) | %38 (62/162) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
