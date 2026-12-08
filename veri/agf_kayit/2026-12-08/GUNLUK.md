@@ -29,6 +29,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 2 | 17:30 | 1. | 3 | 3 | ✓ | ✓ | 0.41 | 3→3 | 3→3 |
 | Antalya | 3 | 18:00 | 1. | 8 | 8 | ✓ | ✓ | 0.0 | 8→8 | 8→8 |
 | Antalya | 3 | 18:00 | 2. | 8 | 8 | ✓ | ✓ | 0.24 | 8→8 | 8→8 |
+| Antalya | 4 | 18:30 | 1. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
+| Antalya | 4 | 18:30 | 2. | 7 | 7 | ✓ | ✓ | 0.07 | 7→7 | 7→7 |
 
 ### Farklı çıkan atlar
 
@@ -41,3 +43,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Antalya 1. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 3 DRAVENOX KG DB TJK %23.56 / ebayi %23.54, 4 FULLSET DB SKG SK TJK %0.35 / ebayi %0.34, 7 LION MAN DB SKG SK TJK %7.53 / ebayi %7.49, 9 ROCINANTE DB SK TJK %18.16 / ebayi %18.15, 10 CARITA LINDA DB SK TJK %10.06 / ebayi %10.09, 11 ELİFCİM SK TJK %8.61 / ebayi %8.63, 12 IMMORTAL LOVE K DB TJK %6.99 / ebayi %7.02, 13 MADAME ADA KG K DB TJK %2.15 / ebayi %2.16
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 1 BAHRİYELİ ÇİKOK KG DB SK TJK %28.59 / ebayi %28.64, 2 KAFKAS CEYLANI KG DB SK TJK %1.06 / ebayi %1.07, 3 SÜPER ELOŞ K DB SKG SK TJK %51.86 / ebayi %51.45, 4 CENTURIES VICTORY DB SK TJK %1.43 / ebayi %1.47, 5 ILGAZ WIND DB SK TJK %15.46 / ebayi %15.68, 6 PİTON KIZ DB SKG SK TJK %0.64 / ebayi %0.66, 7 LAGRIMAS DEL SOL DB SK TJK %0.62 / ebayi %0.69
 - Antalya 3. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 AKLIMCAN KG K DB TJK %2.28 / ebayi %2.25, 2 SAADIN KASIRGASI KG DB TJK %1.31 / ebayi %1.3, 3 TUMBULKARAÜZÜM KG K TJK %4.36 / ebayi %4.33, 4 ERDİ BEY TJK %12.42 / ebayi %12.44, 5 UMUDUNU KAYBETME KG K DB TJK %4.2 / ebayi %4.23, 6 BABA ZAMAN KG DB SK TJK %19.93 / ebayi %19.69, 7 GÖKTUĞTAY KG TJK %3.3 / ebayi %3.39, 8 TAYYAR BEY KG SK TJK %28.91 / ebayi %28.97, 9 BELALI CİBEK KG DB SK TJK %9.25 / ebayi %9.32, 10 ÇELİKOVİÇ DB SK TJK %14.03 / ebayi %14.07
+- Antalya 4. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 1 KIZIL ARYA KG DB SK TJK %6.21 / ebayi %6.19, 2 YAYLA ÇİÇEĞİ KG SK TJK %11.05 / ebayi %11.03, 3 BODRUM RÜZGARI K TJK %14.27 / ebayi %14.24, 5 TORUN SADA DB SKG SK TJK %2.74 / ebayi %2.75, 7 CANSEFİRE KG K DB TJK %45.03 / ebayi %45.0, 8 YOLDERE GÜZELİ KG DB TJK %4.41 / ebayi %4.39, 9 GÜNŞİRAY KG DB TJK %1.8 / ebayi %1.87, 10 YEŞİL ADA KG SK TJK %1.81 / ebayi %1.82, 11 ZEYTİN GÜLÜ KG K DB TJK %1.22 / ebayi %1.28, 13 HEVSELİM KG SK TJK %0.32 / ebayi %0.33, 14 ESRİN HATUN KG DB SK TJK %0.78 / ebayi %0.77, 15 KIZIM ERVA KG DB TJK %4.69 / ebayi %4.68
