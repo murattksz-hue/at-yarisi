@@ -18,6 +18,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 3 | 14:00 | 1. | 2 | 2 | ✓ | ✓ | 0.37 | 1→2 | 1→2 |
 | Adana | 4 | 14:30 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | Adana | 4 | 14:30 | 2. | 2 | 2 | ✓ | ✓ | 0.21 | 2→2 | 2→2 |
+| Adana | 5 | 15:00 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 1→2 | 1→2 |
+| Adana | 5 | 15:00 | 2. | 2 | 2 | ✓ | ✓ | 0.11 | 10→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -25,3 +27,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 2. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 AKGÜL HANIM SKG SK TJK %2.34 / ebayi %2.35, 2 KATI HANIM SKG SK TJK %15.83 / ebayi %15.8, 3 ARDANUÇDAN KG DB SK TJK %19.89 / ebayi %19.94, 5 ASİ GÖNÜL KG DB SK TJK %32.99 / ebayi %33.31, 6 EFE SULTAN KG DB SK TJK %1.59 / ebayi %1.6, 7 İLTER KG K TJK %5.05 / ebayi %5.11, 9 KIZIM DAMLA KG SKG TJK %0.34 / ebayi %0.33, 10 LADY ŞAH KG K TJK %0.75 / ebayi %0.76, 11 MISS FİKRİYE KG DB SK TJK %10.98 / ebayi %11.07, 12 PAMUK YÜNÜ SK TJK %0.68 / ebayi %0.66, 13 SABRİNİN RÜZGARI KG DB SK TJK %0.6 / ebayi %0.59, 14 UÇAN TURBOCU DB TJK %2.88 / ebayi %2.86
 - Adana 3. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 PINEAL CODE SKG SK TJK %5.31 / ebayi %5.17, 2 MADAM ORACLE DB SK TJK %75.4 / ebayi %75.27, 3 SAVE YOUR TEARS SK TJK %0.56 / ebayi %0.52, 4 GOLDEN SOUL DB SKG SK TJK %1.29 / ebayi %1.25, 5 MİA STAR DB SK TJK %12.6 / ebayi %12.97, 6 STAR GATE K DB TJK %2.39 / ebayi %2.43, 7 DEEP GIRL KG DB SK TJK %1.58 / ebayi %1.57, 8 MY BLACK QUEEN KG K TJK %0.87 / ebayi %0.82
 - Adana 4. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 MISS DEVRAN KG K DB TJK %14.51 / ebayi %14.41, 2 TRUE ACTION SK TJK %24.43 / ebayi %24.22, 3 BOLD LOVE DB SK TJK %11.69 / ebayi %11.75, 4 AMORES SK TJK %4.63 / ebayi %4.64, 5 FINAL LEGEND SKG SK TJK %2.39 / ebayi %2.36, 6 KALİKİ TJK %1.46 / ebayi %1.49, 7 KONNICHIWA DB SK TJK %19.53 / ebayi %19.67, 8 LOLAN BEAUTY KG K TJK %10.19 / ebayi %10.29, 9 PINAR KG K TJK %2.26 / ebayi %2.27, 10 TOALA DB SK TJK %2.17 / ebayi %2.19, 11 TORYUMLU KG K TJK %6.73 / ebayi %6.72
+- Adana 5. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 SERÇE KIZI KG DB SK TJK %18.17 / ebayi %18.16, 2 ASTAKOS DB SKG SK TJK %35.91 / ebayi %35.8, 3 YILKAR KG K DB TJK %3.12 / ebayi %3.1, 4 BAYANPAPATYA K DB SK TJK %1.56 / ebayi %1.59, 6 FUNNY BELLA KG K TJK %5.21 / ebayi %5.31, 7 GÜLBEGÜM KG DB SK TJK %11.88 / ebayi %11.95, 8 GÜLGÜLAY SKG SK TJK %1.46 / ebayi %1.44, 9 KATI CANAN DB SK TJK %0.6 / ebayi %0.58, 10 MISRADA DB SKG SK TJK %8.94 / ebayi %8.89, 11 MOR GELİNCİK KG DB SK TJK %0.23 / ebayi %0.21, 13 SILANAZ KG DB SK TJK %10.71 / ebayi %10.79, 14 UYGURKIZI KG SK ÖG TJK %1.38 / ebayi %1.37
