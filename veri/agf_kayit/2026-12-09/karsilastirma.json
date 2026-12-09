@@ -97,5 +97,62 @@
     ]
    }
   ]
+ },
+ "İstanbul-2": {
+  "hipodrom": "İstanbul",
+  "kosu": 2,
+  "zaman": "14:00",
+  "tjk_goruntu": "14:00",
+  "ebayi_goruntu": "14:00",
+  "altililar": [
+   {
+    "altili": 1,
+    "favori_tjk": "1",
+    "favori_ebayi": "1",
+    "ayni_favori": true,
+    "ilk3_ayni": true,
+    "max_fark": 0.05,
+    "eslesmeyen": [],
+    "sabah_favori_tjk": "1",
+    "sabah_favori_ebayi": "1",
+    "atlar": [
+     {
+      "at": "1",
+      "ad": "ORBITAL FLAME K",
+      "tjk": 77.97,
+      "ebayi": 77.99,
+      "fark": 0.02
+     },
+     {
+      "at": "2",
+      "ad": "RECHARGE MY HEART KG DB SK",
+      "tjk": 7.97,
+      "ebayi": 7.97,
+      "fark": 0.0
+     },
+     {
+      "at": "3",
+      "ad": "THE AVENGER K",
+      "tjk": 11.28,
+      "ebayi": 11.32,
+      "fark": 0.04
+     },
+     {
+      "at": "4",
+      "ad": "TERRAFERMA KG K",
+      "tjk": 2.09,
+      "ebayi": 2.04,
+      "fark": -0.05
+     },
+     {
+      "at": "5",
+      "ad": "WESTERN RUNNER KG",
+      "tjk": 0.69,
+      "ebayi": 0.68,
+      "fark": -0.01
+     }
+    ]
+   }
+  ]
  }
 }
