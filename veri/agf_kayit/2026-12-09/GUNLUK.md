@@ -31,6 +31,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Şanlıurfa | 3 | 18:00 | 2. | 9 | 9 | ✓ | ✓ | 0.43 | 9→9 | 9→9 |
 | Şanlıurfa | 4 | 18:30 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
 | Şanlıurfa | 4 | 18:30 | 2. | 1 | 1 | ✓ | ✓ | 0.19 | 1→1 | 1→1 |
+| Şanlıurfa | 5 | 19:01 | 1. | 9 | 9 | ✓ | ✓ | 0.0 | 8→9 | 8→9 |
+| Şanlıurfa | 5 | 19:01 | 2. | 9 | 9 | ✓ | ✓ | 0.5 | 2→9 | 2→9 |
 
 ### Farklı çıkan atlar
 
@@ -44,3 +46,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 2 BERRYBELLA DB SKG SK TJK %12.91 / ebayi %13.01, 3 HEART SHOT DB SKG SK TJK %13.37 / ebayi %13.49, 4 CANOPUS DB SK TJK %22.92 / ebayi %23.24, 5 NORTHERN TOUCH KG K DB TJK %29.37 / ebayi %29.15, 6 SHUEN KG SK TJK %2.79 / ebayi %2.85, 7 PEARL GRAIN DB SK TJK %4.94 / ebayi %4.87, 8 BEST OF BEST KG SK TJK %3.65 / ebayi %3.47, 9 QUEEN LAGERTHA KG K DB TJK %2.67 / ebayi %2.56
 - Şanlıurfa 3. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 ALİYE ANA K TJK %5.15 / ebayi %5.24, 2 DİLEK ABLA KG SK TJK %13.68 / ebayi %13.77, 3 NERGİS SULTAN SKG SK TJK %4.75 / ebayi %4.77, 4 ATEŞ ŞEKERİ KG DB SK TJK %7.08 / ebayi %7.15, 5 BİLDENKIZIM KG K DB TJK %3.43 / ebayi %3.46, 6 BİR ASLAN KIZI KG K TJK %4.97 / ebayi %4.98, 7 EDA HATUN KG K TJK %1.2 / ebayi %1.21, 9 KÜÇÜKDEMİRCİK KG K TJK %47.71 / ebayi %48.14, 10 MİNAR KIZI KG K TJK %1.67 / ebayi %1.65, 11 MY LAGERTHA KG K TJK %1.02 / ebayi %1.04
 - Şanlıurfa 4. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 1 ZENGHAT KG SK TJK %17.87 / ebayi %17.68, 2 SERÜVENTAY KG K DB TJK %13.18 / ebayi %13.19, 3 ÇELİK ŞAHİN KG DB SK TJK %8.69 / ebayi %8.73, 4 MERTOLTAY KG DB SK TJK %4.86 / ebayi %4.92, 5 ENESPAŞA KG K TJK %4.66 / ebayi %4.72, 6 KRAL LAMİ KG DB SK TJK %16.45 / ebayi %16.35, 7 ASLIHANOĞLU KG K TJK %2.33 / ebayi %2.35, 8 AYSEL HANIM SKG SK TJK %0.7 / ebayi %0.68, 9 BÜCÜRÜK AKTAŞ KG K TJK %3.7 / ebayi %3.77, 10 ÇILGINKRAL KG DB SK TJK %10.98 / ebayi %10.93, 11 SERHAN ATEŞİ KG K TJK %1.29 / ebayi %1.28, 12 GÜNÇİÇEK KG K DB TJK %3.18 / ebayi %3.26, 13 ÖZ GÜMÜŞ KG DB SK TJK %10.8 / ebayi %10.81, 14 GÜLPAŞA KG SK TJK %1.3 / ebayi %1.33
+- Şanlıurfa 5. koşu (2. altılı; TJK görüntüsü 19:00, ebayi 19:00): 1 DAR SOKAK KG K TJK %10.42 / ebayi %10.34, 3 KING OVA KG DB SK TJK %1.91 / ebayi %1.83, 4 MARDİ GRAS K DB TJK %3.75 / ebayi %3.62, 6 TOUCH OF HEAVEN KG DB SK TJK %2.82 / ebayi %2.74, 7 VERMİTHRAX SKG SK TJK %3.34 / ebayi %3.26, 8 WAR COMANDER SK TJK %16.81 / ebayi %16.63, 9 SECRET ROYAL DB SK TJK %23.43 / ebayi %23.93, 10 THE HOCUS KG SK TJK %12.49 / ebayi %12.77, 11 EUROFIGHTER K DB TJK %2.53 / ebayi %2.49, 12 KORKMAZ KARDEŞLER KG DB SK TJK %11.67 / ebayi %11.58
