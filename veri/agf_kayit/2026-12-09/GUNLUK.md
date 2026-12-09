@@ -17,6 +17,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 2 | 14:00 | 1. | 1 | 1 | ✓ | ✓ | 0.05 | 1→1 | 1→1 |
 | İstanbul | 3 | 14:30 | 1. | 7 | 7 | ✓ | ✗ | 0.14 | 7→7 | 7→7 |
 | İstanbul | 3 | 14:30 | 2. | 7 | 7 | ✓ | ✓ | 0.05 | 7→7 | 7→7 |
+| İstanbul | 4 | 15:00 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| İstanbul | 4 | 15:00 | 2. | 2 | 2 | ✓ | ✓ | 0.24 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -24,3 +26,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 ORBITAL FLAME K TJK %77.97 / ebayi %77.99, 3 THE AVENGER K TJK %11.28 / ebayi %11.32, 4 TERRAFERMA KG K TJK %2.09 / ebayi %2.04, 5 WESTERN RUNNER KG TJK %0.69 / ebayi %0.68
 - İstanbul 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 BAY MENTOR DB SKG SK TJK %18.44 / ebayi %18.3, 3 AMO ALLER AMOS KG K TJK %2.43 / ebayi %2.44, 4 BLACK SOVERIGN KG DB SK BB TJK %3.07 / ebayi %3.05, 5 GOLDEN MONARCH KG SK TJK %18.25 / ebayi %18.34, 7 RISING WARRIOR SK TJK %25.34 / ebayi %25.41, 8 STAR BLAZE KG DB SK TJK %1.81 / ebayi %1.8, 9 ACE QUEEN K TJK %1.74 / ebayi %1.75, 10 MELLY YAHMAHN K DB TJK %16.1 / ebayi %16.06, 11 NERAVELLE KG SK TJK %0.43 / ebayi %0.44
 - İstanbul 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 BAY MENTOR DB SKG SK TJK %18.96 / ebayi %18.99, 2 AMENTES K TJK %10.75 / ebayi %10.74, 3 AMO ALLER AMOS KG K TJK %1.85 / ebayi %1.87, 5 GOLDEN MONARCH KG SK TJK %19.07 / ebayi %19.02, 6 HAYDAR USTA KG TJK %0.6 / ebayi %0.62, 7 RISING WARRIOR SK TJK %26.85 / ebayi %26.84, 8 STAR BLAZE KG DB SK TJK %1.69 / ebayi %1.7
+- İstanbul 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 STASERA K DB TJK %12.32 / ebayi %12.36, 2 VAYNAKH SK TJK %24.81 / ebayi %24.85, 3 CALEDONIE K DB TJK %5.56 / ebayi %5.51, 4 BIG AVALANCHE DB SK TJK %3.47 / ebayi %3.48, 6 CLARISSA KG SK TJK %15.08 / ebayi %15.32, 7 RETTILINEO FINALE SK TJK %4.43 / ebayi %4.45, 8 SEMİNTOSH K DB TJK %2.34 / ebayi %2.39, 9 SARILAR KIZI KG DB SK TJK %14.92 / ebayi %14.96, 12 PEANUT K TJK %8.46 / ebayi %8.51, 13 BIRD CAGE SKG SK TJK %0.23 / ebayi %0.24
