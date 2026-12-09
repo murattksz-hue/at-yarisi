@@ -27,6 +27,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 8 | 17:01 | 2. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
 | Şanlıurfa | 1 | 16:45 | 1. | 4 | 4 | ✓ | ✓ | 0.11 | 4→4 | 4→4 |
 | Şanlıurfa | 2 | 17:31 | 1. | 5 | 5 | ✓ | ✓ | 0.32 | 5→5 | 5→5 |
+| Şanlıurfa | 3 | 18:00 | 1. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
+| Şanlıurfa | 3 | 18:00 | 2. | 9 | 9 | ✓ | ✓ | 0.43 | 9→9 | 9→9 |
 
 ### Farklı çıkan atlar
 
@@ -38,3 +40,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 ERSANŞAH TJK %17.17 / ebayi %16.98, 3 SERT KALELİ KG DB SK TJK %29.17 / ebayi %29.42, 4 BAKA BABA KG DB SK TJK %19.2 / ebayi %18.89, 5 AĞA TALİP KG SK TJK %5.22 / ebayi %5.2, 6 BALDER KG K DB SK TJK %7.79 / ebayi %7.81, 7 BİNBİR FATİH SK TJK %9.55 / ebayi %9.86, 8 BALKI TAY KG DB TJK %6.64 / ebayi %6.66, 9 DİLBERAN SKG SK TJK %3.34 / ebayi %3.25
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 1 ALİZE RÜZGARI TJK %24.6 / ebayi %24.65, 2 BESRİCAN KIZI KG DB SK TJK %1.87 / ebayi %1.88, 3 ELMAS GÖZLÜM KG DB SK TJK %12.47 / ebayi %12.54, 4 YEŞİLVADİ GÜLÜ KG DB SK TJK %26.51 / ebayi %26.55, 5 AMBER KIZI KG SK TJK %2.83 / ebayi %2.81, 6 BAKIRCI GÜZEL KG SK TJK %1.39 / ebayi %1.35, 7 DERİN HANIM KG K TJK %1.69 / ebayi %1.67, 8 MERCAN ANA KG SK TJK %16.61 / ebayi %16.5, 9 SUZANAY KG DB SK TJK %6.98 / ebayi %6.96, 10 ŞEFTALİKIZI TJK %0.92 / ebayi %0.91, 11 YÜSRA KIZIM KG K DB TJK %4.11 / ebayi %4.18
 - Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 2 BERRYBELLA DB SKG SK TJK %12.91 / ebayi %13.01, 3 HEART SHOT DB SKG SK TJK %13.37 / ebayi %13.49, 4 CANOPUS DB SK TJK %22.92 / ebayi %23.24, 5 NORTHERN TOUCH KG K DB TJK %29.37 / ebayi %29.15, 6 SHUEN KG SK TJK %2.79 / ebayi %2.85, 7 PEARL GRAIN DB SK TJK %4.94 / ebayi %4.87, 8 BEST OF BEST KG SK TJK %3.65 / ebayi %3.47, 9 QUEEN LAGERTHA KG K DB TJK %2.67 / ebayi %2.56
+- Şanlıurfa 3. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 ALİYE ANA K TJK %5.15 / ebayi %5.24, 2 DİLEK ABLA KG SK TJK %13.68 / ebayi %13.77, 3 NERGİS SULTAN SKG SK TJK %4.75 / ebayi %4.77, 4 ATEŞ ŞEKERİ KG DB SK TJK %7.08 / ebayi %7.15, 5 BİLDENKIZIM KG K DB TJK %3.43 / ebayi %3.46, 6 BİR ASLAN KIZI KG K TJK %4.97 / ebayi %4.98, 7 EDA HATUN KG K TJK %1.2 / ebayi %1.21, 9 KÜÇÜKDEMİRCİK KG K TJK %47.71 / ebayi %48.14, 10 MİNAR KIZI KG K TJK %1.67 / ebayi %1.65, 11 MY LAGERTHA KG K TJK %1.02 / ebayi %1.04
