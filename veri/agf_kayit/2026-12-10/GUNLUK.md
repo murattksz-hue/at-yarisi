@@ -15,8 +15,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | İzmir | 1 | 13:30 | 1. | 1 | 1 | ✓ | ✓ | 0.07 | 1→1 | 1→1 |
 | İzmir | 2 | 14:00 | 1. | 3 | 3 | ✓ | ✓ | 0.1 | 3→3 | 3→3 |
+| İzmir | 3 | 14:30 | 1. | 6 | 6 | ✓ | ✓ | 0.17 | 6→6 | 6→6 |
+| İzmir | 3 | 14:30 | 2. | 6 | 6 | ✓ | ✓ | 0.13 | 6→6 | 6→6 |
 
 ### Farklı çıkan atlar
 
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 KUNTA DB SK TJK %65.48 / ebayi %65.41, 2 LİVİA KG SK GKR TJK %4.58 / ebayi %4.61, 5 BLUE STARLINK K TJK %0.83 / ebayi %0.86, 6 GOLDEN DOLPHIN KG SK TJK %4.48 / ebayi %4.44, 7 PRENSES BOTANİC KG DB SK TJK %13.5 / ebayi %13.57, 8 REYNA AZUL KG DB SK TJK %0.57 / ebayi %0.58, 9 ROSE OF THE EAST TJK %9.47 / ebayi %9.45, 10 TACIMAYVALIK KG K TJK %0.39 / ebayi %0.38
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 THUNDER JEST KG K TJK %21.5 / ebayi %21.45, 2 TOROS GÜZELİ KG DB SK TJK %7.29 / ebayi %7.27, 3 DUCENS MULIER DB SK TJK %32.57 / ebayi %32.54, 4 ROXELENA SKG SK TJK %22.19 / ebayi %22.29, 5 KIZIM ÇINAR KG SK GKR TJK %8.28 / ebayi %8.29, 6 VIOLET EIGHTEEN DB SK ÖG TJK %6.54 / ebayi %6.53
+- İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 SAĞLAMCAN KG DB SK TJK %17.25 / ebayi %17.26, 2 TUNCER KG DB SK TJK %5.45 / ebayi %5.37, 3 UMUT TAY DB SKG SK TJK %1.79 / ebayi %1.77, 4 KAYALARIN ŞAHI KG SK TJK %9.65 / ebayi %9.68, 5 RÜZGAR BARIŞ KG DB SK TJK %5.44 / ebayi %5.41, 6 SON İZCİ KG SK TJK %19.81 / ebayi %19.77, 7 UFKUN ÖTESİ DB TJK %3.29 / ebayi %3.27, 9 DEMON HUNTER KG DB SK TJK %13.08 / ebayi %13.25, 10 FIRTINA BEY DB TJK %10.51 / ebayi %10.5, 11 BEŞİR ÇAVUŞ KG DB SK TJK %4.04 / ebayi %4.05, 12 MADEİRA KG K DB TJK %4.51 / ebayi %4.47
+- İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 SAĞLAMCAN KG DB SK TJK %19.35 / ebayi %19.34, 2 TUNCER KG DB SK TJK %5.26 / ebayi %5.25, 3 UMUT TAY DB SKG SK TJK %1.29 / ebayi %1.28, 4 KAYALARIN ŞAHI KG SK TJK %8.84 / ebayi %8.79, 5 RÜZGAR BARIŞ KG DB SK TJK %4.86 / ebayi %4.83, 6 SON İZCİ KG SK TJK %23.47 / ebayi %23.6, 8 MEGAFAUNA KG SK TJK %1.34 / ebayi %1.33, 10 FIRTINA BEY DB TJK %9.43 / ebayi %9.44, 11 BEŞİR ÇAVUŞ KG DB SK TJK %3.63 / ebayi %3.61, 12 MADEİRA KG K DB TJK %3.97 / ebayi %3.96, 13 AFŞINTAY KG TJK %2.95 / ebayi %2.94
