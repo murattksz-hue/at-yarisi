@@ -1,13 +1,13 @@
 # Model - AGF güven aralığı (koşu-eşli bootstrap, %95)
 
-## canli_takip.csv (326 koşu)
+## canli_takip.csv (341 koşu)
 
-- log kaybı farkı (negatif = model iyi): ort +0.0533  %95 aralık [+0.0194, +0.0881]  → AGF daha iyi  (n=315)
-- ilk tercih isabeti farkı (pozitif = model iyi): ort -0.0127  %95 aralık [-0.0475, +0.0222]  → fark yok (aralık sıfırı içeriyor)  (n=316)
+- log kaybı farkı (negatif = model iyi): ort +0.0509  %95 aralık [+0.0176, +0.0846]  → AGF daha iyi  (n=330)
+- ilk tercih isabeti farkı (pozitif = model iyi): ort -0.0121  %95 aralık [-0.0453, +0.0211]  → fark yok (aralık sıfırı içeriyor)  (n=331)
 
-## canli_takip_agfsiz.csv (327 koşu)
+## canli_takip_agfsiz.csv (342 koşu)
 
-- log kaybı farkı (negatif = model iyi): ort +0.1508  %95 aralık [+0.0597, +0.2471]  → AGF daha iyi  (n=316)
-- ilk tercih isabeti farkı (pozitif = model iyi): ort +0.0221  %95 aralık [-0.0284, +0.0726]  → fark yok (aralık sıfırı içeriyor)  (n=317)
+- log kaybı farkı (negatif = model iyi): ort +0.1388  %95 aralık [+0.0477, +0.2326]  → AGF daha iyi  (n=331)
+- ilk tercih isabeti farkı (pozitif = model iyi): ort +0.0151  %95 aralık [-0.0361, +0.0633]  → fark yok (aralık sıfırı içeriyor)  (n=332)
 
 Not: az koşuyla aralık geniş çıkar; bu doğal. Koşu sayısı arttıkça daralır.
