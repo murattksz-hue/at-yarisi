@@ -23,6 +23,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 1 | 17:30 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
 | İzmir | 2 | 18:01 | 1. | 3 | 3 | ✓ | ✓ | 0.03 | 3→3 | 3→3 |
 | İzmir | 3 | 18:30 | 1. | 4 | 4 | ✓ | ✓ | 0.28 | 4→4 | 4→4 |
+| İzmir | 4 | 19:00 | 1. | 8 | 8 | ✓ | ✓ | 0.17 | 8→8 | 8→8 |
 
 ### Farklı çıkan atlar
 
@@ -31,3 +32,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Bursa 4. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 MEGA LOVE DB SK TJK %13.54 / ebayi %13.52, 2 GENÇAY NALAN DB SKG SK TJK %7.01 / ebayi %6.94, 3 İCRA DB SK TJK %11.41 / ebayi %11.55, 4 CROWN JEWEL DB SK TJK %29.44 / ebayi %29.33, 5 MIDNIGHT BOURBON DB SKG SK TJK %1.64 / ebayi %1.62, 6 BOREAL DB SK TJK %23.12 / ebayi %23.04, 7 BLACK BLAZE KG DB SK TJK %9.89 / ebayi %10.05
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 SOSAN YILDIZI KG DB SK TJK %6.42 / ebayi %6.44, 3 ERGEN KG K DB TJK %20.23 / ebayi %20.2, 4 KIVILCIM ATEŞİ KG DB TJK %10.68 / ebayi %10.67, 8 EFOR DB SK TJK %6.04 / ebayi %6.05, 9 AŞKBAZ KG K DB GKR TJK %11.04 / ebayi %11.06
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 18:30, ebayi 18:30): 1 ALÇITEPE SK TJK %11.08 / ebayi %11.16, 2 BARNADELLI KG K DB SK SGKR TJK %5.44 / ebayi %5.49, 3 CAN AYDINIM KG DB SK TJK %1.03 / ebayi %1.04, 4 SENORNO DB SK TJK %59.64 / ebayi %59.36, 5 SEROL HAN KG K TJK %2.15 / ebayi %2.17, 6 SHADOW KG DB SK TJK %16.68 / ebayi %16.8, 9 THE BLACK SONYA SK TJK %1.47 / ebayi %1.46
+- İzmir 4. koşu (1. altılı; TJK görüntüsü 19:00, ebayi 19:00): 1 AĞUSTOS AHMET DB SKG SK TJK %15.04 / ebayi %14.99, 2 DISTANCE RUNNER DB SKG SK TJK %9.06 / ebayi %9.14, 3 AGE OF FIRE SK TJK %17.87 / ebayi %17.84, 4 BARİ DB SK TJK %1.72 / ebayi %1.73, 5 NORTHERN SHOT KG K TJK %4.22 / ebayi %4.32, 6 DOĞU ASLANI DB SK TJK %3.09 / ebayi %3.06, 7 CHUMLEE DB SKG SK TJK %14.84 / ebayi %14.94, 8 ENGİNTRON DB SK TJK %31.85 / ebayi %31.68
