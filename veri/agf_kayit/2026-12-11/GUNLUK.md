@@ -15,7 +15,9 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bursa | 1 | 13:01 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
 | Bursa | 2 | 13:30 | 1. | 8 | 8 | ✓ | ✓ | 0.08 | 8→8 | 8→8 |
+| Bursa | 3 | 14:00 | 1. | 1 | 1 | ✓ | ✓ | 0.16 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
 - Bursa 2. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 DRAGON VICTORY SK TJK %6.44 / ebayi %6.41, 2 NALDÖKEN DB SK TJK %10.79 / ebayi %10.87, 3 ÇORLİ KG SK TJK %8.76 / ebayi %8.75, 4 ÇİLLİ CAFER KG TJK %14.39 / ebayi %14.38, 7 ROGER KING KG DB TJK %10.16 / ebayi %10.17, 8 STEEL HUNTER KG K DB TJK %17.91 / ebayi %17.87, 10 ALTIN KELEBEK DB SK TJK %1.43 / ebayi %1.44, 11 OLD GUARD DB SK TJK %9.33 / ebayi %9.32
+- Bursa 3. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 LITTLE FLORENTINA KG SK TJK %47.59 / ebayi %47.43, 3 CATCOOL KG K TJK %11.38 / ebayi %11.4, 4 DREAM SHIP SK TJK %1.43 / ebayi %1.48, 5 EYLÜL MASALI DB SK TJK %0.56 / ebayi %0.54, 6 LADY GALA KG K TJK %1.62 / ebayi %1.65, 8 NERISSA ROSE KG K TJK %0.65 / ebayi %0.64, 9 QUEEN AFRA K SK TJK %3.5 / ebayi %3.53, 10 STAR OF VICTORY KG SK TJK %5.95 / ebayi %5.98, 11 TOUCH THE LEONI K TJK %9.53 / ebayi %9.58, 12 YOSEMITE GIRL KG DB SK TJK %0.56 / ebayi %0.55
