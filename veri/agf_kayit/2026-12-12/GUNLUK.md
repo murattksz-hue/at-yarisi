@@ -30,6 +30,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 3 | 17:30 | 1. | 12 | 12 | ✓ | ✓ | 0.0 | 1→12 | 1→12 |
 | İstanbul | 4 | 18:01 | 1. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
 | İstanbul | 4 | 18:01 | 2. | 7 | 7 | ✓ | ✓ | 0.17 | 7→7 | 7→7 |
+| İstanbul | 5 | 18:31 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 6→6 | 6→6 |
+| İstanbul | 5 | 18:31 | 2. | 6 | 6 | ✓ | ✗ | 0.6 | 6→6 | 6→6 |
 
 ### Farklı çıkan atlar
 
@@ -42,3 +44,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 6. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 ÜNAL GÖZ SKG SK TJK %12.47 / ebayi %12.49, 2 EYLÜLSEL K DB TJK %1.06 / ebayi %1.05, 3 BOZALAN KG DB SK TJK %27.16 / ebayi %27.14, 4 HERKÜLBEY KG TJK %7.84 / ebayi %7.88, 5 ASİ KADIN KG K DB TJK %3.37 / ebayi %3.38, 6 GÜLSENEM SKG SK TJK %12.37 / ebayi %12.34, 8 GÜZEL DEFNE KG DB SK GKR TJK %3.33 / ebayi %3.32, 9 KAĞANPU KG SK TJK %6.4 / ebayi %6.47, 10 KURT BAKIŞLI KG K TJK %16.18 / ebayi %16.2, 11 ARKANBERK KG TJK %1.57 / ebayi %1.55, 12 ATLAS HAN DB SK TJK %1.23 / ebayi %1.22, 13 NATROSE KG SK TJK %3.63 / ebayi %3.58
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 KIMDRAKA SK TJK %6.18 / ebayi %6.24, 2 NORTH BRIDE DB TJK %55.3 / ebayi %55.21, 3 ADALINEBOWMAN SK TJK %5.15 / ebayi %5.11, 5 DRAGON STRONG SK TJK %7.56 / ebayi %7.61, 7 FINAL LADY K TJK %0.32 / ebayi %0.33, 8 GRAVITAS KG DB TJK %10.08 / ebayi %10.12, 10 LADY OF HONOUR KG SK TJK %2.56 / ebayi %2.53, 12 ZERYA DB SK TJK %5.88 / ebayi %5.87
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:01, ebayi 18:01): 1 ŞIKTURBO KG DB SK TJK %4.32 / ebayi %4.36, 2 ALATTİN KG SK TJK %4.78 / ebayi %4.81, 3 SANCAR KG DB SK TJK %6.03 / ebayi %6.05, 4 ŞENALPTUĞ KG DB SK TJK %16.29 / ebayi %16.21, 5 KAYIPSIZ KG DB SK TJK %11.25 / ebayi %11.29, 6 ELLİYEDİ KG K DB TJK %8.28 / ebayi %8.31, 7 SARAFİM KG DB SK TJK %33.55 / ebayi %33.38, 8 ORMANCIBEY KG DB SK TJK %10.99 / ebayi %11.01, 9 TORHAN TAY KG K GKR TJK %2.6 / ebayi %2.63, 10 TURNADAĞ DB SKG SK TJK %1.91 / ebayi %1.95
+- İstanbul 5. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 3 BRISE DOR KG TJK %3.42 / ebayi %3.47, 4 CRAFTY WARRIOR K TJK %5.84 / ebayi %5.88, 5 EYLÜL IŞIĞI KG DB SK TJK %16.06 / ebayi %16.0, 6 IMAGINE OF YAZ SK TJK %39.77 / ebayi %39.19, 8 MISS MELİZ K TJK %4.15 / ebayi %4.13, 10 ROYAL SPLENDOR K DB TJK %15.77 / ebayi %16.37, 11 SECRET TIME K DB TJK %6.21 / ebayi %6.27, 12 SUNDAY BREAKFAST KG DB SK TJK %5.36 / ebayi %5.35
