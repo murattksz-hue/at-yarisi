@@ -23,6 +23,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 6 | 15:30 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | Adana | 6 | 15:30 | 2. | 3 | 3 | ✓ | ✓ | 0.07 | 6→3 | 6→3 |
 | Adana | 7 | 16:00 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 6→3 | 6→3 |
+| İstanbul | 1 | 16:15 | 1. | 2 | 2 | ✓ | ✓ | 0.09 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -33,3 +34,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 4. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 GARBIN AFAKI SK TJK %3.39 / ebayi %3.38, 2 KNOW WORTH KG SK TJK %14.17 / ebayi %14.25, 3 LADY GROUND K TJK %12.69 / ebayi %12.71, 4 DOLCE MARE SK TJK %21.38 / ebayi %21.49, 5 RÜZGAR AGAH K DB TJK %4.01 / ebayi %4.06, 6 SILLAGE KG DB SK TJK %18.35 / ebayi %18.19, 7 SCHATZ SKG SK TJK %9.15 / ebayi %9.14, 8 GÜNEYİM KG DB SK TJK %2.28 / ebayi %2.3, 9 SIEGREICH KG DB SK TJK %5.69 / ebayi %5.68, 10 QUEEN AZRA KG DB SK TJK %0.9 / ebayi %0.92, 11 BORGA KG DB SK GKR TJK %1.08 / ebayi %1.09, 12 MY SON BERA KG DB SK TJK %6.93 / ebayi %6.78
 - Adana 5. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 ARES BEY KG DB SK TJK %3.75 / ebayi %3.76, 2 CANDY TİTAN K TJK %16.12 / ebayi %16.1, 3 DIAMOND CHILD SK TJK %53.14 / ebayi %53.1, 4 KESKİN KILIÇ DB SK TJK %5.99 / ebayi %6.0, 5 LHERARY SK TJK %1.89 / ebayi %1.9, 9 FINAL STROKE KG K DB TJK %2.76 / ebayi %2.74, 10 FLASH OF POWER K TJK %3.02 / ebayi %3.09, 11 GRACE OF SUN K TJK %3.4 / ebayi %3.38
 - Adana 6. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 ÜNAL GÖZ SKG SK TJK %12.47 / ebayi %12.49, 2 EYLÜLSEL K DB TJK %1.06 / ebayi %1.05, 3 BOZALAN KG DB SK TJK %27.16 / ebayi %27.14, 4 HERKÜLBEY KG TJK %7.84 / ebayi %7.88, 5 ASİ KADIN KG K DB TJK %3.37 / ebayi %3.38, 6 GÜLSENEM SKG SK TJK %12.37 / ebayi %12.34, 8 GÜZEL DEFNE KG DB SK GKR TJK %3.33 / ebayi %3.32, 9 KAĞANPU KG SK TJK %6.4 / ebayi %6.47, 10 KURT BAKIŞLI KG K TJK %16.18 / ebayi %16.2, 11 ARKANBERK KG TJK %1.57 / ebayi %1.55, 12 ATLAS HAN DB SK TJK %1.23 / ebayi %1.22, 13 NATROSE KG SK TJK %3.63 / ebayi %3.58
+- İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 KIMDRAKA SK TJK %6.18 / ebayi %6.24, 2 NORTH BRIDE DB TJK %55.3 / ebayi %55.21, 3 ADALINEBOWMAN SK TJK %5.15 / ebayi %5.11, 5 DRAGON STRONG SK TJK %7.56 / ebayi %7.61, 7 FINAL LADY K TJK %0.32 / ebayi %0.33, 8 GRAVITAS KG DB TJK %10.08 / ebayi %10.12, 10 LADY OF HONOUR KG SK TJK %2.56 / ebayi %2.53, 12 ZERYA DB SK TJK %5.88 / ebayi %5.87
