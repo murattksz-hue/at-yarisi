@@ -16,6 +16,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 1 | 13:01 | 1. | 7 | 7 | ✓ | ✗ | 2.9 | 7→7 | 7→7 |
 | Adana | 2 | 13:30 | 1. | 4 | 4 | ✓ | ✓ | 0.26 | 8→4 | 8→4 |
 | Adana | 3 | 14:00 | 1. | 8 | 8 | ✓ | ✓ | 0.93 | 9→8 | 9→8 |
+| Adana | 4 | 14:30 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
+| Adana | 4 | 14:30 | 2. | 4 | 4 | ✓ | ✓ | 0.16 | 4→4 | 4→4 |
 
 ### Farklı çıkan atlar
 
@@ -23,3 +25,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 1. koşu: ebayi'de eşleşmeyen at: MYGIRLPOWER
 - Adana 2. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ÇABUK KG K DB TJK %0.36 / ebayi %0.35, 2 FERMANDER DB SK GKR TJK %1.32 / ebayi %1.29, 4 SERDENİZ DB TJK %28.45 / ebayi %28.3, 5 ALÇİN SULTAN KG K DB TJK %3.1 / ebayi %3.12, 6 EPARVEN KG SK TJK %6.96 / ebayi %6.91, 7 GÜNGELDİ AĞA KG SK TJK %0.48 / ebayi %0.5, 8 AKMERİÇ KG SK TJK %20.19 / ebayi %20.02, 9 KASAP ENDER KG K DB TJK %5.64 / ebayi %5.65, 11 YAĞIZALP DB SKG SK TJK %11.27 / ebayi %11.28, 12 BIÇKIN KRAL KG SK TJK %1.35 / ebayi %1.39, 13 FUNDO KG DB SK TJK %10.68 / ebayi %10.94, 14 YETİM AMCA KG DB SK TJK %2.67 / ebayi %2.7
 - Adana 3. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 RÜZGAR UĞUR DB SK TJK %8.84 / ebayi %8.91, 2 BABA RACİ DB SKG SK TJK %12.44 / ebayi %12.42, 3 PRINCESS QALİ KG SK TJK %4.16 / ebayi %4.07, 4 SIMAZE KG DB SK TJK %2.51 / ebayi %2.47, 5 LORD SEYFO K DB SKG TJK %4.91 / ebayi %4.86, 6 BON CHEVAL K DB TJK %25.81 / ebayi %25.04, 7 ŞEV DB SK TJK %0.39 / ebayi %0.38, 8 MARCO KING DB TJK %26.89 / ebayi %27.82, 9 KINDNESS DB SK TJK %7.32 / ebayi %7.35, 10 STRONG HEARD KG K DB TJK %6.72 / ebayi %6.68
+- Adana 4. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 GARBIN AFAKI SK TJK %3.39 / ebayi %3.38, 2 KNOW WORTH KG SK TJK %14.17 / ebayi %14.25, 3 LADY GROUND K TJK %12.69 / ebayi %12.71, 4 DOLCE MARE SK TJK %21.38 / ebayi %21.49, 5 RÜZGAR AGAH K DB TJK %4.01 / ebayi %4.06, 6 SILLAGE KG DB SK TJK %18.35 / ebayi %18.19, 7 SCHATZ SKG SK TJK %9.15 / ebayi %9.14, 8 GÜNEYİM KG DB SK TJK %2.28 / ebayi %2.3, 9 SIEGREICH KG DB SK TJK %5.69 / ebayi %5.68, 10 QUEEN AZRA KG DB SK TJK %0.9 / ebayi %0.92, 11 BORGA KG DB SK GKR TJK %1.08 / ebayi %1.09, 12 MY SON BERA KG DB SK TJK %6.93 / ebayi %6.78
