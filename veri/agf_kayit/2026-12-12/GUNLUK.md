@@ -14,8 +14,10 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Adana | 1 | 13:01 | 1. | 7 | 7 | ✓ | ✗ | 2.9 | 7→7 | 7→7 |
+| Adana | 2 | 13:30 | 1. | 4 | 4 | ✓ | ✓ | 0.26 | 8→4 | 8→4 |
 
 ### Farklı çıkan atlar
 
 - Adana 1. koşu (1. altılı; TJK görüntüsü 12:00, ebayi 13:00): 1 ATTRACKER SK TJK %1.2 / ebayi %1.12, 2 BEYBLADE K DB TJK %2.79 / ebayi %2.82, 3 JARNAC KG SK TJK %1.82 / ebayi %1.51, 4 SAMRUK DB SKG SK TJK %14.8 / ebayi %14.53, 5 ŞANSÖLYE DB TJK %11.18 / ebayi %11.15, 6 YENİ İCAT KG SK TJK %12.09 / ebayi %12.91, 7 BACK TO LOVE TJK %25.19 / ebayi %22.29, 8 FLAWLESS BEAUTY SKG SK TJK %5.88 / ebayi %5.83, 9 GÖKLERDE ESEN KG SK TJK %14.61 / ebayi %16.64, 10 I AM NO ANGEL SKG SK TJK %1.15 / ebayi %0.96, 12 PERLA DEL MAR TJK %8.5 / ebayi %9.55
 - Adana 1. koşu: ebayi'de eşleşmeyen at: MYGIRLPOWER
+- Adana 2. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ÇABUK KG K DB TJK %0.36 / ebayi %0.35, 2 FERMANDER DB SK GKR TJK %1.32 / ebayi %1.29, 4 SERDENİZ DB TJK %28.45 / ebayi %28.3, 5 ALÇİN SULTAN KG K DB TJK %3.1 / ebayi %3.12, 6 EPARVEN KG SK TJK %6.96 / ebayi %6.91, 7 GÜNGELDİ AĞA KG SK TJK %0.48 / ebayi %0.5, 8 AKMERİÇ KG SK TJK %20.19 / ebayi %20.02, 9 KASAP ENDER KG K DB TJK %5.64 / ebayi %5.65, 11 YAĞIZALP DB SKG SK TJK %11.27 / ebayi %11.28, 12 BIÇKIN KRAL KG SK TJK %1.35 / ebayi %1.39, 13 FUNDO KG DB SK TJK %10.68 / ebayi %10.94, 14 YETİM AMCA KG DB SK TJK %2.67 / ebayi %2.7
