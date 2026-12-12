@@ -32,6 +32,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 4 | 18:01 | 2. | 7 | 7 | ✓ | ✓ | 0.17 | 7→7 | 7→7 |
 | İstanbul | 5 | 18:31 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 6→6 | 6→6 |
 | İstanbul | 5 | 18:31 | 2. | 6 | 6 | ✓ | ✗ | 0.6 | 6→6 | 6→6 |
+| İstanbul | 6 | 19:00 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 8→4 | 8→4 |
+| İstanbul | 6 | 19:00 | 2. | 4 | 4 | ✓ | ✓ | 0.15 | 4→4 | 4→4 |
 
 ### Farklı çıkan atlar
 
@@ -45,3 +47,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 KIMDRAKA SK TJK %6.18 / ebayi %6.24, 2 NORTH BRIDE DB TJK %55.3 / ebayi %55.21, 3 ADALINEBOWMAN SK TJK %5.15 / ebayi %5.11, 5 DRAGON STRONG SK TJK %7.56 / ebayi %7.61, 7 FINAL LADY K TJK %0.32 / ebayi %0.33, 8 GRAVITAS KG DB TJK %10.08 / ebayi %10.12, 10 LADY OF HONOUR KG SK TJK %2.56 / ebayi %2.53, 12 ZERYA DB SK TJK %5.88 / ebayi %5.87
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:01, ebayi 18:01): 1 ŞIKTURBO KG DB SK TJK %4.32 / ebayi %4.36, 2 ALATTİN KG SK TJK %4.78 / ebayi %4.81, 3 SANCAR KG DB SK TJK %6.03 / ebayi %6.05, 4 ŞENALPTUĞ KG DB SK TJK %16.29 / ebayi %16.21, 5 KAYIPSIZ KG DB SK TJK %11.25 / ebayi %11.29, 6 ELLİYEDİ KG K DB TJK %8.28 / ebayi %8.31, 7 SARAFİM KG DB SK TJK %33.55 / ebayi %33.38, 8 ORMANCIBEY KG DB SK TJK %10.99 / ebayi %11.01, 9 TORHAN TAY KG K GKR TJK %2.6 / ebayi %2.63, 10 TURNADAĞ DB SKG SK TJK %1.91 / ebayi %1.95
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 3 BRISE DOR KG TJK %3.42 / ebayi %3.47, 4 CRAFTY WARRIOR K TJK %5.84 / ebayi %5.88, 5 EYLÜL IŞIĞI KG DB SK TJK %16.06 / ebayi %16.0, 6 IMAGINE OF YAZ SK TJK %39.77 / ebayi %39.19, 8 MISS MELİZ K TJK %4.15 / ebayi %4.13, 10 ROYAL SPLENDOR K DB TJK %15.77 / ebayi %16.37, 11 SECRET TIME K DB TJK %6.21 / ebayi %6.27, 12 SUNDAY BREAKFAST KG DB SK TJK %5.36 / ebayi %5.35
+- İstanbul 6. koşu (2. altılı; TJK görüntüsü 19:00, ebayi 19:00): 1 DARK MONEY KG DB SK TJK %7.49 / ebayi %7.48, 2 ALBAYRAK DB SKG SK TJK %1.48 / ebayi %1.46, 3 BIG HONEY DB SKG SK TJK %15.05 / ebayi %14.97, 4 LIVE YOUR FREEDOM DB SK TJK %22.04 / ebayi %21.91, 5 STRAKHOV DB SK TJK %2.1 / ebayi %2.09, 6 BOAZ KG K DB TJK %8.71 / ebayi %8.86, 7 HOLA Y CHAO KG K DB TJK %10.88 / ebayi %10.84, 8 PRENS LAUTARO TJK %19.73 / ebayi %19.72, 9 YARGIÇ KG DB SK TJK %12.53 / ebayi %12.67
