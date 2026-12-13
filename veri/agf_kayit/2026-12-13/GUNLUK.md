@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:31 | 2. | 6 | 6 | ✓ | ✓ | 0.04 | 6→6 | 6→6 |
 | İzmir | 4 | 15:00 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 10→10 |
 | İzmir | 4 | 15:00 | 2. | 10 | 10 | ✓ | ✓ | 0.17 | 10→10 | 10→10 |
+| İzmir | 5 | 15:30 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
+| İzmir | 5 | 15:30 | 2. | 4 | 4 | ✓ | ✓ | 0.07 | 4→4 | 4→4 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 BOARDING PASS KG SK TJK %7.27 / ebayi %7.35, 2 BLUE REFLECTION KG DB SK TJK %8.05 / ebayi %8.11, 3 BOCCE DB SKG SK TJK %14.42 / ebayi %14.31, 4 SUSTURUCU K DB TJK %0.56 / ebayi %0.55, 5 MADRIGOR KG K DB TJK %4.47 / ebayi %4.55, 6 APOLLO MAXIMUS KG DB SK TJK %26.42 / ebayi %26.23, 7 BATTLECAT DB SK YP TJK %4.96 / ebayi %4.95, 8 KUZEY EFESİ KG DB SK TJK %5.76 / ebayi %5.79, 9 MERCİA KG K DB TJK %12.4 / ebayi %12.29, 10 WALTZ WITH DREAMS KG K DB TJK %5.69 / ebayi %5.8, 11 COME AND SEE DB SKG SK TJK %9.18 / ebayi %9.23, 12 CAPTAIN ROVER DB TJK %0.84 / ebayi %0.83
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 BOARDING PASS KG SK TJK %6.27 / ebayi %6.3, 2 BLUE REFLECTION KG DB SK TJK %7.15 / ebayi %7.14, 3 BOCCE DB SKG SK TJK %14.8 / ebayi %14.77, 4 SUSTURUCU K DB TJK %0.61 / ebayi %0.58, 6 APOLLO MAXIMUS KG DB SK TJK %29.56 / ebayi %29.6, 8 KUZEY EFESİ KG DB SK TJK %5.15 / ebayi %5.16, 10 WALTZ WITH DREAMS KG K DB TJK %5.72 / ebayi %5.71, 12 CAPTAIN ROVER DB TJK %0.88 / ebayi %0.85
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 15:00, ebayi 15:00): 1 ALTIN KÜPELİ KG SK GKR TJK %0.62 / ebayi %0.61, 2 BALKAN SULTAN KG K DB GKR TJK %3.77 / ebayi %3.73, 3 EGE SULTANI KG TJK %22.62 / ebayi %22.64, 5 LAYLA KG K TJK %12.34 / ebayi %12.23, 6 MEKSİKALI KIZ KG DB TJK %0.77 / ebayi %0.76, 7 MY GİRL DB SKG SK TJK %0.26 / ebayi %0.25, 8 ÖZYÜREK KG K DB TJK %0.84 / ebayi %0.82, 10 TATLI TEBESSÜM SK TJK %48.82 / ebayi %48.99, 11 YURTHİSAR KG DB SK GKR TJK %0.5 / ebayi %0.51, 12 YURTKURAN KG K TJK %7.08 / ebayi %7.07
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 GÜRSELHAN DB SKG SK TJK %12.65 / ebayi %12.67, 2 COŞKUNTAY DB TJK %11.52 / ebayi %11.53, 3 AKYEL ABİ KG DB TJK %3.93 / ebayi %3.92, 4 SANCAR EFESİ K DB TJK %22.34 / ebayi %22.27, 6 KIVIRCIKKIZ KG DB TJK %1.73 / ebayi %1.72, 8 KIZIM MERYEM DB SKG SK TJK %16.64 / ebayi %16.65, 9 KIVIRCIK MEMET KG DB SK TJK %10.14 / ebayi %10.19, 10 AYBUGA KG TJK %1.86 / ebayi %1.84
