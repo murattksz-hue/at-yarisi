@@ -86,17 +86,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 69 · **A10**: 111 · diğer kazananlar: 205
+Sürpriz **G**: 72 · **A10**: 118 · diğer kazananlar: 212
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %78 (54/69) | %73 (81/111) | %59 (120/205) |
-| iç kulvar (start ≤3) | %26 (18/69) | %26 (29/111) | %30 (62/205) |
-| 💰 para girişi | %15 (10/68) | %20 (22/109) | %38 (73/190) |
-| 🤫 AGF sessiz | %22 (15/68) | %17 (18/109) | %7 (13/189) |
-| AGF'li model ilk 3'te | %6 (4/69) | %14 (16/111) | %84 (172/205) |
-| AGF'siz model ilk 3'te | %14 (10/69) | %20 (22/111) | %84 (172/205) |
-| pist yüzeyi değişti | %31 (20/65) | %33 (34/103) | %21 (41/197) |
-| mesafe ≥200 m değişti | %55 (36/65) | %49 (50/103) | %42 (83/197) |
+| jokey değişti | %79 (57/72) | %75 (88/118) | %59 (125/212) |
+| iç kulvar (start ≤3) | %25 (18/72) | %25 (30/118) | %31 (66/212) |
+| 💰 para girişi | %14 (10/71) | %20 (23/116) | %38 (76/199) |
+| 🤫 AGF sessiz | %21 (15/71) | %16 (19/116) | %9 (18/198) |
+| AGF'li model ilk 3'te | %6 (4/72) | %14 (17/118) | %83 (177/212) |
+| AGF'siz model ilk 3'te | %14 (10/72) | %19 (23/118) | %84 (179/212) |
+| pist yüzeyi değişti | %31 (21/68) | %33 (36/110) | %20 (41/204) |
+| mesafe ≥200 m değişti | %54 (37/68) | %48 (53/110) | %42 (85/204) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

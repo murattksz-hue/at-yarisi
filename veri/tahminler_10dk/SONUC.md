@@ -1,28 +1,28 @@
 # −10 dk tahmin puanlaması
 
-Günler: 2026-12-12. Puanlanan (geçerli) koşu: **18**; sonucu henüz yok: 0; bayat görüntü (koşuya >20 dk): 0.
+Günler: 2026-12-13. Puanlanan (geçerli) koşu: **15**; sonucu henüz yok: 2; bayat görüntü (koşuya >20 dk): 0.
 
 | Kol | Koşu | 1. seçim kazandı | %95 aralık | Kazanan ilk 2'de | İlk 3'te | Kazananın ort. log-olasılığı |
 |---|---|---|---|---|---|---|
-| BİRLEŞİK_10 | 18 | 3 (%16.7) | %6–39 | %38.9 | %55.6 | -2.112 |
-| piyasa_10 | 18 | 3 (%16.7) | %6–39 | %33.3 | %44.4 | -2.120 |
-| v9 AGF'li (sabah) | 18 | 2 (%11.1) | %3–33 | %22.2 | %33.3 | -2.506 |
-| v9 AGF'siz (sabah) | 18 | 4 (%22.2) | %9–45 | %33.3 | %44.4 | -2.174 |
+| BİRLEŞİK_10 | 15 | 5 (%33.3) | %15–58 | %46.7 | %60.0 | -1.892 |
+| piyasa_10 | 15 | 3 (%20.0) | %7–45 | %40.0 | %53.3 | -1.917 |
+| v9 AGF'li (sabah) | 15 | 4 (%26.7) | %11–52 | %40.0 | %53.3 | -1.972 |
+| v9 AGF'siz (sabah) | 15 | 3 (%20.0) | %7–45 | %40.0 | %60.0 | -2.077 |
 
-**Açık koşu riskine göre değişken liste (yüksek risk 5, orta 4, düşük 3 at):** kazanan listede %78 (14/18 koşu).
+**Açık koşu riskine göre değişken liste (yüksek risk 5, orta 4, düşük 3 at):** kazanan listede %73 (11/15 koşu).
 
 | Risk | Liste | Koşu | Kazanan listede | İlk 3'te |
 |---|---|---|---|---|
-| yüksek | 5 at | 11 | %73 | %55 |
-| orta | 4 at | 5 | %80 | %60 |
-| düşük | 4 at | 2 | %100 | %50 |
+| yüksek | 6 at | 7 | %71 | %43 |
+| orta | 4 at | 5 | %60 | %60 |
+| düşük | 3 at | 3 | %100 | %100 |
 Geçmiş beklenti (17.873 koşu, kapanış piyasası): düşük risk K3 %77, orta K4 %81, yüksek K5 %76 (yüksek riskte yalnızca 3 at olsaydı %60).
 
-BİRLEŞİK_10 − piyasa_10 aralığı için en az 100 koşu gerekir (şimdi 18).
-- Güven 'net': 5 koşu, 1. seçim tuttu %20
-- Güven 'orta': 5 koşu, 1. seçim tuttu %20
-- Güven 'düşük': 8 koşu, 1. seçim tuttu %12
+BİRLEŞİK_10 − piyasa_10 aralığı için en az 100 koşu gerekir (şimdi 15).
+- Güven 'net': 6 koşu, 1. seçim tuttu %50
+- Güven 'orta': 3 koşu, 1. seçim tuttu %0
+- Güven 'düşük': 6 koşu, 1. seçim tuttu %33
 
 Rastgele beklenti ≈ 1/ortalama at sayısı (≈%10); piyasa favorisi tarihsel olarak ~%33–35 kazanır.
 
-**Ganyan getirisi (kapanış ganyanıyla, 1 TL/at; kesinti dahil, gerçek bahis bu rakama yakın):** tüm liste her koşuda (90 TL): 67.2 TL → %75; yalnızca ilk seçim (18 TL): 6.9 TL → %38. Küçük örnekte anlamsız; tarihsel düz oyun getirisi ~%70–80.
+**Ganyan getirisi (kapanış ganyanıyla, 1 TL/at; kesinti dahil, gerçek bahis bu rakama yakın):** tüm liste her koşuda (68 TL): 49.4 TL → %73; yalnızca ilk seçim (15 TL): 13.9 TL → %93. Küçük örnekte anlamsız; tarihsel düz oyun getirisi ~%70–80.

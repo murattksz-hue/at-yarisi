@@ -1,12 +1,12 @@
 # Sürpriz kazananlar — 2026-12-12
 
-Kayıtlı kazanan: 17 · sürpriz (herhangi bir tanım): 11. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 18 · sürpriz (herhangi bir tanım): 12. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Adana 1. koşu — FLAWLESS BEAUTY  `G+A10`
 
-- ŞARTLI 1 · 1400 m · Sentetik · 10 koşan · kesin ganyan **12.6** (ganyan sırası 6)
+- ŞARTLI 1 · 1400 m · Sentetik · 11 koşan · kesin ganyan **12.6** (ganyan sırası 7)
 - AGF sabah 12.12 (2.) → son 5.6 (7.) · ganyan −60 dk 163.75 → −30 dk 7.25 → son 11.75
 - Model sırası: AGF'li 4. (%9) · AGF'siz 11. · HP sırası 1. · start 4 · KGS 
 - Önceki koşu: ilk koşu/kayıt yok · . bitti ( at, ganyan ) · jokey değişti  · mesafe  m · pist değişti 
@@ -55,10 +55,10 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 ## Adana 9. koşu — TAKEACHANCEONME  `AS10`
 
 - Handikap 14 · 2000 m · Sentetik · 18 koşan · kesin ganyan **4.75** (ganyan sırası 2)
-- AGF sabah 3.31 (7.) → son 19.85 (2.) · ganyan −60 dk — → −30 dk — → son —
+- AGF sabah 3.31 (7.) → son 19.85 (2.) · ganyan −60 dk 26.25 → −30 dk 18.9 → son 6.9
 - Model sırası: AGF'li 5. (%7) · AGF'siz 1. · HP sırası 8. · start 3 · KGS 20
 - Önceki koşu: 2026-11-22 · 1. bitti (17 at, ganyan 5,95) · jokey değişti 0 · mesafe 100 m · pist değişti 0
-- **Olası notlar:** iç kulvar (start 3) ; AGF yükseldi 3.3→19.9 (para girişi?) ; AGF'siz model daha üstte (1. / AGF'li 5.)
+- **Olası notlar:** iç kulvar (start 3) ; AGF yükseldi 3.3→19.9 (para girişi?) ; ganyan son 30 dk'da 18.9→6.9 (💰) ; AGF'siz model daha üstte (1. / AGF'li 5.)
 
 ## İstanbul 1. koşu — ELYSIUM  `G+A10+AS10`
 
@@ -92,19 +92,27 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-28 · 3. bitti (7 at, ganyan 12,40) · jokey değişti 1 · mesafe -100 m · pist değişti 0
 - **Olası notlar:** jokey değişti ; AGF yükseldi 0.9→12.2 (para girişi?)
 
+## İstanbul 9. koşu — HULUSİBEY  `A10+AS10`
+
+- ŞARTLI 4 · 1200 m · Sentetik · 12 koşan · kesin ganyan **7.45** (ganyan sırası 4)
+- AGF sabah 0.1 (11.) → son 7.88 (5.) · ganyan −60 dk 7.65 → −30 dk 9.4 → son 5.85
+- Model sırası: AGF'li 6. (%3) · AGF'siz 7. · HP sırası 6. · start 1 · KGS 24
+- Önceki koşu: 2026-11-18 · 3. bitti (9 at, ganyan 9,75) · jokey değişti 1 · mesafe -300 m · pist değişti 0
+- **Olası notlar:** iç kulvar (start 1) ; jokey değişti ; mesafe -300 m (küçük değişim) ; AGF yükseldi 0.1→7.9 (para girişi?) ; ganyan son 30 dk'da 9.4→5.85 (💰)
+
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 69 · **A10**: 111 · diğer kazananlar: 205
+Sürpriz **G**: 72 · **A10**: 118 · diğer kazananlar: 212
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %78 (54/69) | %73 (81/111) | %59 (120/205) |
-| iç kulvar (start ≤3) | %26 (18/69) | %26 (29/111) | %30 (62/205) |
-| 💰 para girişi | %15 (10/68) | %20 (22/109) | %38 (73/190) |
-| 🤫 AGF sessiz | %22 (15/68) | %17 (18/109) | %7 (13/189) |
-| AGF'li model ilk 3'te | %6 (4/69) | %14 (16/111) | %84 (172/205) |
-| AGF'siz model ilk 3'te | %14 (10/69) | %20 (22/111) | %84 (172/205) |
-| pist yüzeyi değişti | %31 (20/65) | %33 (34/103) | %21 (41/197) |
-| mesafe ≥200 m değişti | %55 (36/65) | %49 (50/103) | %42 (83/197) |
+| jokey değişti | %79 (57/72) | %75 (88/118) | %59 (125/212) |
+| iç kulvar (start ≤3) | %25 (18/72) | %25 (30/118) | %31 (66/212) |
+| 💰 para girişi | %14 (10/71) | %20 (23/116) | %38 (76/199) |
+| 🤫 AGF sessiz | %21 (15/71) | %16 (19/116) | %9 (18/198) |
+| AGF'li model ilk 3'te | %6 (4/72) | %14 (17/118) | %83 (177/212) |
+| AGF'siz model ilk 3'te | %14 (10/72) | %19 (23/118) | %84 (179/212) |
+| pist yüzeyi değişti | %31 (21/68) | %33 (36/110) | %20 (41/204) |
+| mesafe ≥200 m değişti | %54 (37/68) | %48 (53/110) | %42 (85/204) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
