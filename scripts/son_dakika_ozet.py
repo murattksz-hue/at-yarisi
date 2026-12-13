@@ -2,14 +2,16 @@
 Girdiler (yalnızca okur): veri/tahminler/<tarih>_<hip>[_agfsiz].json (dondurulmuş v9), veri/agf_kayit/<tarih>/<hip>_<HHMM>UTC_ebayi.json (AGF1/AGF2/ganyan/koşmaz), veri/plan/<tarih>.json (koşu saati),
 veri/tahminler_birlesik/<tarih>.json (varsa BİRLEŞİK). Çıktı: veri/son_dakika/<tarih>/<hip>_<koşu>.md (yeni dosya).
 İçerik: at başına bizim olasılıklar (v9 AGF'li, AGF'siz, varsa BİRLEŞİK), piyasa (şimdi, AGF), sabaha ve −60 dk'ya göre AGF/ganyan değişimi, işaretler; bizim ve piyasanın favorisi farklı mı; para girişi olan atlar.
-İşaretler (YALNIZCA bilgi, test edilmedi): 💰 ganyan −60 dk'ya göre >=%30 düştü (g60/g_şimdi >=1,4), 📈 AGF sabaha göre +%30 ve +3 puan, 📉 AGF sabaha göre −%30 ve −3 puan, ⚖ bizim olasılığımız piyasanın >=1,3 katı (değer adayı; kanıtlanmış değil), 🎯 uzun at (piyasa <%10) + bu mesafede atın geçmişi uyumlu (bantta >=4 koşu, ilk-3 >=%50) + babası bu bantta olumlu (26.11 genişletilmiş veriyle test: A/E ≈0,98, avantaj YOK; yalnızca bilgi)."""
+İşaretler (YALNIZCA bilgi, test edilmedi): 💰 ganyan −60 dk'ya göre >=%30 düştü (g_şimdi ≤ g60 × 0,70), 📈 AGF sabaha göre +%30 ve +3 puan, 📉 AGF sabaha göre −%30 ve −3 puan, ⚖ bizim olasılığımız piyasanın >=1,3 katı (değer adayı; kanıtlanmış değil), 🎯 uzun at (piyasa <%10) + bu mesafede atın geçmişi uyumlu (bantta >=4 koşu, ilk-3 >=%50) + babası bu bantta olumlu (26.11 genişletilmiş veriyle test: A/E ≈0,98, avantaj YOK; yalnızca bilgi)."""
 import os,sys,re,json,glob,datetime,csv,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import kosu_tipi   # -I ile script dizini sys.path'te olmaz
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 gun,hip,kno=sys.argv[1:4]
 ak=lambda s:re.sub(r'\W','',str(s).upper())
 def f(v):
-    try: return float(str(v).replace(',','.'))
+    try:
+        n=float(str(v).replace(',','.'))
+        return n if math.isfinite(n) else None
     except Exception: return None
 def yukle(p):
     try: return json.load(open(p,encoding='utf-8'))
@@ -23,10 +25,20 @@ S=[]   # (utc dakika, yol)
 for p in glob.glob(os.path.join(kd,f'{hip}_[0-9][0-9][0-9][0-9]UTC_ebayi.json')):
     b=os.path.basename(p)[len(hip)+1:len(hip)+5]; S.append((int(b[:2])*60+int(b[2:]),p))
 S.sort(); tdk=t.hour*60+t.minute
-if not S: sys.exit('eBayi görüntüsü yok')
+S=[x for x in S if x[0]<tdk]
+if not S: sys.exit('koşu öncesi eBayi görüntüsü yok')
 def once(dk):
     c=[x for x in S if x[0]<=dk]; return c[-1] if c else None
-simdi=S[-1]; s60=once(tdk-60) or S[0]; sab=None
+simdi=S[-1]; s60=once(tdk-60)
+ref60=f'≈ {s60[0]//60:02d}:{s60[0]%60:02d} UTC' if s60 else 'veri yok'
+def ganyan_yonu(eski,yeni):
+    if not eski or not yeni or eski<=0 or yeni<=0: return ''
+    from decimal import Decimal
+    oran=Decimal(str(yeni))*100
+    baz=Decimal(str(eski))
+    if oran<=baz*70: return 'GİRİŞ 💰'
+    if oran>=baz*130: return 'ÇIKIŞ'
+    return ''
 tam=os.path.join(kd,f'TAM_{hip}_ebayi.json')
 sabah=yukle(tam) if os.path.exists(tam) else (yukle(S[0][1]) if S else None)
 try:   # TAM'dan 15 dk sonraki (AGF'nin oturduğu) ilk görüntü sabah referansı olsun; yoksa TAM
@@ -41,7 +53,7 @@ def oku(snap,kno):
         x=[y for y in (f(v[0]),f(v[1])) if y is not None and y>0]
         out[ak(a)]=dict(ad=a,agf=(sum(x)/len(x) if x else None),gan=f(v[2]))
     return out
-N=oku(yukle(simdi[1]),kno); O60=oku(yukle(s60[1]),kno); OS=oku(sabah,kno)
+N=oku(yukle(simdi[1]),kno); O60=oku(yukle(s60[1]),kno) if s60 else {}; OS=oku(sabah,kno)
 def kol(yol,kno):
     A=yukle(yol); 
     if not A: return {}
@@ -67,7 +79,7 @@ rows=[];flag={}
 for k,v in sorted(N.items(),key=lambda kv:-(piyasa.get(kv[0]) or 0)):
     fl=[]
     g0=O60.get(k,{}).get('gan'); g1=v['gan']
-    if g0 and g1 and g0/g1>=1.4: fl.append('💰')
+    if ganyan_yonu(g0,g1)=='GİRİŞ 💰': fl.append('💰')
     a0=OS.get(k,{}).get('agf'); a1=v['agf']
     if a0 and a1 and a1>=1.3*a0 and a1-a0>=3: fl.append('📈')
     if a0 and a1 and a1<=0.7*a0 and a0-a1>=3: fl.append('📉')
@@ -81,7 +93,7 @@ def top(d):
     d={k:x for k,x in d.items() if x is not None}; return max(d,key=d.get) if d else None
 favs={'piyasa':top(piyasa),'v9 AGF\'li':top(P9),'v9 AGF\'siz':top(P9s),'BİRLEŞİK':top(PB)}
 ad=lambda k:N[k]['ad'] if k in N else '—'
-L=[f'# Son dakika özeti — {hip} {kno}. koşu ({saat}), {gun}','',f'Görüntü: {simdi[0]//60:02d}:{simdi[0]%60:02d} UTC (koşuya {tdk-simdi[0]} dk); karşılaştırma: −60 dk ≈ {s60[0]//60:02d}:{s60[0]%60:02d} UTC, sabah = TAM/ilk görüntü. Piyasa kaynağı: {kaynak}. İşaretler yalnızca bilgi, test edilmedi.','',
+L=[f'# Son dakika özeti — {hip} {kno}. koşu ({saat}), {gun}','',f'Görüntü: {simdi[0]//60:02d}:{simdi[0]%60:02d} UTC (koşuya {tdk-simdi[0]} dk); karşılaştırma: −60 dk {ref60}, sabah = TAM/ilk görüntü. Piyasa kaynağı: {kaynak}. İşaretler yalnızca bilgi, test edilmedi.','',
    '| At | Piyasa % | Sabah AGF | Ganyan −60 → şimdi | v9 AGF\'li % | v9 AGF\'siz % | BİRLEŞİK % | Hip. sicil (start/gal/ilk3) | Mesafe sicili ±200 m | Uzun ≥1900 / Kısa ≤1500 | Mesafe tipi (at / baba / anne / anne babası) | İşaret |','|---|---|---|---|---|---|---|---|---|---|---|---|']
 fm=lambda x:'—' if x is None else f'{100*x:.0f}'
 def _tip_txt(k):
@@ -212,9 +224,8 @@ try:
     tablo('6. Mesafe artmış mı azalmış mı; bu mesafede ne kadar koşmuş',f"Bugünkü mesafe {_grup.get('mesafe') or '—'} m. Test: ±200 m'de >=3 start galibiyet oranı >=%30 A/E 1,06; uzun atta bu mesafede hiç koşmamış 0,87. Mesafe değişimi tek başına piyasa ötesi bilgi vermedi (>=+600 m artışta A/E 1,00; orta grupta azalış −100…−599 m 1,05–1,06, zayıf). Uyarı sütunu: >=+300 m BÜYÜK ARTIŞ, >=+600 m ÇOK BÜYÜK, azalış için aynı eşikler, şimdiye kadarki en uzun/kısa mesafeden >=200 m sapma.",['Son koşu mesafesi','Değişim (m)','Uyarı','Bu mesafede ±200 m (start/gal/ilk3)','Uzun / Kısa'],lambda k,v,d:[((d.get('son') or {}).get('mesafe') or '—'),('—' if d.get('mesafe_degisim') is None else ('artış '+_sg(d['mesafe_degisim'],0) if d['mesafe_degisim']>0 else 'azalış '+_sg(d['mesafe_degisim'],0) if d['mesafe_degisim']<0 else 'aynı')),_md_uyari(d),_fv((_m.get(k) or {}).get('bugun')),f"{_fv((_m.get(k) or {}).get('uzun'))} / {_fv((_m.get(k) or {}).get('kisa'))}"])
     tablo('7. Çimi seven / kumu seven atlar','Tercih: >=3 start olan zeminlerde ilk 3 oranı en yüksek zemin, diğerinden >=15 puan önde.',['Tercih','Kum ilk3 oranı','Çim ilk3 oranı'],lambda k,v,d:[d.get('zemin_tercih') or '—']+[('—' if not (d.get('zemin_sicil') or {}).get(z,[0])[0] else f"%{100*d['zemin_sicil'][z][2]/d['zemin_sicil'][z][0]:.0f} ({d['zemin_sicil'][z][0]} start)") for z in ('Kum','Çim')])
     def _para(k):
-        g=lambda O:(O.get(k) or {}).get('gan'); a,b,c=g(O60),g(O30),g(N); x=''
-        if a and c and a/c>=1.3: x='GİRİŞ 💰'
-        elif a and c and c/a>=1.3: x='ÇIKIŞ'
+        g=lambda O:(O.get(k) or {}).get('gan'); a,b,c=g(O60),g(O30),g(N)
+        x=ganyan_yonu(a,c)
         return f"{_f(a)} → {_f(b)} → {_f(c)}",x or '—'
     tablo('8. Para girişleri / çıkışları (ganyan −60 → −30 → şimdi)','İşaret: ganyan −60 dk\'ya göre >=%30 düştü = GİRİŞ, >=%30 yükseldi = ÇIKIŞ (test edilmedi, bilgi).',['Ganyan','Yön'],lambda k,v,d:list(_para(k)))
     def _agf(k):
