@@ -50,22 +50,29 @@ def karsilastir(h,no):
     if not os.path.exists(ilk_e): ilk_e=os.path.join(kd,f"ILK_{h}_ebayi.json")
     IT=tjk_kosu(ilk_t,no) if os.path.exists(ilk_t) else {}; IE=eb_kosu(ilk_e,no) if os.path.exists(ilk_e) else {}
     # ebayi'de AGF1 dolu olan koşu 1. altılıdadır; TJK sütunundaki değerler de aynı sırayla gelir
-    var=[i for i in (0,1) if any(v[i] is not None for v in E.values())] or [0]
+    var=[i for i in (0,1) if any(v[i] is not None for v in E.values())] or [None]
     for j,i in enumerate(var):
         atlar=[]
         for at_no,(ad,ag) in sorted(T.items(),key=lambda x:int(x[0])):
-            ea=eslestir(ad,E); t=ag[j] if j<len(ag) else None; e=E[ea][i] if ea else None
+            ea=eslestir(ad,E); t=ag[j] if j<len(ag) else None; e=E[ea][i] if ea and i is not None else None
             atlar.append({'at':at_no,'ad':ad,'tjk':t,'ebayi':e,'fark':round(e-t,2) if None not in (e,t) else None})
         ft_=favori({a['at']:a['tjk'] for a in atlar}); fe_=favori({a['at']:a['ebayi'] for a in atlar})
         st=lambda k:[a['at'] for a in sorted([a for a in atlar if a[k] is not None],key=lambda a:-a[k])][:3]
+        ilk3_t,ilk3_e=st('tjk'),st('ebayi')
         fk=[abs(a['fark']) for a in atlar if a['fark'] is not None]
         sab_t=favori({n:(ag[j] if j<len(ag) else None) for n,(_,ag) in IT.items()})
-        sab_e=favori({n:(IE[x][i] if (x:=eslestir(ad,IE)) else None) for n,(ad,_) in T.items()})
-        R['altililar'].append({'altili':i+1,'favori_tjk':ft_,'favori_ebayi':fe_,'ayni_favori':ft_==fe_,
-            'ilk3_ayni':st('tjk')==st('ebayi'),'max_fark':max(fk) if fk else None,
+        sab_e=favori({n:(IE[x][i] if i is not None and (x:=eslestir(ad,IE)) else None) for n,(ad,_) in T.items()})
+        R['altililar'].append({'altili':i+1 if i is not None else None,'favori_tjk':ft_,'favori_ebayi':fe_,'ayni_favori':ft_==fe_ if None not in (ft_,fe_) else None,
+            'ilk3_ayni':ilk3_t==ilk3_e if len(ilk3_t)==len(ilk3_e)==3 else None,'max_fark':max(fk) if fk else None,
             'eslesmeyen':[a['ad'] for a in atlar if a['ebayi'] is None and a['tjk'] is not None],
             'sabah_favori_tjk':sab_t,'sabah_favori_ebayi':sab_e,'atlar':atlar})
     return R
+
+def altili_adi(a):
+    return str(a['altili'])+'.' if a['altili'] else '—'
+
+def isaret(deger):
+    return '—' if deger is None else ('✓' if deger else '✗')
 
 def rapor():
     iz=os.path.join(kd,'ilk_zaman.json'); IZ=json.load(open(iz,encoding='utf-8')) if os.path.exists(iz) else {}
@@ -84,11 +91,11 @@ def rapor():
         r=KR[k]
         if not r['altililar']: L.append(f"| {r['hipodrom']} | {r['kosu']} | {r['zaman']} | — | {r.get('not','')} | | | | | | |")
         for a in r['altililar']:
-            L.append(f"| {r['hipodrom']} | {r['kosu']} | {r['zaman']} | {a['altili']}. | {a['favori_tjk'] or '—'} | {a['favori_ebayi'] or '—'} | "
-                     f"{'✓' if a['ayni_favori'] else '✗'} | {'✓' if a['ilk3_ayni'] else '✗'} | {a['max_fark'] if a['max_fark'] is not None else '—'} | "
+            L.append(f"| {r['hipodrom']} | {r['kosu']} | {r['zaman']} | {altili_adi(a)} | {a['favori_tjk'] or '—'} | {a['favori_ebayi'] or '—'} | "
+                     f"{isaret(a['ayni_favori'])} | {isaret(a['ilk3_ayni'])} | {a['max_fark'] if a['max_fark'] is not None else '—'} | "
                      f"{a['sabah_favori_tjk'] or '—'}→{a['favori_tjk'] or '—'} | {a['sabah_favori_ebayi'] or '—'}→{a['favori_ebayi'] or '—'} |")
             fa=[x for x in a['atlar'] if x['fark']]
-            if fa: farkli.append(f"- {r['hipodrom']} {r['kosu']}. koşu ({a['altili']}. altılı; TJK görüntüsü {r['tjk_goruntu']}, ebayi {r['ebayi_goruntu']}): "+
+            if fa: farkli.append(f"- {r['hipodrom']} {r['kosu']}. koşu ({altili_adi(a)} altılı; TJK görüntüsü {r['tjk_goruntu']}, ebayi {r['ebayi_goruntu']}): "+
                                  ", ".join(f"{x['at']} {x['ad']} TJK %{x['tjk']} / ebayi %{x['ebayi']}" for x in fa))
             if a['eslesmeyen']: farkli.append(f"- {r['hipodrom']} {r['kosu']}. koşu: ebayi'de eşleşmeyen at: {', '.join(a['eslesmeyen'])}")
     if farkli: L+=["","### Farklı çıkan atlar",""]+farkli
@@ -97,6 +104,6 @@ def rapor():
 if len(sys.argv)>=4:
     h,no=sys.argv[2],sys.argv[3]; R=karsilastir(h,no); KR[f"{h}-{no}"]=R
     json.dump(KR,open(KF,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-    for a in R['altililar']: print(f"{h} {no}. koşu {a['altili']}. altılı: favori TJK {a['favori_tjk']} / ebayi {a['favori_ebayi']}, maks fark {a['max_fark']}")
+    for a in R['altililar']: print(f"{h} {no}. koşu {altili_adi(a)} altılı: favori TJK {a['favori_tjk']} / ebayi {a['favori_ebayi']}, maks fark {a['max_fark']}")
     if not R['altililar']: print(f"{h} {no}. koşu: {R.get('not')}")
 rapor()

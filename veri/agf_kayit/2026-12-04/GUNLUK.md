@@ -13,7 +13,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Antalya | 1 | 14:00 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
+| Antalya | 1 | 14:00 | — | — | — | — | — | — | —→— | —→— |
 | Antalya | 2 | 14:30 | 1. | 9 | 9 | ✓ | ✗ | 0.18 | 9→9 | 9→9 |
 | Antalya | 3 | 15:01 | 1. | 1 | 1 | ✓ | ✓ | 0.08 | 1→1 | 1→1 |
 | Antalya | 4 | 15:30 | 1. | 3 | 3 | ✓ | ✓ | 0.33 | 3→3 | 3→3 |

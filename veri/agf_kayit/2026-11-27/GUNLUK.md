@@ -13,7 +13,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bursa | 1 | 13:01 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
+| Bursa | 1 | 13:01 | — | — | — | — | — | — | —→— | —→— |
 | Bursa | 2 | 13:30 | 1. | 2 | 2 | ✓ | ✓ | 0.09 | 2→2 | 2→2 |
 | Bursa | 3 | 14:00 | 1. | 5 | 5 | ✓ | ✓ | 0.05 | 5→5 | 5→5 |
 | Bursa | 4 | 14:30 | 1. | 2 | 4 | ✗ | ✗ | 0.19 | 2→2 | 2→4 |
