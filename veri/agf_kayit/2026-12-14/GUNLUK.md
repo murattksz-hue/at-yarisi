@@ -21,8 +21,10 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 6 | 15:31 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 10→10 |
 | Bursa | 7 | 16:00 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | Şanlıurfa | 1 | 17:00 | 1. | 3 | 3 | ✓ | ✓ | 0.34 | 3→3 | 3→3 |
+| Şanlıurfa | 2 | 17:30 | 1. | 6 | 6 | ✓ | ✓ | 2.03 | 6→6 | 6→6 |
 
 ### Farklı çıkan atlar
 
 - Bursa 3. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 AVCI OĞLUM KG DB SK TJK %4.62 / ebayi %4.61, 3 JALELA KG K TJK %11.92 / ebayi %11.94, 4 BARBUDA KG K TJK %8.24 / ebayi %8.2, 5 OĞUL ÇINAR KG K DB SK TJK %17.5 / ebayi %17.46, 9 ALSAKİB SK TJK %2.88 / ebayi %2.93, 10 EL FURAT K TJK %1.8 / ebayi %1.82, 11 BERTUĞHAN KG DB SK TJK %4.24 / ebayi %4.26, 12 GÜLDANİYE DB SKG SK TJK %1.44 / ebayi %1.43, 13 ZENG KG DB TJK %11.35 / ebayi %11.33, 14 İLBERK HAN KG DB SK TJK %8.64 / ebayi %8.61
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 17:00, ebayi 17:00): 1 HAMDİ AĞA SKG SK TJK %0.81 / ebayi %0.8, 2 İLKAYOĞLU KG SK TJK %4.57 / ebayi %4.49, 3 MUCİZE HAN KG DB SK TJK %37.77 / ebayi %38.11, 4 UTKAN KG TJK %12.73 / ebayi %12.67, 5 KÜÇÜK BOZTEPE SKG SK TJK %14.37 / ebayi %14.31, 6 BİRÇETİN K TJK %5.27 / ebayi %5.33, 7 MUCİT TAY DB SK TJK %7.99 / ebayi %7.93, 8 PRESTİJ SKG SK TJK %5.55 / ebayi %5.54, 9 YOL SESİ KG K TJK %3.72 / ebayi %3.71, 10 HAS CEYLAN KG K DB TJK %0.91 / ebayi %0.89, 11 ECEMSU DB SKG SK TJK %4.88 / ebayi %4.83, 12 DEDE YALAZ KG DB SK TJK %1.43 / ebayi %1.39
+- Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:30, ebayi 17:30): 1 BEG DOĞAN DB SKG SK TJK %6.78 / ebayi %7.17, 2 CEMAL KG DB SK GKR TJK %14.4 / ebayi %14.54, 3 HARŞENA DB SK TJK %1.99 / ebayi %2.41, 4 OSKAYBEY KG SK TJK %4.71 / ebayi %5.01, 5 RUN FOR JOSEPH KG K DB TJK %11.82 / ebayi %11.98, 6 RÜZGARLIHAN KG K TJK %56.23 / ebayi %54.2, 7 YEŞİL ORMAN KG DB SKG SK TJK %1.24 / ebayi %1.59, 8 PRENSES FADİLE KG K TJK %2.83 / ebayi %3.09
