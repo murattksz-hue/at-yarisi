@@ -13,7 +13,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Adana | 1 | 14:00 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
+| Adana | 1 | 14:00 | — | — | — | — | — | — | —→— | —→— |
 | Adana | 2 | 14:31 | 1. | 5 | 5 | ✓ | ✓ | 0.03 | 5→5 | 5→5 |
 | Adana | 3 | 15:00 | 1. | 3 | 3 | ✓ | ✓ | 0.12 | 3→3 | 3→3 |
 | Adana | 4 | 15:30 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 6→1 |
