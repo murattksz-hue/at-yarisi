@@ -35,6 +35,11 @@ for h in bekleyen:
     eksik=[r['kosu'] for r in J if str(r['kosu']) in agfli_kosu and r.get('model')!='agfli']
     if not agfli_kosu or eksik: print(h,': AGF henüz yok ya da analizde kullanılmadı, beklenecek',eksik); continue
     shutil.copy(js,os.path.join(td,f"{g.isoformat()}_{h}.json"))
+    idman=os.path.join(tmp,f"{h}_idman.json")
+    hedef=os.path.join(K,'veri','galop',f"{g.isoformat()}_{h}.json")
+    if os.path.exists(idman) and not os.path.exists(hedef):
+        os.makedirs(os.path.dirname(hedef),exist_ok=True)
+        shutil.copy(idman,hedef)
     a=[os.path.join(tmp,f"{h}.html"),os.path.join(tmp,f"{h}.csv"),os.path.join(K,'veri','model.json'),os.path.join(K,'veri','irk_zemin_mesafe_profil.json'),h,
        os.path.join(tmp,f"{h}_idman.json"),os.path.join(K,'veri','kosu_turu_jokey.json'),os.path.join(tmp,f"{h}_hava.json")]
     js2=os.path.join(tmp,f"{h}_olasilik_agfsiz.json")

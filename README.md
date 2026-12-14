@@ -51,3 +51,7 @@ python3 scripts/aygir_stat.py veri/sonuc veri/aygir_istatistik.json
 python3 scripts/idman.py program.html idman.json
 python3 scripts/analiz3.py program.html program.csv veri/model.json veri/irk_zemin_mesafe_profil.json İstanbul idman.json veri/kosu_turu_jokey.json
 ```
+
+## Otomatik öğrenme
+
+[Modeller, canlı seçimler, günlük karne ve haftalık test](OGRENME.md)
