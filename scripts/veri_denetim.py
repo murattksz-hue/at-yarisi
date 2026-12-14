@@ -53,6 +53,8 @@ def results(day, hip, source):
 
 def update(day, races, cache=None):
     path = ROOT / "sonuc" / f"{day}.json"
+    tempo_path = ROOT / "tempo" / path.name
+    tempo = m.read(tempo_path)
     data = m.read(path)
     for hip in sorted({r["hip"] for r in races.values()}):
         url = f"https://ebayi.org/s/d/sonuclar/{day.replace('-','')}/full/{code(hip)}.json"
@@ -64,7 +66,12 @@ def update(day, races, cache=None):
                     ["curl", "-fsS", "--max-time", "25", "-A", "Mozilla/5.0", url]
                 )
             )
-            parsed = results(day, hip, json.loads(raw))
+            source = json.loads(raw)
+            parsed = results(day, hip, source)
+            for race in source["kosular"]:
+                key = f"{hip}|{race['NO']}"
+                if key in races and key in parsed and race.get("SON800"):
+                    tempo[key] = {k:race.get(k) for k in ("SON800","MESAFE","PISTADI_TR")}
             for key, names in parsed.items():
                 if key in races:
                     data[key] = names
@@ -76,6 +83,8 @@ def update(day, races, cache=None):
             subprocess.CalledProcessError,
         ) as exc:
             print(f"::warning::{day} {hip} sonuç kontrolü başarısız {exc}")
+    if tempo:
+        m.write(tempo_path, tempo)
     if data:
         m.write(path, data)
 
