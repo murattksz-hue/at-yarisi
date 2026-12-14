@@ -7,13 +7,26 @@ kod=unicodedata.normalize('NFKD',hip.replace('ı','i').replace('İ','I')).encode
 def sn(x):
     m=re.match(r'(\d+)\.(\d+)\.(\d+)',x or ''); return int(m.group(1))*60+int(m.group(2))+int(m.group(3))/100 if m else None
 R={}
-for k in range(1,n+1):
+numbers = set(map(int,sys.argv[5].split(','))) if len(sys.argv)>5 else range(1,n+1)
+for k in sorted(numbers):
     u=f"https://www.pegadrom.com/galoplar?tarih={g}&hip={kod}&kosu={k}"
-    t=subprocess.run(['curl','-sS','--max-time','60','-A','at-yarisi-analiz/1.0',u],capture_output=True).stdout.decode('utf-8','replace'); time.sleep(2)
+    if len(sys.argv)>6:
+        from pathlib import Path
+        page=Path(sys.argv[6])/f'{g}_{hip}_{k}'
+        if not page.is_file(): continue
+        t=page.read_text(encoding='utf-8',errors='replace')
+    else:
+        t=subprocess.run(['curl','-sS','--max-time','60','-A','at-yarisi-analiz/1.0',u],capture_output=True).stdout.decode('utf-8','replace'); time.sleep(2)
     for b in re.findall(r'<button[^>]*data-galop-detail-popup="1"[^>]*>',t):
         a={m.group(1):html.unescape(m.group(2)) for m in re.finditer(r'data-detail-([a-z-]+)="([^"]*)"',b)}
         ad=a.get('title','').replace(' - Galop Detay','').strip()
         if not ad: continue
+        import datetime
+        try:
+            when=datetime.datetime.strptime(a.get('date') or '', '%d.%m.%Y').date()
+        except ValueError:
+            continue
+        if when.isoformat() >= g: continue
         sp={int(m.group(1)):sn(m.group(2)) for m in re.finditer(r'(\d{3,4}):\s*([\d.]+)',a.get('split',''))}
         R.setdefault(ad,{'kosu':k,'idmanlar':[]})['idmanlar'].append(dict(tarih=a.get('date'),hipodrom=a.get('hip'),pist=a.get('pist'),zemin=a.get('zemin'),
             tur=a.get('idman-turu'),efor=a.get('caba') or a.get('galop-durum'),jokey=a.get('jokey'),sure=a.get('time'),mesafe=a.get('distance'),split={str(kk):v for kk,v in sp.items()},puan=a.get('score')))

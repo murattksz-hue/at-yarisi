@@ -77,9 +77,14 @@ def test_plan(tmp_path):
             text=True,
         )
 
+    assert "-120dk kayıt" in run("12:00")
+    assert "-90dk kayıt" in run("12:30")
+    assert "-45dk kayıt" in run("13:15")
+    assert "-20dk kayıt" in run("13:40")
     assert "-15dk kayıt" in run("13:45")
     assert "ogrenme.py canli 2026-12-14 Bursa|1" in run("13:55")
     assert "ogrenme.py canli" not in run("13:56")
+    assert "-1dk kayıt" in run("13:59")
     assert "ogrenme.py rapor" in run("14:15")
 
 

@@ -31,7 +31,7 @@ BASE = [
     "mesafe_degisim",
     "mesafe",
     "pist_oran",
-    "galop",
+    "galop_400",
     "alan",
 ]
 FLOW = [f"{k}{w}" for w in WINDOWS for k in ("agf", "g")] + [
@@ -129,6 +129,31 @@ def movement(name, snaps):
     return x
 
 
+def horse_record(records, name):
+    if name in records:
+        return records[name]
+    candidates = [
+        row
+        for key, row in records.items()
+        if re.sub(r" \([A-Z]{2,3}\)$", "", key) == name
+    ]
+    return candidates[0] if len(candidates) == 1 else {}
+
+
+def timed_workouts(workouts, before):
+    # Kaynak puanı güncellenebilir. Yalnızca önceki tarihli 400 m süreleri.
+    times = {}
+    for b in workouts:
+        try:
+            when = datetime.strptime(b["tarih"], "%d.%m.%Y").date()
+        except (KeyError, TypeError, ValueError):
+            continue
+        seconds = num((b.get("split") or {}).get("400"))
+        if when < before and b.get("tur") == "Galop" and seconds and seconds > 0:
+            times.setdefault(when, seconds)
+    return [times[d] for d in sorted(times, reverse=True)]
+
+
 def features(day, race, cutoff):
     t = start(day, race)
     created = datetime.fromisoformat(race["olusturma_tr"])
@@ -145,21 +170,10 @@ def features(day, race, cutoff):
     rows = {}
     for a in race["atlar"]:
         name = a["ad"]
-        h = info.get("atlar", {}).get(name, {})
-        workouts = training.get(name, {}).get("idmanlar", [])
-        score = None
-        for b in workouts:
-            try:
-                when = datetime.strptime(b["tarih"], "%d.%m.%Y").date()
-            except (KeyError, TypeError, ValueError):
-                continue
-            if (
-                when < t.date()
-                and b.get("tur") == "Galop"
-                and num(b.get("puan")) is not None
-            ):
-                score = num(b["puan"])
-                break
+        h = horse_record(info.get("atlar", {}), name)
+        card = horse_record(training, name)
+        workouts = card.get("idmanlar", []) if str(card.get("kosu", no)) == no else []
+        times = timed_workouts(workouts, t.date())
         n, wins, _ = h.get("zemin_sicil", {}).get(surface, [0, 0, 0])
         x = {k: num(h.get(k)) for k in BASE}
         x.update(
@@ -170,7 +184,7 @@ def features(day, race, cutoff):
             mesafe=dist,
             alan=len(race["atlar"]),
             pist_oran=wins / n if n else None,
-            galop=score,
+            galop_400=times[0] if times else None,
             jokey=h.get("jokey"),
         )
         for k in ("jokey_degisti", "apranti"):
@@ -197,7 +211,7 @@ def features(day, race, cutoff):
     )
 
 
-def outcomes():
+def outcomes(extra=True):
     out = defaultdict(dict)
     with (V / "para_takip.csv").open() as f:
         for a in csv.DictReader(f):
@@ -206,14 +220,45 @@ def outcomes():
                     int(a["sonuc"]),
                     num(a["kesin"]),
                 )
+    if extra:
+        for path in sorted((V / "denetim" / "sonuc").glob("????-??-??.json")):
+            for key, verified in read(path).items():
+                current = out[path.stem, key]
+                # Çelişen sonuçlar otomatik olarak birleştirilmez.
+                if any(
+                    name not in verified or verified[name][0] != v[0]
+                    for name, v in current.items()
+                ):
+                    out[path.stem, key] = {}
+                    continue
+                out[path.stem, key] = {
+                    name: (rank, price or current.get(name, (None, None))[1])
+                    for name, (rank, price) in verified.items()
+                }
     return out
 
 
 def label(r, results):
     finish = results.get((r["day"], r["key"]), {})
     winners = [a for a, (rank, _) in finish.items() if rank == 1]
-    if len(winners) == 1 and set(finish) == set(r["rows"]):
-        return dict(r, winner=winners[0], payout=finish[winners[0]][1], finish=finish)
+    starters = {name for name, (rank, _) in finish.items() if rank != "Koşmaz"}
+    if (
+        len(winners) != 1
+        or not starters.issubset(r["rows"])
+        or not set(r["rows"]).issubset(finish)
+    ):
+        return
+    if len(starters) < 2:
+        return
+    # Koşmazları negatif etiket sayma. Orijinal canlı kaydı değiştirme.
+    keep = [i for i, name in enumerate(r["rows"]) if name in starters]
+    result = dict(r, winner=winners[0], payout=finish[winners[0]][1], finish=finish)
+    if len(keep) != len(r["rows"]):
+        result["rows"] = {a: dict(x) for a, x in r["rows"].items() if a in starters}
+        if "p" in r:
+            result["p"] = {k: norm([ps[i] for i in keep]) for k, ps in r["p"].items()}
+        result["withdrawn"] = True
+    return result
 
 
 def archive(day):
@@ -388,7 +433,9 @@ def report(rows, title):
         ranks = [rank(r, k) for r in sub]
         hits = [f"{100*mean(i<=n for i in ranks):.1f}%" for n in (1, 3, 5)]
         surprises = [i for i, r in zip(ranks, sub) if r["rows"][r["winner"]]["P"] < 0.1]
-        paid = [r for r in sub if r["payout"] and r["payout"] > 0]
+        paid = [
+            r for r in sub if r["payout"] and r["payout"] > 0 and not r.get("withdrawn")
+        ]
         gross = sum(r["payout"] for r in paid if rank(r, k) == 1)
         avg = mean(loss(r, k) for r in sub)
         diff = avg - mean(loss(r, "P") for r in sub)
@@ -399,7 +446,7 @@ def report(rows, title):
         )
     lines += [
         "",
-        "Her koşuda ilk seçime 1 TL varsayımı. Kesin ganyan yoksa maliyete de katılmaz.",
+        "Her koşuda ilk seçime 1 TL varsayımı. Ganyanı eksik veya tahminden sonra koşmaz çıkan yarışlar maliyet ve dönüşe katılmaz.",
         "Negatif fark piyasadan daha düşük kayıp gösterir. Sürpriz eşiği piyasa olasılığının %10 altında olmasıdır.",
         "",
         "## Risk ve hatalar",
@@ -428,7 +475,7 @@ def report(rows, title):
         "hp",
         "kilo",
         "jokey_degisti",
-        "galop",
+        "galop_400",
         "agf_artis",
         "g_dusus",
         "ani_dusus",
@@ -475,7 +522,7 @@ def report(rows, title):
                 "kilo",
                 "pist_oran",
                 "mesafe_degisim",
-                "galop",
+                "galop_400",
                 "agf_artis",
                 "g_dusus",
                 "uyumsuzluk",
@@ -598,12 +645,18 @@ def live(day, key):
         liste=picks,
     )
     write(path, saved)
-    lines = [f"# Yarış öncesi seçimler · {day}", "",
-             "|Koşu|Kayıt (TSİ)|Model|Risk|Sıralı liste|", "|---|---|---|---|---|"]
+    lines = [
+        f"# Yarış öncesi seçimler · {day}",
+        "",
+        "|Koşu|Kayıt (TSİ)|Model|Risk|Sıralı liste|",
+        "|---|---|---|---|---|",
+    ]
     for k, row in saved.items():
         arm = row["active"].get("arm", "A")
-        lines.append(f"|{k.replace('|', ' ')}|{row['created'][11:19]}|{arm}|{row['risk']}|{' · '.join(row['liste'])}|")
-    path.with_suffix(".md").write_text("\n".join(lines)+"\n")
+        lines.append(
+            f"|{k.replace('|', ' ')}|{row['created'][11:19]}|{arm}|{row['risk']}|{' · '.join(row['liste'])}|"
+        )
+    path.with_suffix(".md").write_text("\n".join(lines) + "\n")
 
 
 def decision(rows, passed):
@@ -633,7 +686,12 @@ def nightly(day, final=True):
                 continue
             if f.stem == day:
                 today.append(r)
-            if v and r["version"] == v and r["active"] == active:
+            if (
+                v
+                and r["version"] == v
+                and r["active"] == active
+                and not r.get("withdrawn")
+            ):
                 paired.append(r)
     meta = read(OUT / "surum" / str(v) / "model.json")
     winner = decision(paired, meta.get("passed", [])) if final else None
