@@ -15,3 +15,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bursa | 1 | 13:41 | 1. | — | — | ✓ | ✓ | — | —→— | —→— |
 | Bursa | 2 | 13:41 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
+| Bursa | 3 | 14:00 | 1. | 5 | 5 | ✓ | ✓ | 0.05 | 5→5 | 5→5 |
+
+### Farklı çıkan atlar
+
+- Bursa 3. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 AVCI OĞLUM KG DB SK TJK %4.62 / ebayi %4.61, 3 JALELA KG K TJK %11.92 / ebayi %11.94, 4 BARBUDA KG K TJK %8.24 / ebayi %8.2, 5 OĞUL ÇINAR KG K DB SK TJK %17.5 / ebayi %17.46, 9 ALSAKİB SK TJK %2.88 / ebayi %2.93, 10 EL FURAT K TJK %1.8 / ebayi %1.82, 11 BERTUĞHAN KG DB SK TJK %4.24 / ebayi %4.26, 12 GÜLDANİYE DB SKG SK TJK %1.44 / ebayi %1.43, 13 ZENG KG DB TJK %11.35 / ebayi %11.33, 14 İLBERK HAN KG DB SK TJK %8.64 / ebayi %8.61
