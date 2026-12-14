@@ -79,3 +79,45 @@ def test_failed_job_retries(tmp_path):
     stub.write_text("raise SystemExit(0)")
     ok = run()
     assert task in ok["yapilan"] and not ok["hatalar"]
+
+
+def test_temperature():
+    raw = [0.7, 0.2, 0.1, 0]
+    calibrated = o.m.temperature(raw, 0.85)
+    assert sum(calibrated) == pytest.approx(1)
+    assert calibrated == sorted(calibrated, reverse=True)
+    assert calibrated[0] < raw[0] and calibrated[-1] == 0
+    with pytest.raises(ValueError):
+        o.m.temperature([0, 0], 0.85)
+
+
+def test_future_and_shadow():
+    raw = [0.8, 0.2]
+    p = {"A": raw, "aktif": raw}
+    state = {"power": 0.85, "through": "2026-12-14", "enabled": False}
+    assert o.m.apply_calibration(p, "2026-12-14", state) == {}
+    assert "A_kalibre" not in p
+    o.m.apply_calibration(p, "2026-12-15", state)
+    assert p["aktif"] == raw and p["A_kalibre"] != raw
+    o.m.apply_calibration(p, "2026-12-16", dict(state, enabled=True))
+    assert p["aktif"] == p["A_kalibre"] and p["A"] == raw
+
+
+def test_paired_gate():
+    state = {"power": 0.85, "cutoff": "2026-12-14", "historical_ok": True}
+    rows = [
+        dict(
+            day=f"2026-12-{15+i%4}",
+            calibration=state,
+            rows={"a": {}, "b": {}},
+            p={"A": [0.8, 0.2], "A_kalibre": [0.76, 0.24]},
+            winner="b",
+        )
+        for i in range(50)
+    ]
+    assert not o.validate_live(rows[:-1], state)[1]
+    assert not o.validate_live([dict(r, day="2026-12-15") for r in rows], state)[1]
+    assert not o.validate_live(rows, dict(state, historical_ok=False))[1]
+    assert not o.validate_live(rows, dict(state, power=0.9))[1]
+    assert o.validate_live(rows, state)[1]
+    assert not o.validate_live([dict(r, winner="a") for r in rows], state)[1]

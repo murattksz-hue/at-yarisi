@@ -58,6 +58,128 @@ def calibration(rows, arm):
     return lines + [""]
 
 
+def metrics(rows, arm):
+    errors, losses = [], []
+    bins = defaultdict(list)
+    for r in rows:
+        ps = r["p"][arm]
+        winner = list(r["rows"]).index(r["winner"])
+        top = max(ps)
+        diff = top - int(ps.index(top) == winner)
+        bins[min(9, int(10 * top))].append(diff)
+        errors.append(diff**2)
+        losses.append(-math.log(max(ps[winner], 1e-12)))
+    return (
+        mean(errors),
+        mean(losses),
+        sum(abs(sum(v)) for v in bins.values()) / len(rows),
+    )
+
+
+def tuned(rows, power):
+    return [
+        dict(r, p={**r["p"], "A_kalibre": m.temperature(r["p"]["A"], power)})
+        for r in rows
+    ]
+
+
+def fit_power(train):
+    # Katsayı seçiminde tüm atların olasılıklarını değerlendiren log kayıp kullanılır.
+    return min(
+        (i / 20 for i in range(10, 31)),
+        key=lambda k: (metrics(tuned(train, k), "A_kalibre")[1], abs(k - 1)),
+    )
+
+
+def improved(rows):
+    raw = metrics(rows, "A")
+    candidate = metrics(rows, "A_kalibre")
+    return candidate[0] < raw[0] and candidate[1] < raw[1]
+
+
+def validate_live(rows, state):
+    paired = [
+        r
+        for r in rows
+        if r["day"] > state["cutoff"]
+        and r.get("calibration", {}).get("power") == state["power"]
+        and "A_kalibre" in r["p"]
+    ]
+    enable = (
+        state["historical_ok"]
+        and len(paired) >= 50
+        and len({r["day"] for r in paired}) >= 4
+        and improved(paired)
+    )
+    return paired, enable
+
+
+def calibration_report(early, live):
+    path = ROOT / "kalibrasyon.json"
+    state = m.read(path)
+    days = sorted({r["day"] for r in early})
+    if not state:
+        if len(days) < 12:
+            return
+        train = [r for r in early if r["day"] < days[-7]]
+        test = [r for r in early if r["day"] >= days[-7]]
+        if len(train) < 100 or len(test) < 50:
+            return
+        power = fit_power(train)
+        state = dict(
+            power=power,
+            split=days[-7],
+            cutoff=days[-1],
+            historical_ok=improved(tuned(test, power)),
+        )
+    # Arşiv sınırını koru. Sonraki günler katsayı seçimine giremez.
+    test = tuned(
+        [r for r in early if state["split"] <= r["day"] <= state["cutoff"]],
+        state["power"],
+    )
+    paired, enable = validate_live(live, state)
+    state.update(
+        enabled=enable,
+        through=max([state["cutoff"]] + [r["day"] for r in live]),
+        paired=len(paired),
+    )
+    m.write(path, state)
+    lines = [
+        "# Olasılık kalibrasyonu",
+        "",
+        f"A modelinin her olasılığı {state['power']:.2f} kuvvetine yükseltilip koşu toplamı 1 olacak şekilde bölünür. Sıralama değişmez.",
+        "",
+        f"Ayar için {state['split']} öncesindeki {sum(r['day']<state['split'] for r in early)} koşu kullanıldı. Sonraki arşiv kontrolü {state['split']} – {state['cutoff']} arasındadır.",
+        "",
+        "Brier ilk tercihin kazanma hatasını, log kayıp kazanana verilen olasılığın hatasını ölçer. Son sütun 10 puanlık dilimlerin ağırlıklı mutlak farkıdır. Üç ölçüde de düşük değer daha iyidir.",
+        "",
+        "|Küme|Model|Koşu|Brier|Log kayıp|Dilim farkı (puan)|",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for group, rows in [("Arşiv", test), ("Canlı", paired)]:
+        if rows:
+            for arm in ("A", "A_kalibre"):
+                b, l, e = metrics(rows, arm)
+                lines.append(f"|{group}|{arm}|{len(rows)}|{b:.5f}|{l:.5f}|{100*e:.2f}|")
+    lines += [
+        "",
+        f"Canlı karşılaştırma için {len(paired)} koşu birikti.",
+        (
+            "Kalibrasyon A için etkin."
+            if enable
+            else "Henüz aktif tahminlere uygulanmıyor."
+        ),
+        "",
+        "Arşivde ve en az dört günde kaydedilmiş 50 canlı koşuda hem Brier hem log kayıp azaldığında A için ertesi gün etkinleşir. Her gece aynı koşullar yeniden kontrol edilir. Diğer modellerin olasılıkları korunur.",
+        "",
+        "## Arşiv kontrolünde ilk tercihler",
+        "",
+    ]
+    for arm in ("A", "A_kalibre"):
+        lines.extend(calibration(test, arm))
+    (ROOT / "KALIBRASYON.md").write_text("\n".join(lines).rstrip() + "\n")
+
+
 def reliability():
     results = m.outcomes()
     early, live = [], []
@@ -101,9 +223,21 @@ def reliability():
     ]
     for arm in ("A", "P"):
         lines.extend(calibration(early, arm))
+    calibration_report(early, live)
     lines.extend(["## Son 5 dakika canlı kayıtları", ""])
     if live:
-        for arm in ("aktif", "A", "B", "C", "D", "E", "S", "P", "son_piyasa"):
+        for arm in (
+            "aktif",
+            "A",
+            "A_kalibre",
+            "B",
+            "C",
+            "D",
+            "E",
+            "S",
+            "P",
+            "son_piyasa",
+        ):
             lines.extend(calibration(live, arm))
     else:
         lines.append("Henüz puanlanabilir canlı tahmin yok.")

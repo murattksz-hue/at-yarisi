@@ -58,3 +58,9 @@ Yerel rapor ve bağımsız deney için aşağıdaki komutlar kullanılabilir. İ
 python3 scripts/veri_denetim.py arsiv
 python3 scripts/ek_sinyal.py 2026-12-14
 ```
+
+## Olasılık kalibrasyonu
+
+[Kalibrasyon raporu](veri/denetim/KALIBRASYON.md) ilk 175 yarışta log kaybı en aza indiren üssü seçer (0,50–1,50 arası, 0,05 adımlarla). Sonraki 108 yarış kontrol içindir. İlk katsayı ve tarih sınırları veri/denetim/kalibrasyon.json içinde sabitlenir. Gece çalışan scripts/olcum.py canlı kayıtları ayrıca puanlar.
+
+A aktifken, her koşuda A_kalibre olasılıkları ham A ile birlikte kaydedilir. Canlı tabloda ilk tercihin aktif olasılığı ve aday değeri ayrı gösterilir. Sıralama ve risk listesi uzunluğu korunur. En az dört farklı günde 50 eşli yarış gereklidir. Hem arşiv hem canlı kontrolde ilk tercih Brier skoru ve tüm koşunun log kaybı düşerse kalibrasyon ertesi gün A için etkinleşir. Canlı koşullar sonradan sağlanmazsa ham olasılıklara dönülür. Yeni bir model A'nın yerini alırsa A katsayısı ona uygulanmaz.
