@@ -12,17 +12,35 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: 'Plan yerine doğrudan bir AGF kaydı al (bağlantı testi)'
+        description: 'Üretime yazmadan program bağlantılarını ve testleri denetle'
         type: boolean
         default: false
 concurrency:
-  group: kayit
+  group: ${{ inputs.test && format('kontrol-{0}', github.run_id) || 'kayit' }}
   cancel-in-progress: false
 permissions:
   contents: write
   actions: write
 jobs:
+  kontrol:
+    if: inputs.test
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --retries 3 numpy pytest -r requirements-ogrenme.txt
+      - run: python -m pytest tests -q
+      - run: python -I scripts/baglanti_kontrol.py
+        if: always() && !cancelled()
   kayit:
+    if: ${{ !inputs.test }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env:
@@ -39,17 +57,24 @@ jobs:
           git config user.name "kayit-bot"; git config user.email "kayit-bot@users.noreply.github.com"
           kaydet() {
             for y in veri/denetim veri/ogrenme veri/galop veri/sonuc veri/sonuc_temiz veri/hiz_puani.json veri/jokey_tablo.json veri/kosu_turu_analiz.json veri/maiden_analiz.json veri/soy_kayit.json veri/at_gecmisi veri/kazanan_profil.csv veri/agf_kayit veri/muhtemel_kayit veri/tahminler veri/plan veri/son_dakika veri/tahminler_10dk veri/hata_raporu veri/kosu_tipi_kayit.csv veri/kosu_tipi_rapor.md veri/soy_tercih.csv veri/soy_tercih.md veri/gozden_kacan_ozellik.md veri/hipodrom_sicil veri/analiz_listesi veri/kosu_riski veri/jokey_ae veri/canli_takip*.csv veri/para_takip.csv analizler; do [ -e "$y" ] && git add -A "$y"; done
-            git diff --cached --quiet && return 0
-            git commit -q -m "AGF/ganyan kaydı (Actions)"
+            if ! git diff --cached --quiet; then
+              git commit -q -m "AGF/ganyan kaydı (Actions)" || return 1
+            elif [ -z "$(git log -1 --format=%H @{u}..HEAD)" ]; then
+              return 0
+            fi
             for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && return 0; git rebase --abort 2>/dev/null; sleep $((i*10)); done
+            echo "::error::Kayıtlar GitHub’a gönderilemedi"
+            return 1
           }
-          if [ "${{ github.event.inputs.test }}" = "true" ]; then python3 -I scripts/agf_kayit.py; kaydet; exit 0; fi
           ozel=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)
           bas=$(date +%s); bitti=0
           while :; do
             git pull -q --rebase --autostash -X theirs || git rebase --abort 2>/dev/null
             python3 -I scripts/agf_plan.py; kod=$?
-            kaydet
+            if [ "$kod" -ne 0 ] && [ "$kod" -ne 3 ]; then
+              echo "::warning::Plan hata kodu $kod, sonraki turda tekrar çalışacak"
+            fi
+            kaydet || exit 1
             [ "$kod" -eq 3 ] && { bitti=1; break; }
             [ "$(TZ=Europe/Istanbul date +%H%M)" -gt 2340 ] && { bitti=1; break; }
             [ "$ozel" = "true" ] && break
@@ -62,8 +87,9 @@ jobs:
             for gun in yesterday today; do
               python3 -I scripts/veri_denetim.py "$(TZ=Europe/Istanbul date -d "$gun" +%F)" --sonuc --galop || echo "::warning::Veri denetimi tamamlanamadı"
             done
+            python3 -I scripts/olcum.py || echo "::warning::Ölçüm raporları üretilemedi"
             python3 -I scripts/ogrenme.py gece "$(TZ=Europe/Istanbul date +%F)" || echo "::warning::Öğrenme döngüsü tamamlanamadı"
-            kaydet
+            kaydet || exit 1
           elif [ "$ozel" != "true" ]; then
             gh workflow run kayit.yml --ref "$GITHUB_REF_NAME"
           fi

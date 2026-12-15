@@ -604,6 +604,32 @@ def load_models(v):
     return fit(json.loads(gzip.decompress((folder / "egitim.json.gz").read_bytes())))
 
 
+def temperature(ps, power):
+    """Pozitif üs sıralamayı korur. Her koşunun toplamı birdir."""
+    if (
+        not 0.5 <= power <= 1.5
+        or not ps
+        or any(not math.isfinite(p) or p < 0 for p in ps)
+    ):
+        raise ValueError("Geçersiz olasılık veya katsayı")
+    scaled = [p**power for p in ps]
+    total = sum(scaled)
+    if total <= 0:
+        raise ValueError("Boş olasılık dağılımı")
+    return [p / total for p in scaled]
+
+
+def apply_calibration(p, day, state):
+    # A ile eğitilen katsayı diğer model ailelerine aktarılmaz.
+    if not state or state["through"] >= day:
+        return {}
+    candidate = temperature(p["A"], state["power"])
+    p["A_kalibre"] = candidate
+    if state["enabled"]:
+        p["aktif"] = candidate
+    return dict(state)
+
+
 def live(day, key):
     path = OUT / "canli" / (day + ".json")
     saved = read(path)
@@ -630,6 +656,11 @@ def live(day, key):
         p["aktif"] = q[active["arm"]]
     else:
         p["aktif"] = p["A"]
+    calibration = {}
+    if not old:
+        calibration = apply_calibration(
+            p, day, read(V / "denetim" / "kalibrasyon.json")
+        )
     frozen = datetime.now(TR)
     if frozen >= start(day, race):
         return
@@ -640,6 +671,7 @@ def live(day, key):
         p=p,
         version=v,
         active=active,
+        calibration=calibration,
         created=frozen.isoformat(),
         start=start(day, race).isoformat(),
         liste=picks,
@@ -648,13 +680,18 @@ def live(day, key):
     lines = [
         f"# Yarış öncesi seçimler · {day}",
         "",
-        "|Koşu|Kayıt (TSİ)|Model|Risk|Sıralı liste|",
-        "|---|---|---|---|---|",
+        "|Koşu|Kayıt (TSİ)|Model|Risk|Aktif ilk tercih|Kalibrasyon adayı|Sıralı liste|",
+        "|---|---|---|---|---|---|---|",
     ]
     for k, row in saved.items():
         arm = row["active"].get("arm", "A")
+        if row.get("calibration", {}).get("enabled"):
+            arm = "A_kalibre"
+        candidate = (
+            f"%{100*max(row['p']['A_kalibre']):.1f}" if "A_kalibre" in row["p"] else "—"
+        )
         lines.append(
-            f"|{k.replace('|', ' ')}|{row['created'][11:19]}|{arm}|{row['risk']}|{' · '.join(row['liste'])}|"
+            f"|{k.replace('|', ' ')}|{row['created'][11:19]}|{arm}|{row['risk']}|%{100*max(row['p']['aktif']):.1f}|{candidate}|{' · '.join(row['liste'])}|"
         )
     path.with_suffix(".md").write_text("\n".join(lines) + "\n")
 
