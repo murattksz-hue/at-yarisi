@@ -1,0 +1,3 @@
+const cacheName='atanaliz-v1'
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','index.html','style.css','mark.svg','icon192.png','icon512.png','archive.json','app.js','app.webmanifest']))))
+self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(cacheName).then(async c=>await c.match(e.request)||fetch(e.request)))})
