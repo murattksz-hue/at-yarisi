@@ -7,7 +7,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import lightgbm as lgb
@@ -46,7 +46,92 @@ def history():
             yield path.name[:10], list(csv.DictReader(f))
 
 
-def build():
+def feature_block(rs, hip, now, stats, form, updates=None):
+    n = len(rs)
+    r = rs[0]
+    f = family(r["tur"])
+    m = number(r["mesafe"])
+    surface = r["pist"]
+    band = 0 if m <= 1400 else 1 if m < 1800 else 2
+    odds = [number(a.get("ganyan", "")) for a in rs]
+    total = sum(1 / o for o in odds if o > 0)
+    features = []
+    for idx, a in enumerate(rs):
+        h = a["kod"] or a["at"]
+        j, tr, sire, owner = [
+            a[k].upper().replace("İ", "I").replace("̇", "")
+            for k in ("jokey", "antrenor", "baba", "sahip")
+        ]
+        keys = [
+            h,
+            (h, surface),
+            (h, band),
+            (h, j),
+            j,
+            tr,
+            sire,
+            owner,
+            (j, tr),
+            (sire, band),
+            (sire, surface),
+            (j, hip),
+        ]
+        age = a["yas"].split()
+        kg = number(a["kilo"])
+        hp = number(a["hp"])
+        row = [
+            hp,
+            kg,
+            number(a["start"]) / n,
+            number(age[0].rstrip("y")) if age else 0,
+            int(bool(age) and age[-1] in ("d", "k")),
+            m,
+            n,
+            f,
+            int("A" in r["grup"]),
+            int(surface == "Kum"),
+            int(surface == "Sentetik"),
+        ]
+        for i, key in enumerate(keys):
+            count, wins, places, exp = stats[i, key]
+            row.extend(
+                [
+                    count,
+                    (wins + 1) / (count + 10),
+                    (places + 3) / (count + 10),
+                    (wins + 3) / (exp + 3),
+                ]
+            )
+        prev = form[h]
+        row.extend(
+            [
+                now - prev[-1][0],
+                kg - prev[-1][1],
+                m - prev[-1][2],
+                int(j == prev[-1][3]),
+            ]
+            if prev
+            else [-1, 0, 0, 0]
+        )
+        for limit in (1, 3, 6):
+            sub = prev[-limit:]
+            for col in (4, 5, 6):
+                row.append(sum(x[col] for x in sub) / len(sub) if sub else -1)
+        features.append(row)
+        if updates is None:
+            continue
+        odd = odds[idx]
+        rank = number(a["sonuc"]) or n
+        prob = 1 / odd / total if odd > 0 else 1 / n
+        updates.append(
+            (h, keys, rank, (now, kg, m, j, prob, 1 - (rank - 1) / (n - 1), hp))
+        )
+    x = np.array(features, dtype="f")
+    z = x[:, [0, 1, 12, 13, 28, 32, 36, 40, 63, 64, 66, 67, 68, 69, 70]]
+    return np.column_stack([x, z - z.mean(0), z - z.max(0)])
+
+
+def build(state=None):
     stats = defaultdict(lambda: [0, 0, 0, 0.0])
     form = defaultdict(list)
     races = []
@@ -74,84 +159,10 @@ def build():
                 continue
             r = rs[0]
             f = family(r["tur"])
-            m = number(r["mesafe"])
-            surface = r["pist"]
-            band = 0 if m <= 1400 else 1 if m < 1800 else 2
             odds = [number(a["ganyan"]) for a in rs]
-            total = sum(1 / o for o in odds if o > 0)
             win = next(i for i, a in enumerate(rs) if a["sonuc"] == "1")
             races.append([day, hip, no, f, win, odds[win], [a["at"] for a in rs]])
-            features = []
-            for a, odd in zip(rs, odds):
-                h = a["kod"] or a["at"]
-                j, tr, sire, owner = [
-                    a[k].upper().replace("İ", "I").replace("̇", "")
-                    for k in ("jokey", "antrenor", "baba", "sahip")
-                ]
-                keys = [
-                    h,
-                    (h, surface),
-                    (h, band),
-                    (h, j),
-                    j,
-                    tr,
-                    sire,
-                    owner,
-                    (j, tr),
-                    (sire, band),
-                    (sire, surface),
-                    (j, hip),
-                ]
-                age = a["yas"].split()
-                kg = number(a["kilo"])
-                hp = number(a["hp"])
-                row = [
-                    hp,
-                    kg,
-                    number(a["start"]) / n,
-                    number(age[0].rstrip("y")) if age else 0,
-                    int(bool(age) and age[-1] in ("d", "k")),
-                    m,
-                    n,
-                    f,
-                    int("A" in r["grup"]),
-                    int(surface == "Kum"),
-                    int(surface == "Sentetik"),
-                ]
-                for i, key in enumerate(keys):
-                    count, wins, places, exp = stats[i, key]
-                    row.extend(
-                        [
-                            count,
-                            (wins + 1) / (count + 10),
-                            (places + 3) / (count + 10),
-                            (wins + 3) / (exp + 3),
-                        ]
-                    )
-                prev = form[h]
-                row.extend(
-                    [
-                        now - prev[-1][0],
-                        kg - prev[-1][1],
-                        m - prev[-1][2],
-                        int(j == prev[-1][3]),
-                    ]
-                    if prev
-                    else [-1, 0, 0, 0]
-                )
-                for limit in (1, 3, 6):
-                    sub = prev[-limit:]
-                    for col in (4, 5, 6):
-                        row.append(sum(x[col] for x in sub) / len(sub) if sub else -1)
-                features.append(row)
-                rank = number(a["sonuc"]) or n
-                prob = 1 / odd / total if odd > 0 else 1 / n
-                updates.append(
-                    (h, keys, rank, (now, kg, m, j, prob, 1 - (rank - 1) / (n - 1), hp))
-                )
-            x = np.array(features, dtype="f")
-            z = x[:, [0, 1, 12, 13, 28, 32, 36, 40, 63, 64, 66, 67, 68, 69, 70]]
-            blocks.append(np.column_stack([x, z - z.mean(0), z - z.max(0)]))
+            blocks.append(feature_block(rs, hip, now, stats, form, updates))
         for h, keys, rank, item in updates:
             form[h].append(item)
             for i, key in enumerate(keys):
@@ -160,6 +171,8 @@ def build():
                 v[1] += rank == 1
                 v[2] += rank <= 3
                 v[3] += item[4]
+    if state is not None:
+        state.update(stats=stats, form=form)
     print(
         "coverage",
         len(races),
@@ -295,7 +308,6 @@ def main(out):
         card = files[day].get(hip + "|" + no)
         if not card:
             continue
-        from datetime import datetime
 
         if datetime.fromisoformat(card["olusturma_tr"]) >= datetime.fromisoformat(
             day + "T" + card["saat"] + ":00+03:00"
@@ -355,6 +367,7 @@ def main(out):
         restored = lgb.Booster(model_file=str(path))
         assert np.allclose(final.predict(x[-100:]), restored.predict(x[-100:]))
     meta = {
+        "trained": datetime.now().astimezone().isoformat(),
         "commit": os.getenv("GITHUB_SHA"),
         "trials": trials,
         "scale": scale,
