@@ -27,6 +27,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 8 | 17:00 | 2. | 4 | 4 | ✓ | ✓ | 0.0 | 3→4 | 3→4 |
 | Antalya | 1 | 17:30 | — | — | — | — | — | — | —→— | —→— |
 | Antalya | 2 | 18:00 | 1. | 3 | 3 | ✓ | ✓ | 0.17 | 4→3 | 4→3 |
+| Antalya | 3 | 18:30 | 1. | 3 | 3 | ✓ | ✓ | 0.55 | 3→3 | 3→3 |
 
 ### Farklı çıkan atlar
 
@@ -37,3 +38,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 4. koşu (2. altılı; TJK görüntüsü 15:01, ebayi 15:01): 1 DİPLOMAT ZAFER DB SK TJK %7.36 / ebayi %7.33, 2 SECRET MAN DB SKG SK TJK %15.43 / ebayi %15.44, 3 BLUE RANSOM K TJK %18.61 / ebayi %18.59, 5 DİNAMİT KIZ DB SKG SK TJK %4.62 / ebayi %4.61, 7 TURBO FANI KG DB SK TJK %3.09 / ebayi %3.07, 8 MY SON NADİR DB SK TJK %27.08 / ebayi %27.14, 9 MERT KHAN KG K DB TJK %18.66 / ebayi %18.68
 - Adana 5. koşu (2. altılı; TJK görüntüsü 15:27, ebayi 15:30): 1 MASTER OF RACE DB SK TJK %16.11 / ebayi %15.92, 2 DESRUCTOR DB SK TJK %14.49 / ebayi %14.5, 3 BİZON SKG SK TJK %14.12 / ebayi %14.52, 4 MAMDANI KG DB SK TJK %3.68 / ebayi %3.56, 5 MY BOY GÖKSU KG SK TJK %2.11 / ebayi %2.08, 6 SERAHİRA KG DB SK TJK %12.79 / ebayi %12.49, 7 TELGRAF KG SK TJK %20.82 / ebayi %20.47, 8 CANİKLİ BEYLER K DB TJK %11.66 / ebayi %12.04, 9 OĞLUM GALİBEY KG SK TJK %4.22 / ebayi %4.42
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 17:57, ebayi 18:00): 1 TATLI AKYÜZ DB SK TJK %7.38 / ebayi %7.36, 2 ALL THE STARS KG DB SK TJK %3.3 / ebayi %3.29, 3 AURORA NOVA K TJK %25.37 / ebayi %25.26, 4 MAGIC SURPRISE K DB SKG TJK %23.01 / ebayi %23.18, 6 ÇİKOK POWER KG K DB GKR TJK %2.22 / ebayi %2.19, 7 SEPTEMBER FALL SK TJK %1.23 / ebayi %1.26, 8 SHA CARRI SK TJK %6.87 / ebayi %6.89, 9 SILENT ALLIANCE TJK %7.39 / ebayi %7.45, 10 VOOSİGYN K DB TJK %1.31 / ebayi %1.29, 11 WARDEN OF ROMANCE KG K TJK %3.03 / ebayi %2.95, 12 YÜKSEL BAŞKAN KG K TJK %18.33 / ebayi %18.3
+- Antalya 3. koşu (1. altılı; TJK görüntüsü 18:29, ebayi 18:30): 1 WELL SUPPORTED SK TJK %14.01 / ebayi %13.84, 2 BELLA FIGLIA KG K DB TJK %15.97 / ebayi %15.92, 3 CARITA LINDA DB SK TJK %26.15 / ebayi %25.6, 4 CLOVE KG K DB TJK %7.19 / ebayi %7.36, 6 ELLİBİR DB SK TJK %4.04 / ebayi %4.18, 7 HEBUBA KG K DB TJK %0.28 / ebayi %0.26, 8 KANERA K TJK %17.43 / ebayi %17.32, 9 LADY ESRA KG DB SK TJK %1.14 / ebayi %1.3, 10 LADY SURVIVOR KG TJK %1.41 / ebayi %1.58, 11 SINISTRA DERMAN K TJK %2.92 / ebayi %3.09, 12 SKY DAY DB SK TJK %8.69 / ebayi %8.79, 13 YILDIZLAR PRENSESİ KG K TJK %0.3 / ebayi %0.28
