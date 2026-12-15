@@ -1,0 +1,71 @@
+name: Arşiv ve sürpriz eğitimi
+on:
+  schedule:
+    - cron: '23 1 * * *' # 04.23 Türkiye
+  workflow_dispatch:
+  push:
+    branches: [ccr-3087f440-aokn7a]
+    paths:
+      - '.github/workflows/arsiv-egitim.yml'
+      - 'scripts/arsiv_egit.py'
+permissions:
+  contents: read
+concurrency:
+  group: arsiv-egitim
+  cancel-in-progress: false
+jobs:
+  egitim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            veri/at_gecmisi
+            veri/tahminler_10dk
+      - id: veri
+        run: |
+          set -eo pipefail
+          git ls-tree HEAD veri/at_gecmisi veri/tahminler_10dk scripts/arsiv_egit.py .github/workflows/arsiv-egitim.yml > "$RUNNER_TEMP/girdi"
+          echo "key=arsiv-$(sha256sum "$RUNNER_TEMP/girdi" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: kontrol
+        with:
+          path: egitim/rapor.md
+          key: ${{ steps.veri.outputs.key }}
+      - id: karar
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && -s egitim/rapor.md ]]; then
+            echo "Veri değişmedi. Son başarılı rapor aşağıda." >> "$GITHUB_STEP_SUMMARY"
+            cat egitim/rapor.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "egit=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.karar.outputs.egit == 'yes'
+        with:
+          python-version: '3.12'
+      - name: Geçmiş veri kontrolü ve eğitim
+        if: steps.karar.outputs.egit == 'yes'
+        run: |
+          python -m pip install numpy lightgbm==4.7.0
+          python -m unittest discover -s tests -p 'test_arsiv_egit.py'
+          python -u scripts/arsiv_egit.py egitim
+      - uses: actions/upload-artifact@v4
+        if: steps.karar.outputs.egit == 'yes'
+        with:
+          name: arsiv-aday-${{ github.run_id }}-${{ github.run_attempt }}
+          path: egitim/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/cache/save@v4
+        if: steps.karar.outputs.egit == 'yes' && steps.kontrol.outputs.cache-hit != 'true'
+        with:
+          path: egitim/rapor.md
+          key: ${{ steps.veri.outputs.key }}
