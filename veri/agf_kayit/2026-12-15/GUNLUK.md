@@ -15,8 +15,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Adana | 1 | 13:30 | 1. | 9 | 9 | ✓ | ✗ | 0.53 | 9→9 | 9→9 |
 | Adana | 2 | 14:00 | 1. | 9 | 9 | ✓ | ✓ | 0.13 | 2→9 | 2→9 |
+| Adana | 3 | 14:30 | 1. | 6 | 6 | ✓ | ✓ | 0.17 | 6→6 | 6→6 |
+| Adana | 3 | 14:30 | 2. | 6 | 6 | ✓ | ✓ | 0.02 | 6→6 | 6→6 |
 
 ### Farklı çıkan atlar
 
 - Adana 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 SIR AT SKG SK TJK %15.28 / ebayi %15.33, 2 EL REY ESCORPİON SK TJK %12.84 / ebayi %12.56, 3 GOLDEN CAS KG K DB TJK %6.35 / ebayi %6.19, 4 LAST SYMPHONY KG SK TJK %3.81 / ebayi %3.74, 5 INFORMACTION KG SK TJK %15.21 / ebayi %15.43, 6 ÇEVİK VAKTİ SKG SK TJK %7.0 / ebayi %7.36, 7 TIME CHANGER KG DB SK TJK %8.97 / ebayi %8.68, 8 WALK WITH STARS DB SKG SK TJK %1.65 / ebayi %2.18, 9 MY INVENTION KG DB SK TJK %28.89 / ebayi %28.52
 - Adana 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 KING SERGEN SKG SK TJK %17.38 / ebayi %17.25, 2 BORSACI BABA KG K DB TJK %20.33 / ebayi %20.29, 5 LION STROM SK TJK %5.48 / ebayi %5.54, 7 SON OF SPARTACUS KG K TJK %1.77 / ebayi %1.81, 8 VEGVİSİR KG SK TJK %12.03 / ebayi %12.09, 9 PIER QUEEN K DB TJK %27.41 / ebayi %27.45
+- Adana 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 BEŞPINAR KG DB SK TJK %13.49 / ebayi %13.53, 2 ÖZERSOY KG SK TJK %8.19 / ebayi %8.23, 3 BİLGÜ DB SK TJK %2.96 / ebayi %2.94, 4 KARA ALEV KG SK TJK %4.48 / ebayi %4.5, 5 MAKBUŞ KG K TJK %8.66 / ebayi %8.72, 6 HÜKÜMDAR ATLI KG K DB TJK %46.85 / ebayi %46.68, 7 TALİHLİ KIZ KG DB SK TJK %1.59 / ebayi %1.58, 8 VARTUHİM KG K TJK %3.62 / ebayi %3.63, 9 ZÜMRÜTCAN KG DB SK GKR TJK %5.92 / ebayi %5.99, 10 AKBAŞLI KG TJK %1.18 / ebayi %1.14
+- Adana 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 2 ÖZERSOY KG SK TJK %7.3 / ebayi %7.32, 4 KARA ALEV KG SK TJK %4.26 / ebayi %4.27, 5 MAKBUŞ KG K TJK %8.59 / ebayi %8.57, 8 VARTUHİM KG K TJK %4.36 / ebayi %4.35, 9 ZÜMRÜTCAN KG DB SK GKR TJK %5.91 / ebayi %5.92, 10 AKBAŞLI KG TJK %0.92 / ebayi %0.91
