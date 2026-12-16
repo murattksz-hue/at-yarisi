@@ -21,9 +21,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Şanlıurfa | 1 | 16:15 | 1. | 3 | 3 | ✓ | ✓ | 0.29 | 3→3 | 3→3 |
 | Şanlıurfa | 2 | 16:45 | 1. | 2 | 2 | ✓ | ✓ | 0.24 | 2→2 | 2→2 |
 | Şanlıurfa | 3 | 17:33 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
+| Şanlıurfa | 4 | 18:01 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| Şanlıurfa | 4 | 18:01 | 2. | 2 | 2 | ✓ | ✓ | 0.19 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
 - İstanbul 6. koşu (2. altılı; TJK görüntüsü 15:29, ebayi 15:30): 1 ATOMIC AGE SK TJK %11.17 / ebayi %11.12, 2 ROLLING STONE SK TJK %21.62 / ebayi %21.58, 3 ARISTOCAT K TJK %8.18 / ebayi %8.11, 4 IMMOBILIARE K TJK %51.22 / ebayi %51.4, 5 QUEEN ÇINAR KG K DB TJK %3.5 / ebayi %3.51, 7 ARCANE SOVEREIGN KG K DB TJK %0.79 / ebayi %0.78, 8 WHITE CASTLE KG K DB TJK %2.16 / ebayi %2.14
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 16:15, ebayi 16:15): 1 MONICA SULTAN KG DB SK TJK %10.91 / ebayi %10.78, 2 NEBULA STAR KG DB SK TJK %17.4 / ebayi %17.35, 3 BALİ GIRL SK TJK %35.14 / ebayi %35.43, 4 CEYLAN KG DB SK TJK %2.76 / ebayi %2.69, 5 EMAN DILO DB SKG SK TJK %4.75 / ebayi %4.71, 6 KING WOMAN K DB TJK %1.07 / ebayi %1.01, 7 LADY ALİS KG DB SK TJK %9.65 / ebayi %9.67, 8 LADY SCAR KG DB SK TJK %0.45 / ebayi %0.44, 9 PRINCESS AZRA KG SK TJK %4.23 / ebayi %4.17, 10 RISING DANCE SKG SK TJK %4.35 / ebayi %4.53, 11 VESPERLUNA DB SKG SK TJK %9.28 / ebayi %9.23
 - Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 1 GECE IŞIĞI DB SK TJK %2.98 / ebayi %2.96, 2 KARAŞİMŞEK KG SK TJK %44.93 / ebayi %44.69, 3 SON AKTAŞ KG GKR TJK %3.23 / ebayi %3.32, 5 TAYKUTBEY KG SK TJK %6.78 / ebayi %6.76, 6 SADIKEFE SKG SK TJK %17.93 / ebayi %18.09, 7 FOTOROMAN KG DB SK TJK %12.72 / ebayi %12.74
+- Şanlıurfa 4. koşu (2. altılı; TJK görüntüsü 17:59, ebayi 18:01): 1 PİRNAZIN KIZI KG DB SK TJK %14.81 / ebayi %14.62, 2 ZENGHAT KG SK TJK %27.6 / ebayi %27.79, 3 BALLIBİKE DB SKG SK TJK %14.0 / ebayi %13.91, 4 ELİFİN IŞIĞI KG K DB TJK %11.4 / ebayi %11.41, 5 İLKBAHAR KIZI K TJK %5.01 / ebayi %5.06, 7 RAHİME ABLA KG K TJK %3.03 / ebayi %3.02, 8 SEDERİ GÜZELİ KG K TJK %2.54 / ebayi %2.51, 9 ÇEŞNİGİR KG DB SK TJK %1.54 / ebayi %1.49, 10 FİRİYOZA KG K TJK %2.97 / ebayi %2.98, 12 GÜNÇİÇEK KG K DB TJK %1.8 / ebayi %1.85, 13 SON KRALİÇE KG DB SK TJK %0.57 / ebayi %0.55, 14 KALBİN KG K TJK %7.25 / ebayi %7.29
