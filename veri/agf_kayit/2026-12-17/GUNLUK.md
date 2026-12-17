@@ -13,3 +13,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| İzmir | 1 | 13:00 | 1. | 4 | 4 | ✓ | ✓ | 0.11 | 4→4 | 4→4 |
+
+### Farklı çıkan atlar
+
+- İzmir 1. koşu (1. altılı; TJK görüntüsü 13:00, ebayi 13:00): 1 AFA KHAN KG K TJK %8.61 / ebayi %8.72, 2 CUSTOM FINISH KG SK TJK %2.17 / ebayi %2.18, 3 DYNASTY SONG SK TJK %15.43 / ebayi %15.41, 4 GANDOLFINI K TJK %36.75 / ebayi %36.73, 5 REX MAGNUS KG K TJK %3.2 / ebayi %3.17, 6 RIDING FREE KG DB SK TJK %11.94 / ebayi %11.98, 7 AD MELORIA KG SK TJK %4.66 / ebayi %4.59, 9 GOLD MONEY K DB TJK %8.12 / ebayi %8.2, 10 MELEK SHINE DB SKG SK TJK %0.98 / ebayi %0.96, 11 MITRA QUALITY DB SK TJK %6.51 / ebayi %6.49
