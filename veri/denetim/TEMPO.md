@@ -1,19 +1,19 @@
 # Tempo ve ara derece
 
-eBayi sonuçlarından 316 koşunun son 800 metre ölçümü. Süreler saniye cinsindendir. Kaynak iki değer verdiğinde alt ve üst sınırlar ayrı özetlenir. Tek değerde iki sınır aynıdır.
+eBayi sonuçlarından 325 koşunun son 800 metre ölçümü. Süreler saniye cinsindendir. Kaynak iki değer verdiğinde alt ve üst sınırlar ayrı özetlenir. Tek değerde iki sınır aynıdır.
 
 Bu ölçümler koşuya aittir. Tek bir ata veya kazanana atanmaz. Aynı yarışın tahminine aktarılmaz.
 
 |Pist|Mesafe|Koşu|Alt sınır medyanı|Üst sınır medyanı|
 |---|---:|---:|---:|---:|
-|Kum|1200|25|54.83|55.08|
+|Kum|1200|28|54.43|54.84|
 |Kum|1300|37|54.33|54.91|
-|Kum|1400|68|53.72|54.37|
+|Kum|1400|72|53.87|54.42|
 |Kum|1600|13|52.25|52.42|
 |Kum|1700|4|61.81|61.91|
 |Kum|1800|7|55.56|55.78|
 |Kum|1900|19|56.37|56.92|
-|Kum|2000|21|56.07|56.34|
+|Kum|2000|23|56.07|56.34|
 |Kum|2100|15|56.67|56.99|
 |Kum|2200|1|52.44|52.80|
 |Sentetik|1200|15|51.87|52.20|
