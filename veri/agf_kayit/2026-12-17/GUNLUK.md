@@ -4,6 +4,7 @@
 
 | Hipodrom | TJK | ebayi | İlk |
 |---|---|---|---|
+| İzmir | — | 09:10 | ebayi |
 
 Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
