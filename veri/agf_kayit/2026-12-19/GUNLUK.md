@@ -26,6 +26,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 4 | 18:36 | 2. | 12 | 12 | ✓ | ✓ | 0.09 | 12→12 | 12→12 |
 | İstanbul | 5 | 19:03 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
 | İstanbul | 5 | 19:03 | 2. | 1 | 1 | ✓ | ✓ | 0.11 | 1→1 | 1→1 |
+| İstanbul | 6 | 19:31 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 1→2 | 1→2 |
+| İstanbul | 6 | 19:31 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 1→2 | 1→2 |
 
 ### Farklı çıkan atlar
 
