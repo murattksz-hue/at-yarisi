@@ -13,3 +13,9 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Adana | 3 | 14:31 | 1. | 10 | 10 | ✓ | ✓ | 0.13 | 9→10 | 9→10 |
+| Adana | 3 | 14:31 | 2. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
+
+### Farklı çıkan atlar
+
+- Adana 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:31): 2 BOUCHERON DB SKG SK TJK %4.06 / ebayi %4.05, 3 ATOMIC CAT KG DB SK TJK %1.45 / ebayi %1.46, 4 ŞAFAKATEŞ DB SKG SK TJK %4.37 / ebayi %4.39, 5 AZP STAR KG DB SK TJK %4.57 / ebayi %4.61, 7 THE BUTCHER SKG SK SGKR TJK %6.85 / ebayi %6.84, 8 ANOTHER BANGER DB SK TJK %6.89 / ebayi %6.92, 9 SÜPER HAN KG DB TJK %24.99 / ebayi %24.86, 10 NART THE WOLF K TJK %25.61 / ebayi %25.67
