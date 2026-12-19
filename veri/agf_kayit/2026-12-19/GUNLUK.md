@@ -22,6 +22,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 2 | 17:33 | 1. | 3 | 3 | ✓ | ✓ | 0.12 | 5→3 | 5→3 |
 | İstanbul | 3 | 18:01 | 1. | 8 | 8 | ✓ | ✓ | 0.0 | 1→8 | 1→8 |
 | İstanbul | 3 | 18:01 | 2. | 8 | 8 | ✓ | ✓ | 0.13 | 1→8 | 1→8 |
+| İstanbul | 4 | 18:36 | 1. | 12 | 12 | ✓ | ✓ | 0.0 | 12→12 | 12→12 |
+| İstanbul | 4 | 18:36 | 2. | 12 | 12 | ✓ | ✓ | 0.09 | 12→12 | 12→12 |
 
 ### Farklı çıkan atlar
 
@@ -30,3 +32,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 2 SHINING LIFE KG DB SK TJK %17.86 / ebayi %17.88, 3 CHICA BRAVA SK TJK %35.65 / ebayi %35.53, 4 PRENS EGE DB SK TJK %19.47 / ebayi %19.48, 5 BLACK BLAZE KG DB SK TJK %3.63 / ebayi %3.59, 6 RUN LOLA RUN SK TJK %9.73 / ebayi %9.78, 7 KEEP SAFE DB SK TJK %5.67 / ebayi %5.81, 8 DIAMOND CROWN DB SKG SK TJK %1.92 / ebayi %1.86, 9 DOLORES HIDALGO SK TJK %0.7 / ebayi %0.69
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 17:33, ebayi 17:33): 1 ŞEKER PİRAYE KG SK TJK %9.18 / ebayi %9.21, 2 QUEEN OF ALBANY KG DB TJK %10.66 / ebayi %10.69, 3 MOON STREAM DB SK TJK %27.13 / ebayi %27.01, 5 POWER MAKER DB SK TJK %20.68 / ebayi %20.66, 6 HEAVEN LIGHT KG DB SK TJK %2.27 / ebayi %2.28, 7 VICTORY GIRL KG DB SK TJK %10.47 / ebayi %10.52, 9 PEANUT K TJK %4.89 / ebayi %4.9
 - İstanbul 3. koşu (2. altılı; TJK görüntüsü 17:59, ebayi 18:01): 1 AYLİNPERİ DB SK TJK %15.22 / ebayi %15.14, 2 RAPID SHOT K DB TJK %7.47 / ebayi %7.46, 4 I LOVE SPEED DB SK YP TJK %1.33 / ebayi %1.35, 5 SECRET OF DRAGON K DB TJK %11.61 / ebayi %11.52, 6 BACKTRACK KG K DB ÖG TJK %0.87 / ebayi %0.86, 7 ANY GIVEN SUNDAY KG TJK %12.3 / ebayi %12.36, 8 DON ÇİÇİ K TJK %41.3 / ebayi %41.43, 9 NATIVE RUNNER K TJK %3.03 / ebayi %3.02
+- İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:35, ebayi 18:36): 1 BOLT NONSTOP KG DB SK TJK %7.98 / ebayi %7.95, 2 BAŞKAN ONUR SKG SK TJK %5.76 / ebayi %5.8, 4 GRAND COMMANDER SKG TJK %0.57 / ebayi %0.55, 5 HAYDAR USTA KG TJK %0.48 / ebayi %0.46, 6 IRON ANGEL KG K DB TJK %17.28 / ebayi %17.23, 8 MACAPA K DB SK TJK %10.29 / ebayi %10.38, 9 NEVER EVER KG DB SK TJK %1.53 / ebayi %1.51, 10 SKY OF KHAN KG SK TJK %9.53 / ebayi %9.58, 11 TORUN KG K DB TJK %1.71 / ebayi %1.68, 12 VIZCAYA DB SK TJK %20.95 / ebayi %20.9, 13 WIND OF FEAR KG DB SK TJK %5.56 / ebayi %5.65
