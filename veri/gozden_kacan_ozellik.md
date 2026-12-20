@@ -1,37 +1,37 @@
 # Gözden kaçan kazananların genel özellikleri
 
-Uzun atlar (piyasa olasılığı <%10): 259,067 at-koşu, 10534 kazanan; genel A/E 0.93. Kaynak at_gecmisi 2020-01-01 – 2026-12-18. Özellik değerine göre: payı (kazananlar içinde / tüm uzun atlar içinde), **göreli A/E** = (değerin A/E değeri) / (tüm uzun atların A/E değeri 0.93); 1,00 = tipik uzun at, >1 = tipik uzun attan fazla kazanıyor. z: göreli farkın anlamlılığı, iki yarıda göreli A/E.
+Uzun atlar (piyasa olasılığı <%10): 259,151 at-koşu, 10536 kazanan; genel A/E 0.93. Kaynak at_gecmisi 2020-01-01 – 2026-12-19. Özellik değerine göre: payı (kazananlar içinde / tüm uzun atlar içinde), **göreli A/E** = (değerin A/E değeri) / (tüm uzun atların A/E değeri 0.93); 1,00 = tipik uzun at, >1 = tipik uzun attan fazla kazanıyor. z: göreli farkın anlamlılığı, iki yarıda göreli A/E.
 Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|≥2,5 olanların bir kısmı şans olabilir; iki yarıda da aynı yönde kalanlar daha güvenilir.
 
 ## Öne çıkanlar (tipik uzun ata göre; |z|≥2,5 ve iki yarıda aynı yönde)
 
 | Özellik | Değer | n | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| HP (ortalamadan) | düşük (≤−4) | 110857 | 0.86 | -8.8 | 0.87 | 0.84 |
-| HP (ortalamadan) | orta | 83375 | 1.10 | +6.2 | 1.08 | 1.12 |
-| bu hipodromda ilk 3 oranı | ilk 3 oranı >=%50 (>=3 start) | 37769 | 1.12 | +5.4 | 1.16 | 1.08 |
-| cinsiyet | genç dişi | 63944 | 0.90 | -4.9 | 0.89 | 0.92 |
-| cinsiyet | aygır | 84265 | 1.07 | +4.3 | 1.06 | 1.08 |
-| son koşudan beri | 90+ gün | 14572 | 0.82 | -4.0 | 0.91 | 0.74 |
-| çeşit | Handikap | 84867 | 1.06 | +3.6 | 1.07 | 1.05 |
+| HP (ortalamadan) | düşük (≤−4) | 110892 | 0.86 | -8.8 | 0.87 | 0.85 |
+| HP (ortalamadan) | orta | 83401 | 1.10 | +6.2 | 1.08 | 1.12 |
+| bu hipodromda ilk 3 oranı | ilk 3 oranı >=%50 (>=3 start) | 37788 | 1.12 | +5.4 | 1.16 | 1.08 |
+| cinsiyet | genç dişi | 63960 | 0.90 | -4.9 | 0.89 | 0.92 |
+| cinsiyet | aygır | 84285 | 1.07 | +4.3 | 1.06 | 1.08 |
+| son koşudan beri | 90+ gün | 14577 | 0.83 | -4.0 | 0.91 | 0.75 |
+| çeşit | Handikap | 84907 | 1.06 | +3.5 | 1.07 | 1.05 |
 | hipodrom | Diyarbakır | 5897 | 1.21 | +3.4 | 1.20 | 1.27 |
-| bu hipodromda sicil | 3+ start, galibiyet yok | 63580 | 0.93 | -3.4 | 0.91 | 0.96 |
-| cinsiyet | kısrak | 48726 | 0.93 | -3.3 | 0.95 | 0.91 |
-| bu hipodromda sicil | 3+ start, galibiyet oranı >=%30 | 12827 | 1.12 | +3.2 | 1.16 | 1.09 |
-| kilo sırası (sahada) | orta | 93088 | 1.05 | +3.2 | 1.04 | 1.06 |
-| mesafe farkı | kısaldı (≤−200) | 62563 | 1.06 | +3.1 | 1.07 | 1.05 |
-| kilo sırası (sahada) | koşu <8 at | 29874 | 0.92 | -3.1 | 0.91 | 0.93 |
-| bu hipodromda sicil | 3+ start, galibiyet oranı <%30 | 77256 | 1.05 | +2.9 | 1.08 | 1.02 |
-| start | iç (1-3) | 73835 | 1.05 | +2.8 | 1.05 | 1.05 |
-| cinsiyet | genç erkek | 58797 | 1.06 | +2.8 | 1.05 | 1.06 |
+| bu hipodromda sicil | 3+ start, galibiyet yok | 63602 | 0.93 | -3.4 | 0.91 | 0.96 |
+| cinsiyet | kısrak | 48734 | 0.93 | -3.3 | 0.94 | 0.91 |
+| bu hipodromda sicil | 3+ start, galibiyet oranı >=%30 | 12834 | 1.12 | +3.2 | 1.16 | 1.09 |
+| kilo sırası (sahada) | orta | 93116 | 1.05 | +3.2 | 1.04 | 1.06 |
+| kilo sırası (sahada) | koşu <8 at | 29890 | 0.92 | -3.1 | 0.91 | 0.93 |
+| mesafe farkı | kısaldı (≤−200) | 62603 | 1.06 | +3.1 | 1.07 | 1.05 |
+| start | iç (1-3) | 73860 | 1.05 | +2.9 | 1.05 | 1.05 |
+| bu hipodromda sicil | 3+ start, galibiyet oranı <%30 | 77290 | 1.05 | +2.9 | 1.08 | 1.02 |
+| cinsiyet | genç erkek | 58836 | 1.06 | +2.8 | 1.05 | 1.06 |
 | zemin geçişi | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
 | son koşudan beri | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
 | son koşudaki sıra | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
 | pist/hipodrom | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
 | mesafe farkı | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
 | jokey | ilk koşu (geçmiş yok) | 17577 | 0.89 | -2.8 | 0.87 | 0.93 |
-| kilo sırası (sahada) | alt 3 (en hafif 3) | 53342 | 0.93 | -2.8 | 0.92 | 0.94 |
-| HP (ortalamadan) | yüksek (≥+4) | 64835 | 1.05 | +2.8 | 1.05 | 1.04 |
+| kilo sırası (sahada) | alt 3 (en hafif 3) | 53352 | 0.93 | -2.8 | 0.92 | 0.94 |
+| HP (ortalamadan) | yüksek (≥+4) | 64858 | 1.05 | +2.8 | 1.05 | 1.04 |
 
 ## yaş
 
@@ -40,7 +40,7 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 | 3 | %38.9 | %36.6 | 0.99 | -0.6 | 0.99 | 0.99 |
 | 4 | %28.0 | %28.0 | 1.02 | +1.4 | 1.01 | 1.05 |
 | 5+ | %24.3 | %26.9 | 1.01 | +0.7 | 1.03 | 0.99 |
-| 2 | %8.9 | %8.4 | 0.93 | -2.3 | 0.88 | 0.96 |
+| 2 | %8.9 | %8.5 | 0.93 | -2.3 | 0.88 | 0.96 |
 
 ## cinsiyet
 
@@ -48,8 +48,8 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 |---|---|---|---|---|---|---|
 | aygır | %32.5 | %37.0 | 1.07 | +4.3 | 1.06 | 1.08 |
 | genç dişi | %24.7 | %20.5 | 0.90 | -4.9 | 0.89 | 0.92 |
-| genç erkek | %22.7 | %24.3 | 1.06 | +2.8 | 1.05 | 1.06 |
-| kısrak | %18.8 | %17.0 | 0.93 | -3.3 | 0.95 | 0.91 |
+| genç erkek | %22.7 | %24.4 | 1.06 | +2.8 | 1.05 | 1.06 |
+| kısrak | %18.8 | %17.0 | 0.93 | -3.3 | 0.94 | 0.91 |
 | iğdiş | %1.3 | %1.1 | 0.86 | -1.7 | 0.87 | 0.85 |
 
 ## start
@@ -58,7 +58,7 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 |---|---|---|---|---|---|---|
 | orta (4-7) | %36.9 | %37.3 | 0.98 | -1.0 | 0.96 | 1.01 |
 | dış (8+) | %34.6 | %31.8 | 0.97 | -1.6 | 0.99 | 0.95 |
-| iç (1-3) | %28.5 | %30.9 | 1.05 | +2.8 | 1.05 | 1.05 |
+| iç (1-3) | %28.5 | %30.9 | 1.05 | +2.9 | 1.05 | 1.05 |
 
 ## kilo (ortalamadan)
 
@@ -84,9 +84,9 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 |---|---|---|---|---|---|---|
 | daha önce bu zeminde koşmuş | %85.8 | %88.1 | 1.01 | +0.8 | 1.01 | 1.01 |
 | ilk koşu (geçmiş yok) | %6.8 | %5.6 | 0.89 | -2.8 | 0.87 | 0.93 |
-| ilk kez çime (önce kum/sentetik) | %2.9 | %2.6 | 1.14 | +2.2 | 1.10 | 1.20 |
-| ilk kez kuma (önce çim/sentetik) | %2.5 | %1.8 | 0.83 | -2.6 | 0.73 | 0.94 |
-| ilk kez sentetiğe | %2.1 | %1.8 | 0.98 | -0.2 | 1.02 | 0.95 |
+| ilk kez çime (önce kum/sentetik) | %2.8 | %2.6 | 1.14 | +2.2 | 1.09 | 1.20 |
+| ilk kez kuma (önce çim/sentetik) | %2.5 | %1.8 | 0.84 | -2.6 | 0.73 | 0.94 |
+| ilk kez sentetiğe | %2.1 | %1.8 | 0.99 | -0.2 | 1.02 | 0.96 |
 
 ## bu hipodromda sicil
 
@@ -95,7 +95,7 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 | 3+ start, galibiyet oranı <%30 | %29.8 | %34.3 | 1.05 | +2.9 | 1.08 | 1.02 |
 | 3+ start, galibiyet yok | %24.5 | %21.4 | 0.93 | -3.4 | 0.91 | 0.96 |
 | 1-2 start, galibiyet yok | %20.4 | %17.2 | 0.95 | -2.4 | 0.93 | 0.97 |
-| ilk kez bu hipodromda | %18.3 | %17.3 | 1.00 | +0.0 | 0.98 | 1.02 |
+| ilk kez bu hipodromda | %18.3 | %17.3 | 1.00 | +0.1 | 0.98 | 1.02 |
 | 3+ start, galibiyet oranı >=%30 | %5.0 | %7.0 | 1.12 | +3.2 | 1.16 | 1.09 |
 | 1-2 start, galibiyet var | %2.0 | %2.7 | 1.08 | +1.3 | 1.12 | 1.03 |
 
@@ -103,16 +103,16 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| ilk 3 oranı <%50 (>=3 start) | %44.7 | %42.1 | 0.97 | -2.2 | 0.96 | 0.97 |
+| ilk 3 oranı <%50 (>=3 start) | %44.7 | %42.1 | 0.97 | -2.3 | 0.96 | 0.97 |
 | 1-2 start | %22.4 | %19.9 | 0.96 | -1.8 | 0.95 | 0.97 |
-| ilk kez | %18.3 | %17.3 | 1.00 | +0.0 | 0.98 | 1.02 |
+| ilk kez | %18.3 | %17.3 | 1.00 | +0.1 | 0.98 | 1.02 |
 | ilk 3 oranı >=%50 (>=3 start) | %14.6 | %20.6 | 1.12 | +5.4 | 1.16 | 1.08 |
 
 ## HP (ortalamadan)
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| düşük (≤−4) | %42.8 | %29.0 | 0.86 | -8.8 | 0.87 | 0.84 |
+| düşük (≤−4) | %42.8 | %29.0 | 0.86 | -8.8 | 0.87 | 0.85 |
 | orta | %32.2 | %37.7 | 1.10 | +6.2 | 1.08 | 1.12 |
 | yüksek (≥+4) | %25.0 | %33.3 | 1.05 | +2.8 | 1.05 | 1.04 |
 
@@ -120,7 +120,7 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| 9-11 | %35.7 | %36.0 | 0.98 | -1.1 | 0.99 | 0.98 |
+| 9-11 | %35.7 | %35.9 | 0.98 | -1.1 | 0.99 | 0.98 |
 | 12-14 | %28.7 | %27.8 | 1.04 | +2.2 | 1.02 | 1.06 |
 | 5-8 | %20.7 | %23.1 | 0.96 | -2.3 | 0.93 | 0.98 |
 | 15+ | %14.9 | %13.2 | 1.05 | +1.9 | 1.07 | 1.02 |
@@ -129,12 +129,12 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| Handikap | %32.8 | %37.3 | 1.06 | +3.6 | 1.07 | 1.05 |
+| Handikap | %32.8 | %37.3 | 1.06 | +3.5 | 1.07 | 1.05 |
 | Şartlı | %28.8 | %28.0 | 0.97 | -1.7 | 0.96 | 0.98 |
 | Maiden (kazanmamışlar) | %25.0 | %21.0 | 0.95 | -2.3 | 0.92 | 0.99 |
 | KV | %7.3 | %7.9 | 0.99 | -0.4 | 1.01 | 0.96 |
 | Satış | %3.1 | %2.9 | 0.97 | -0.6 | 1.01 | 0.93 |
-| Grup | %2.5 | %2.3 | 1.01 | +0.2 | 0.95 | 1.06 |
+| Grup | %2.5 | %2.3 | 1.01 | +0.2 | 0.95 | 1.07 |
 | Diğer | %0.6 | %0.6 | 1.08 | +0.7 | 1.12 | 0.77 |
 
 ## hipodrom
@@ -142,7 +142,7 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
 | İstanbul | %18.0 | %17.2 | 0.98 | -1.0 | 0.97 | 0.99 |
-| İzmir | %15.5 | %14.6 | 0.96 | -1.5 | 0.98 | 0.95 |
+| İzmir | %15.5 | %14.6 | 0.96 | -1.4 | 0.98 | 0.95 |
 | Bursa | %13.9 | %13.7 | 1.00 | +0.1 | 1.00 | 1.01 |
 | Adana | %12.6 | %11.8 | 0.97 | -1.1 | 0.94 | 1.00 |
 | Şanlıurfa | %9.9 | %10.5 | 1.07 | +2.3 | 1.06 | 1.08 |
@@ -159,11 +159,11 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 | 10 | %9.5 | %10.0 | 1.03 | +0.9 | 1.02 | 1.03 |
 | 07 | %9.2 | %8.9 | 0.97 | -0.9 | 0.92 | 1.05 |
 | 06 | %9.2 | %9.2 | 1.05 | +1.6 | 1.03 | 1.08 |
-| 08 | %9.0 | %9.2 | 1.00 | +0.2 | 1.01 | 1.00 |
+| 08 | %9.0 | %9.1 | 1.00 | +0.2 | 1.00 | 1.01 |
 | 09 | %8.9 | %8.9 | 0.99 | -0.3 | 0.99 | 0.99 |
 | 11 | %8.8 | %9.1 | 1.01 | +0.3 | 1.03 | 1.00 |
 | 05 | %8.4 | %7.9 | 0.99 | -0.2 | 0.98 | 1.00 |
-| 12 | %7.9 | %8.3 | 1.01 | +0.2 | 1.04 | 0.97 |
+| 12 | %8.0 | %8.3 | 1.01 | +0.2 | 1.04 | 0.97 |
 | 03 | %7.7 | %7.5 | 0.99 | -0.3 | 0.99 | 0.99 |
 | 04 | %7.5 | %7.5 | 1.02 | +0.6 | 1.06 | 0.98 |
 | 01 | %7.3 | %7.5 | 0.99 | -0.3 | 0.98 | 1.01 |
@@ -174,10 +174,10 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
 | ≤14 gün | %47.2 | %50.7 | 1.04 | +2.7 | 1.03 | 1.04 |
-| 15-35 gün | %31.7 | %32.3 | 1.00 | +0.1 | 1.00 | 1.00 |
+| 15-35 gün | %31.7 | %32.3 | 1.00 | +0.1 | 1.00 | 1.01 |
 | 36-90 gün | %8.7 | %7.5 | 0.96 | -1.2 | 0.95 | 0.96 |
 | ilk koşu (geçmiş yok) | %6.8 | %5.6 | 0.89 | -2.8 | 0.87 | 0.93 |
-| 90+ gün | %5.6 | %3.9 | 0.82 | -4.0 | 0.91 | 0.74 |
+| 90+ gün | %5.6 | %3.9 | 0.83 | -4.0 | 0.91 | 0.75 |
 
 ## jokey
 
@@ -191,9 +191,9 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| aynı (±<200) | %40.9 | %41.3 | 0.99 | -0.3 | 0.98 | 1.01 |
+| aynı (±<200) | %40.9 | %41.3 | 1.00 | -0.3 | 0.98 | 1.01 |
 | uzadı (≥+200) | %28.2 | %27.4 | 0.98 | -1.1 | 1.00 | 0.96 |
-| kısaldı (≤−200) | %24.1 | %25.8 | 1.06 | +3.1 | 1.07 | 1.05 |
+| kısaldı (≤−200) | %24.2 | %25.7 | 1.06 | +3.1 | 1.07 | 1.05 |
 | ilk koşu (geçmiş yok) | %6.8 | %5.6 | 0.89 | -2.8 | 0.87 | 0.93 |
 
 ## pist/hipodrom
@@ -208,8 +208,8 @@ Amaç anlamak, tahmin etmek değil. Çok sayıda hücre bakıldığı için |z|�
 
 | Değer | Uzun at payı | Kazanan payı | göreli A/E | z | ilk yarı | ikinci yarı |
 |---|---|---|---|---|---|---|
-| 7+ | %45.8 | %36.5 | 1.01 | +0.9 | 1.02 | 1.00 |
+| 7+ | %45.8 | %36.5 | 1.01 | +0.9 | 1.02 | 1.01 |
 | 4-6 | %29.7 | %34.0 | 1.01 | +0.6 | 0.99 | 1.03 |
-| 1-3 | %17.7 | %23.9 | 0.99 | -0.3 | 1.00 | 0.98 |
+| 1-3 | %17.7 | %23.9 | 0.99 | -0.3 | 1.01 | 0.98 |
 | ilk koşu (geçmiş yok) | %6.8 | %5.6 | 0.89 | -2.8 | 0.87 | 0.93 |
 
