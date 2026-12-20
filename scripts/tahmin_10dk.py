@@ -16,17 +16,32 @@ def yukle(p):
     try: return json.load(open(p,encoding='utf-8'))
     except Exception: return None
 od=os.path.join(K,'veri','tahminler_10dk'); os.makedirs(od,exist_ok=True); yol=os.path.join(od,f'{gun}.json')
+stage=int(sys.argv[4]) if len(sys.argv)>4 else None
+if stage is not None:
+    if stage not in (60,30,10,5,1): sys.exit('Geçersiz dakika')
+    yol=os.path.join(K,'veri','agf_kayit',gun,'ara.json')
 D=yukle(yol) or {'tarih':gun,'surum':'tahmin_10dk_v1','ayarlar':{'b_h2h':B_H2H,'k_ganyan':K_GANYAN},'kosular':{}}
 anah=f'{hip}|{kno}'
+if stage:
+    anah+=f'|{stage}'
+    D['surum']='ara_v1'
 if anah in D['kosular']: sys.exit('bu koşu için tahmin zaten kayıtlı')
 plan=yukle(os.path.join(K,'veri','plan',f'{gun}.json')) or {'kosular':{}}
 saat=plan['kosular'].get(hip,{}).get(kno)
 eb=sorted(glob.glob(os.path.join(K,'veri','agf_kayit',gun,f'{hip}_[0-9][0-9][0-9][0-9]UTC_ebayi.json')))
 if not saat or not eb: sys.exit('koşu saati ya da eBayi görüntüsü yok')
+if stage:
+    # Yalnız hedef saatte veya öncesinde kaydedilmiş görüntü.
+    cutoff=datetime.datetime.fromisoformat(gun+'T'+saat).replace(tzinfo=TR)-datetime.timedelta(minutes=stage)
+    limit=cutoff.astimezone(datetime.timezone.utc).strftime('%H%M')
+    eb=[path for path in eb if os.path.basename(path)[len(hip)+1:len(hip)+5]<=limit]
+    if not eb or not cutoff<=datetime.datetime.now(TR)<cutoff+datetime.timedelta(minutes=min(stage,5)):
+        sys.exit('Ara tahmin penceresi dışında')
 E=yukle(eb[-1]).get(kno) or {}
 if not E: sys.exit('bu koşu için eBayi verisi yok')
 b=os.path.basename(eb[-1])[len(hip)+1:len(hip)+5]; gor=datetime.datetime.fromisoformat(gun).replace(hour=int(b[:2]),minute=int(b[2:]),tzinfo=datetime.timezone.utc)
 kos=datetime.datetime.fromisoformat(gun).replace(hour=int(saat[:2]),minute=int(saat[3:]),tzinfo=TR); once=int((kos-gor).total_seconds()//60)
+if stage and once-stage>30: sys.exit('Eski piyasa kaydı')
 atlar=[a for a,v in E.items() if not v[3]]
 if len(atlar)<2: sys.exit('at sayısı yetersiz')
 agf=[];gan=[]
@@ -251,6 +266,14 @@ for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
 D['kosular'][anah]={'tip':kosu_tipi.sinif(_b) if _b else None,'hip':hip,'kosu':int(kno),'saat':saat,'olusturma_tr':datetime.datetime.now(TR).isoformat(timespec='seconds'),'goruntu_utc':b,'goruntu_koşuya_dk':once,'piyasa_kaynak':kaynak,
   'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'risk_piyasa':risk_ps,'risk_v2':_v2,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
   'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':round(float(_SC[i]),3),'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3),'jokey_carpan':round(float(_JK[i]),3),'antrenor_carpan':round(float(_ANT[i]),3),'sahip_carpan':round(float(_SAH[i]),3),'at_carpan':round(float(_AT[i]),3)} for i in range(len(atlar))]}
+if stage:
+    if datetime.datetime.now(TR)>=kos: sys.exit('Koşu başladı')
+    D['kosular'][anah]={'created':D['kosular'][anah]['olusturma_tr'],'clock':gor.astimezone(TR).strftime('%H:%M'),
+                        'values':[[atlar[i],round(float(pc[i]),5)] for i in sira]}
+    with open(yol+'.tmp','w',encoding='utf-8') as out:
+        json.dump(D,out,ensure_ascii=False,allow_nan=False)
+    os.replace(yol+'.tmp',yol)
+    sys.exit(0)
 json.dump(D,open(yol,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 L=[f'# −10 dk tahminleri — {gun}','','| Koşu | Saat | Liste (BİRLEŞİK_10; açık koşu riskine göre 3/4/5 at) | Risk | Güven | Piyasa favorisi | Görüntü (koşuya dk) |','|---|---|---|---|---|---|---|']
 for k,v in sorted(D['kosular'].items(),key=lambda kv:(kv[1]['saat'],kv[1]['hip'])):

@@ -28,7 +28,7 @@ def calis(*a):
     if DENEME:
         print('   [deneme] çalışırdı:',*a)
         return True
-    if a[0]=='tahmin_10dk.py':
+    if a[0]=='tahmin_10dk.py' and len(a)==4:
         path=os.path.join(K,'veri','tahminler_10dk',a[1]+'.json')
         if os.path.isfile(path):
             with open(path,encoding='utf-8') as f:
@@ -112,6 +112,16 @@ ogle=min(12*60,ilk_kosu-90)
 if dk(hm)>=ogle and (ilk_tamam or hm>'10:30'): is_('12:00 kontrol',lambda:(calis('agf_kayit.py'),ALINDI.__setitem__(0,False),calis('agf_sonrasi_analiz.py')))
 # 2b) hipodrom sicili (koşacak atların bu hipodromdaki geçmişi), v9 dondurmadan sonra günde bir kez (kullanıcı onayı 27.11)
 if dk(hm)>=ogle and all(os.path.exists(os.path.join(K,'veri','tahminler',f"{g.isoformat()}_{h}.json")) for h in KS): is_('hipodrom sicili',lambda:(calis('mesafe_tipi.py',g.isoformat()),calis('hipodrom_sicil.py',g.isoformat()),calis('jokey_ae.py',g.isoformat()),calis('kosu_riski_gecmis.py',g.isoformat()),calis('kosu_riski_v2.py',g.isoformat())))
+# Önce tüm hipodromlar için tek görüntü al, sonra yakın startları işle.
+ara = sorted((dk(t)-dk(hm),h,no) for h,R in KS.items() for no,t in R.items()
+             if 0 < dk(t)-dk(hm) <= 60)
+if ara and not DENEME and (not ALINDI[0] and (min(x[0] for x in ara)<=5 or any(m==left for left,_,_ in ara for m in (60,30,10)))):
+    calis('agf_kayit.py')
+if not DENEME:
+    for left,h,no in ara:
+        for m in (1,5,10,30,60):
+            if 0<=m-left<min(5,m):
+                is_(f'{h} {no}. koşu ara model {m}',lambda:calis('tahmin_10dk.py',g.isoformat(),h,no,str(m)))
 # 3) koşudan 1 saat önce  4) koşudan sonra
 for h,R in KS.items():
     for no,t in R.items():

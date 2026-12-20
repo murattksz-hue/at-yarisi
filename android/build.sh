@@ -7,9 +7,9 @@ platform="${ANDROID_JAR:-$sdk/platforms/android-35/android.jar}"
 work=$(mktemp -d)
 mkdir "$work/classes"
 if [ -n "${ECJ:-}" ]; then
- java -jar "$ECJ" -source 1.8 -target 1.8 -proc:none -bootclasspath "$platform" -d "$work/classes" src/MainActivity.java
+ java -jar "$ECJ" -source 1.8 -target 1.8 -proc:none -bootclasspath "$platform" -d "$work/classes" src/*.java
 else
- javac -source 8 -target 8 -bootclasspath "$platform" -d "$work/classes" src/MainActivity.java
+ javac -source 8 -target 8 -bootclasspath "$platform" -d "$work/classes" src/*.java
 fi
 "$tools/d8" --min-api 26 --lib "$platform" --output "$work" "$work"/classes/tr/atanaliz/mobil/*.class
 "$tools/aapt" package -f -M AndroidManifest.xml -I "$platform" -S res -A web -F "$work/plain.apk"

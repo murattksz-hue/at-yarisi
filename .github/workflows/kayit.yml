@@ -70,6 +70,7 @@ jobs:
           bas=$(date +%s); bitti=0
           while :; do
             git pull -q --rebase --autostash -X theirs || git rebase --abort 2>/dev/null
+            tur=$(date +%s)
             python3 -I scripts/agf_plan.py; kod=$?
             if [ "$kod" -ne 0 ] && [ "$kod" -ne 3 ]; then
               echo "::warning::Plan hata kodu $kod, sonraki turda tekrar çalışacak"
@@ -79,7 +80,9 @@ jobs:
             [ "$(TZ=Europe/Istanbul date +%H%M)" -gt 2340 ] && { bitti=1; break; }
             [ "$ozel" = "true" ] && break
             [ $(( $(date +%s) - bas )) -gt 20400 ] && break
-            sleep 60
+            # Hesaplama ve git süresini tur aralığına dahil et.
+            bekle=$((60 - $(date +%s) + tur))
+            sleep "$((bekle > 0 ? bekle : 1))"
           done
           if [ "$bitti" = "1" ]; then
             python3 -I scripts/at_gecmisi.py ekle "$(TZ=Europe/Istanbul date +%F)" "$(TZ=Europe/Istanbul date -d yesterday +%F)" || true
