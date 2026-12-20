@@ -1,0 +1,1607 @@
+{
+ "tarih": "2026-12-20",
+ "surum": "tahmin_10dk_v1",
+ "ayarlar": {
+  "b_h2h": 0.5,
+  "k_ganyan": 1.05
+ },
+ "kosular": {
+  "İzmir|1": {
+   "tip": {
+    "tur": "Maiden",
+    "aile": "Maiden (kazanmamışlar)",
+    "irk": "İngiliz",
+    "yas": "2",
+    "mesafe": "1200",
+    "mesafe_band": "1200-1399",
+    "pist": "Kum"
+   },
+   "hip": "İzmir",
+   "kosu": 1,
+   "saat": "14:30",
+   "olusturma_tr": "2026-12-20T14:18:40+03:00",
+   "goruntu_utc": "1118",
+   "goruntu_koşuya_dk": 12,
+   "piyasa_kaynak": "AGF",
+   "secim_1": "FUATHAN BEY",
+   "secim_ilk3": [
+    "FUATHAN BEY",
+    "KARA BAKLA",
+    "AEGEAN POWER"
+   ],
+   "surpriz_riski": "orta",
+   "risk_piyasa": "orta",
+   "risk_v2": "düşük",
+   "surpriz_p": 0.205,
+   "liste_uzunlugu": 4,
+   "secim_liste": [
+    "FUATHAN BEY",
+    "KARA BAKLA",
+    "AEGEAN POWER",
+    "VICTORY DRUNKEN"
+   ],
+   "guven": "orta",
+   "atlar": [
+    {
+     "ad": "AEGEAN POWER",
+     "p_birlesik10": 0.146,
+     "p_piyasa10": 0.1567,
+     "p_v9_agfli": 0.1451,
+     "p_v9_agfsiz": 0.0939,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "KINOWA",
+      "kendi_mesafe": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 2
+      },
+      "baba_mesafe": {
+       "n": 133,
+       "birinci": 9,
+       "ae": 0.61,
+       "z": -1.7
+      },
+      "kendi_pist": {
+       "n": 5,
+       "birinci": 0,
+       "ilk3": 3
+      },
+      "baba_pist": {
+       "n": 346,
+       "birinci": 27,
+       "ae": 0.77,
+       "z": -1.5
+      },
+      "kendi_aile": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 2
+      },
+      "baba_aile": {
+       "n": 181,
+       "birinci": 4,
+       "ae": 0.25,
+       "z": -3.3
+      },
+      "kendi_hip": {
+       "n": 5,
+       "birinci": 0,
+       "ilk3": 3
+      },
+      "baba_hip": {
+       "n": 167,
+       "birinci": 16,
+       "ae": 0.8,
+       "z": -1.0
+      },
+      "annebaba": "BLACK BISHOP",
+      "annebaba_mesafe_hepsi": {},
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        2,
+        0,
+        2
+       ],
+       "1300-1400": [
+        3,
+        0,
+        1
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        133,
+        9,
+        0.61,
+        -1.7
+       ],
+       "1300-1400": [
+        173,
+        17,
+        1.1,
+        0.5
+       ],
+       "1500-1700": [
+        79,
+        6,
+        0.82,
+        -0.5
+       ],
+       "1800-2100": [
+        76,
+        2,
+        0.3,
+        -2.0
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.342,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      5,
+      0,
+      3
+     ],
+     "sicil_carpan": 1.032,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "KINOWA",
+      "baba_tip": "veri yetersiz",
+      "annebaba": "BLACK BISHOP",
+      "annebaba_tip": null,
+      "anne": "BLACK OR WHITE",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       5,
+       0,
+       3
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       5,
+       0,
+       3
+      ]
+     },
+     "mesafe_carpan": 1.072,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.002,
+     "antrenor_carpan": 0.941,
+     "sahip_carpan": 1.0,
+     "at_carpan": 0.843
+    },
+    {
+     "ad": "AĞAM ŞAHİN",
+     "p_birlesik10": 0.0415,
+     "p_piyasa10": 0.0528,
+     "p_v9_agfli": 0.0553,
+     "p_v9_agfsiz": 0.0545,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "KLUGER (JPN)",
+      "kendi_mesafe": {
+       "n": 0
+      },
+      "baba_mesafe": {
+       "n": 159,
+       "birinci": 26,
+       "ae": 1.65,
+       "z": 2.9
+      },
+      "kendi_pist": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_pist": {
+       "n": 528,
+       "birinci": 74,
+       "ae": 1.26,
+       "z": 2.4
+      },
+      "kendi_aile": {
+       "n": 3,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_aile": {
+       "n": 218,
+       "birinci": 23,
+       "ae": 1.18,
+       "z": 0.9
+      },
+      "kendi_hip": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_hip": {
+       "n": 146,
+       "birinci": 40,
+       "ae": 1.65,
+       "z": 4.1
+      },
+      "annebaba": "RENK",
+      "annebaba_mesafe_hepsi": {},
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        0,
+        0,
+        0
+       ],
+       "1300-1400": [
+        3,
+        0,
+        0
+       ],
+       "1500-1700": [
+        1,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        159,
+        26,
+        1.65,
+        2.9
+       ],
+       "1300-1400": [
+        294,
+        46,
+        1.46,
+        3.0
+       ],
+       "1500-1700": [
+        145,
+        13,
+        0.78,
+        -1.1
+       ],
+       "1800-2100": [
+        187,
+        16,
+        1.0,
+        -0.0
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.402,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      4,
+      0,
+      0
+     ],
+     "sicil_carpan": 0.947,
+     "mesafe_sicil": {
+      "tip": "belirsiz",
+      "baba": "KLUGER (JPN)",
+      "baba_tip": "kisa",
+      "annebaba": "RENK",
+      "annebaba_tip": null,
+      "anne": "SAKEENA",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       3,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       3,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.028,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.888,
+     "antrenor_carpan": 1.019,
+     "sahip_carpan": 0.983,
+     "at_carpan": 0.977
+    },
+    {
+     "ad": "BAY KALP",
+     "p_birlesik10": 0.019,
+     "p_piyasa10": 0.0163,
+     "p_v9_agfli": 0.0146,
+     "p_v9_agfsiz": 0.0071,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "KANEKO",
+      "kendi_mesafe": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_mesafe": {
+       "n": 343,
+       "birinci": 44,
+       "ae": 0.88,
+       "z": -1.0
+      },
+      "kendi_pist": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_pist": {
+       "n": 1487,
+       "birinci": 220,
+       "ae": 1.09,
+       "z": 1.5
+      },
+      "kendi_aile": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_aile": {
+       "n": 563,
+       "birinci": 62,
+       "ae": 0.9,
+       "z": -1.0
+      },
+      "kendi_hip": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_hip": {
+       "n": 223,
+       "birinci": 36,
+       "ae": 1.28,
+       "z": 1.7
+      },
+      "annebaba": "ALWAYS A CLASSIC (CAN)",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        203,
+        12,
+        0.57,
+        -2.2
+       ],
+       "1300-1400": [
+        378,
+        31,
+        0.84,
+        -1.1
+       ],
+       "1500-1700": [
+        164,
+        13,
+        0.9,
+        -0.4
+       ],
+       "1800-2100": [
+        314,
+        30,
+        0.94,
+        -0.4
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        2,
+        0,
+        0
+       ],
+       "1300-1400": [
+        0,
+        0,
+        0
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        343,
+        44,
+        0.88,
+        -1.0
+       ],
+       "1300-1400": [
+        799,
+        96,
+        0.93,
+        -0.9
+       ],
+       "1500-1700": [
+        470,
+        50,
+        0.92,
+        -0.6
+       ],
+       "1800-2100": [
+        918,
+        129,
+        1.11,
+        1.3
+       ],
+       "2200+": [
+        109,
+        17,
+        1.03,
+        0.1
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.114,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      2,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "veri yetersiz",
+      "baba": "KANEKO",
+      "baba_tip": "nötr",
+      "annebaba": "ALWAYS A CLASSIC (CAN)",
+      "annebaba_tip": "orta",
+      "anne": "SONJA",
+      "anne_tip": "uzun",
+      "mesafe": 1200,
+      "bugun": [
+       2,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       2,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.183,
+     "antrenor_carpan": 0.978,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.0
+    },
+    {
+     "ad": "DRAGON BLAZE",
+     "p_birlesik10": 0.0982,
+     "p_piyasa10": 0.0857,
+     "p_v9_agfli": 0.0733,
+     "p_v9_agfsiz": 0.1039,
+     "h2h": -0.062,
+     "tercih": {
+      "baba": "TOCCET (USA)",
+      "kendi_mesafe": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_mesafe": {
+       "n": 65,
+       "birinci": 6,
+       "ae": 0.84,
+       "z": -0.5
+      },
+      "kendi_pist": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_pist": {
+       "n": 507,
+       "birinci": 65,
+       "ae": 1.14,
+       "z": 1.2
+      },
+      "kendi_aile": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_aile": {
+       "n": 96,
+       "birinci": 14,
+       "ae": 1.3,
+       "z": 1.1
+      },
+      "kendi_hip": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_hip": {
+       "n": 208,
+       "birinci": 27,
+       "ae": 1.17,
+       "z": 0.9
+      },
+      "annebaba": "UNACCOUNTED FOR (USA)",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        422,
+        71,
+        1.28,
+        2.4
+       ],
+       "1300-1400": [
+        888,
+        107,
+        1.02,
+        0.2
+       ],
+       "1500-1700": [
+        583,
+        80,
+        1.12,
+        1.2
+       ],
+       "1800-2100": [
+        1039,
+        183,
+        1.23,
+        3.3
+       ],
+       "2200+": [
+        113,
+        17,
+        0.99,
+        -0.1
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        1,
+        0,
+        0
+       ],
+       "1300-1400": [
+        0,
+        0,
+        0
+       ],
+       "1500-1700": [
+        1,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        65,
+        6,
+        0.84,
+        -0.5
+       ],
+       "1300-1400": [
+        156,
+        12,
+        0.79,
+        -0.9
+       ],
+       "1500-1700": [
+        87,
+        10,
+        1.14,
+        0.5
+       ],
+       "1800-2100": [
+        269,
+        36,
+        1.16,
+        1.0
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.101,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      1,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "veri yetersiz",
+      "baba": "TOCCET (USA)",
+      "baba_tip": "nötr",
+      "annebaba": "UNACCOUNTED FOR (USA)",
+      "annebaba_tip": "nötr",
+      "anne": "STAINLESS",
+      "anne_tip": "uzun",
+      "mesafe": 1200,
+      "bugun": [
+       1,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       1,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.119,
+     "antrenor_carpan": 1.026,
+     "sahip_carpan": 1.01,
+     "at_carpan": 1.0
+    },
+    {
+     "ad": "FUATHAN BEY",
+     "p_birlesik10": 0.3131,
+     "p_piyasa10": 0.3179,
+     "p_v9_agfli": 0.3164,
+     "p_v9_agfsiz": 0.2084,
+     "h2h": -0.062,
+     "tercih": {
+      "baba": "BODEMEISTER (USA)",
+      "kendi_mesafe": {
+       "n": 0
+      },
+      "baba_mesafe": {
+       "n": 368,
+       "birinci": 51,
+       "ae": 1.2,
+       "z": 1.5
+      },
+      "kendi_pist": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_pist": {
+       "n": 1447,
+       "birinci": 190,
+       "ae": 1.08,
+       "z": 1.2
+      },
+      "kendi_aile": {
+       "n": 0
+      },
+      "baba_aile": {
+       "n": 618,
+       "birinci": 67,
+       "ae": 1.24,
+       "z": 2.0
+      },
+      "kendi_hip": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_hip": {
+       "n": 250,
+       "birinci": 26,
+       "ae": 0.92,
+       "z": -0.5
+      },
+      "annebaba": "YES ITS TRUE (USA)",
+      "annebaba_mesafe_hepsi": {
+       "1800-2100": [
+        40,
+        4,
+        0.78,
+        -0.6
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        0,
+        0,
+        0
+       ],
+       "1300-1400": [
+        1,
+        0,
+        0
+       ],
+       "1500-1700": [
+        1,
+        0,
+        1
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        368,
+        51,
+        1.2,
+        1.5
+       ],
+       "1300-1400": [
+        810,
+        109,
+        1.23,
+        2.4
+       ],
+       "1500-1700": [
+        358,
+        34,
+        0.81,
+        -1.4
+       ],
+       "1800-2100": [
+        656,
+        76,
+        0.98,
+        -0.2
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.165,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      2,
+      0,
+      1
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "veri yetersiz",
+      "baba": "BODEMEISTER (USA)",
+      "baba_tip": "kisa",
+      "annebaba": "YES ITS TRUE (USA)",
+      "annebaba_tip": null,
+      "anne": "LITTLE ROCKET (USA)",
+      "anne_tip": "nötr",
+      "mesafe": 1200,
+      "bugun": [
+       1,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       1,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.0,
+     "antrenor_carpan": 0.979,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.0
+    },
+    {
+     "ad": "KARA BAKLA",
+     "p_birlesik10": 0.1964,
+     "p_piyasa10": 0.2096,
+     "p_v9_agfli": 0.2291,
+     "p_v9_agfsiz": 0.2377,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "KLUGER (JPN)",
+      "kendi_mesafe": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_mesafe": {
+       "n": 159,
+       "birinci": 26,
+       "ae": 1.65,
+       "z": 2.9
+      },
+      "kendi_pist": {
+       "n": 3,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_pist": {
+       "n": 528,
+       "birinci": 74,
+       "ae": 1.26,
+       "z": 2.4
+      },
+      "kendi_aile": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_aile": {
+       "n": 218,
+       "birinci": 23,
+       "ae": 1.18,
+       "z": 0.9
+      },
+      "kendi_hip": {
+       "n": 3,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_hip": {
+       "n": 146,
+       "birinci": 40,
+       "ae": 1.65,
+       "z": 4.1
+      },
+      "annebaba": "DUTYFREE",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        35,
+        3,
+        1.02,
+        0.0
+       ],
+       "1300-1400": [
+        31,
+        0,
+        0.0,
+        -1.3
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        1,
+        0,
+        0
+       ],
+       "1300-1400": [
+        2,
+        0,
+        1
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        159,
+        26,
+        1.65,
+        2.9
+       ],
+       "1300-1400": [
+        294,
+        46,
+        1.46,
+        3.0
+       ],
+       "1500-1700": [
+        145,
+        13,
+        0.78,
+        -1.1
+       ],
+       "1800-2100": [
+        187,
+        16,
+        1.0,
+        -0.0
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.402,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      3,
+      0,
+      1
+     ],
+     "sicil_carpan": 0.947,
+     "mesafe_sicil": {
+      "tip": "belirsiz",
+      "baba": "KLUGER (JPN)",
+      "baba_tip": "kisa",
+      "annebaba": "DUTYFREE",
+      "annebaba_tip": null,
+      "anne": "MITHANDIR",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       3,
+       0,
+       1
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       3,
+       0,
+       1
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.995,
+     "antrenor_carpan": 1.0,
+     "sahip_carpan": 0.972,
+     "at_carpan": 0.966
+    },
+    {
+     "ad": "MAGIC SPEED",
+     "p_birlesik10": 0.0399,
+     "p_piyasa10": 0.0403,
+     "p_v9_agfli": 0.0417,
+     "p_v9_agfsiz": 0.0993,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "FEARLESS KING (GB)",
+      "kendi_mesafe": {
+       "n": 0
+      },
+      "baba_mesafe": {
+       "n": 61,
+       "birinci": 12,
+       "ae": 1.38,
+       "z": 1.3
+      },
+      "kendi_pist": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_pist": {
+       "n": 74,
+       "birinci": 15,
+       "ae": 1.29,
+       "z": 1.2
+      },
+      "kendi_aile": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_aile": {
+       "n": 67,
+       "birinci": 10,
+       "ae": 1.55,
+       "z": 1.6
+      },
+      "kendi_hip": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_hip": {
+       "n": 46,
+       "birinci": 12,
+       "ae": 1.29,
+       "z": 1.1
+      },
+      "annebaba": "ALWAYS A CLASSIC (CAN)",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        203,
+        12,
+        0.57,
+        -2.2
+       ],
+       "1300-1400": [
+        378,
+        31,
+        0.84,
+        -1.1
+       ],
+       "1500-1700": [
+        164,
+        13,
+        0.9,
+        -0.4
+       ],
+       "1800-2100": [
+        314,
+        30,
+        0.94,
+        -0.4
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        0,
+        0,
+        0
+       ],
+       "1300-1400": [
+        1,
+        0,
+        0
+       ],
+       "1500-1700": [
+        1,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        61,
+        12,
+        1.38,
+        1.3
+       ],
+       "1300-1400": [
+        69,
+        14,
+        1.54,
+        1.9
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.217,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      2,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "veri yetersiz",
+      "baba": "FEARLESS KING (GB)",
+      "baba_tip": null,
+      "annebaba": "ALWAYS A CLASSIC (CAN)",
+      "annebaba_tip": "orta",
+      "anne": "MAGIC TAYLOR",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       1,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       1,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.98,
+     "antrenor_carpan": 1.0,
+     "sahip_carpan": 1.013,
+     "at_carpan": 1.0
+    },
+    {
+     "ad": "SEROL HAN",
+     "p_birlesik10": 0.0116,
+     "p_piyasa10": 0.0098,
+     "p_v9_agfli": 0.0102,
+     "p_v9_agfsiz": 0.0262,
+     "h2h": 0.0,
+     "tercih": {
+      "baba": "MENDIP (USA)",
+      "kendi_mesafe": {
+       "n": 0
+      },
+      "baba_mesafe": {
+       "n": 685,
+       "birinci": 80,
+       "ae": 0.96,
+       "z": -0.4
+      },
+      "kendi_pist": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_pist": {
+       "n": 2407,
+       "birinci": 263,
+       "ae": 0.94,
+       "z": -1.1
+      },
+      "kendi_aile": {
+       "n": 0
+      },
+      "baba_aile": {
+       "n": 712,
+       "birinci": 76,
+       "ae": 1.04,
+       "z": 0.4
+      },
+      "kendi_hip": {
+       "n": 2,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_hip": {
+       "n": 732,
+       "birinci": 89,
+       "ae": 1.0,
+       "z": -0.0
+      },
+      "annebaba": "STRIKE THE GOLD (USA)",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        147,
+        12,
+        0.77,
+        -1.0
+       ],
+       "1300-1400": [
+        352,
+        53,
+        1.31,
+        2.3
+       ],
+       "1500-1700": [
+        227,
+        31,
+        1.11,
+        0.7
+       ],
+       "1800-2100": [
+        543,
+        81,
+        1.15,
+        1.5
+       ],
+       "2200+": [
+        67,
+        9,
+        1.13,
+        0.4
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        0,
+        0,
+        0
+       ],
+       "1300-1400": [
+        2,
+        0,
+        0
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        685,
+        80,
+        0.96,
+        -0.4
+       ],
+       "1300-1400": [
+        1255,
+        132,
+        0.93,
+        -1.0
+       ],
+       "1500-1700": [
+        588,
+        68,
+        1.07,
+        0.6
+       ],
+       "1800-2100": [
+        1127,
+        116,
+        0.9,
+        -1.2
+       ],
+       "2200+": [
+        86,
+        10,
+        1.04,
+        0.2
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.035,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      2,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "veri yetersiz",
+      "baba": "MENDIP (USA)",
+      "baba_tip": "nötr",
+      "annebaba": "STRIKE THE GOLD (USA)",
+      "annebaba_tip": "nötr",
+      "anne": "AS FLARE",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       2,
+       0,
+       0
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       2,
+       0,
+       0
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.004,
+     "antrenor_carpan": 0.982,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.0
+    },
+    {
+     "ad": "VICTORY DRUNKEN",
+     "p_birlesik10": 0.1343,
+     "p_piyasa10": 0.111,
+     "p_v9_agfli": 0.1143,
+     "p_v9_agfsiz": 0.1689,
+     "h2h": 0.125,
+     "tercih": {
+      "baba": "VICTOIRE PISA (JPN)",
+      "kendi_mesafe": {
+       "n": 0
+      },
+      "baba_mesafe": {
+       "n": 291,
+       "birinci": 29,
+       "ae": 1.03,
+       "z": 0.2
+      },
+      "kendi_pist": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_pist": {
+       "n": 740,
+       "birinci": 72,
+       "ae": 0.9,
+       "z": -1.0
+      },
+      "kendi_aile": {
+       "n": 3,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_aile": {
+       "n": 623,
+       "birinci": 44,
+       "ae": 0.83,
+       "z": -1.4
+      },
+      "kendi_hip": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_hip": {
+       "n": 281,
+       "birinci": 30,
+       "ae": 0.96,
+       "z": -0.2
+      },
+      "annebaba": "PERFECT STORM",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        278,
+        33,
+        1.08,
+        0.5
+       ],
+       "1300-1400": [
+        329,
+        33,
+        0.99,
+        -0.1
+       ],
+       "1500-1700": [
+        176,
+        22,
+        1.08,
+        0.4
+       ],
+       "1800-2100": [
+        296,
+        23,
+        0.76,
+        -1.4
+       ],
+       "2200+": [
+        36,
+        4,
+        0.76,
+        -0.7
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        0,
+        0,
+        0
+       ],
+       "1300-1400": [
+        3,
+        0,
+        1
+       ],
+       "1500-1700": [
+        1,
+        0,
+        0
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        291,
+        29,
+        1.03,
+        0.2
+       ],
+       "1300-1400": [
+        576,
+        52,
+        0.88,
+        -1.1
+       ],
+       "1500-1700": [
+        287,
+        30,
+        0.95,
+        -0.3
+       ],
+       "1800-2100": [
+        474,
+        44,
+        0.9,
+        -0.8
+       ],
+       "2200+": [
+        70,
+        8,
+        0.88,
+        -0.4
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.028,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "≤1200",
+       "pist": "Kum",
+       "aile": "Maiden (kazanmamışlar)",
+       "hip": "İzmir"
+      }
+     },
+     "sicil": [
+      4,
+      0,
+      1
+     ],
+     "sicil_carpan": 0.947,
+     "mesafe_sicil": {
+      "tip": "belirsiz",
+      "baba": "VICTOIRE PISA (JPN)",
+      "baba_tip": "nötr",
+      "annebaba": "PERFECT STORM",
+      "annebaba_tip": "orta",
+      "anne": "SALİHLİ GÜZELİ",
+      "anne_tip": null,
+      "mesafe": 1200,
+      "bugun": [
+       3,
+       0,
+       1
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       3,
+       0,
+       1
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.141,
+     "antrenor_carpan": 1.0,
+     "sahip_carpan": 1.0,
+     "at_carpan": 0.918
+    }
+   ]
+  }
+ }
+}
