@@ -14,6 +14,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Şanlıurfa | 1 | 17:02 | 1. | 2 | 2 | ✓ | ✓ | 0.14 | 2→2 | 2→2 |
+| Şanlıurfa | 8 | 20:31 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 6→2 | 6→2 |
 
 ### Farklı çıkan atlar
 
