@@ -15,3 +15,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Adana | 5 | 15:36 | 1. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
 | Adana | 5 | 15:36 | 2. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
+| Antalya | 2 | 17:36 | 1. | 6 | 6 | ✓ | ✓ | 0.96 | 2→6 | 2→6 |
+
+### Farklı çıkan atlar
+
+- Antalya 2. koşu (1. altılı; TJK görüntüsü 17:36, ebayi 17:36): 1 SOLİDO HERMANOS DB SK TJK %6.38 / ebayi %6.32, 2 ŞEN AKYÜZ KG DB TJK %19.87 / ebayi %20.83, 4 FOOT LOOS KG SK TJK %6.34 / ebayi %6.75, 5 OĞLUM SALİH K DB TJK %15.87 / ebayi %16.45, 6 AĞA HALİL DB SK TJK %35.42 / ebayi %35.23, 7 DEEP OF ANCESTOR DB SK TJK %3.71 / ebayi %3.16, 8 I RO K TJK %7.22 / ebayi %7.08, 9 CENTURIES VICTORY DB SK TJK %2.28 / ebayi %2.24
