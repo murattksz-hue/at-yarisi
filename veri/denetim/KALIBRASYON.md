@@ -10,10 +10,10 @@ Brier ilk tercihin kazanma hatasını, log kayıp kazanana verilen olasılığı
 |---|---|---:|---:|---:|---:|
 |Arşiv|A|108|0.20726|2.02248|10.51|
 |Arşiv|A_kalibre|108|0.19601|1.99702|6.40|
-|Canlı|A|52|0.18870|1.93874|9.25|
-|Canlı|A_kalibre|52|0.18710|1.92521|5.83|
+|Canlı|A|56|0.18991|1.93235|7.74|
+|Canlı|A_kalibre|56|0.18814|1.92159|5.41|
 
-Canlı karşılaştırma için 52 koşu birikti.
+Canlı karşılaştırma için 56 koşu birikti.
 Kalibrasyon A için etkin.
 
 Arşivde ve en az dört günde kaydedilmiş 50 canlı koşuda hem Brier hem log kayıp azaldığında A için ertesi gün etkinleşir. Her gece aynı koşullar yeniden kontrol edilir. Diğer modellerin olasılıkları korunur.
