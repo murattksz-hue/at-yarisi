@@ -13,3 +13,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| İstanbul | 1 | 13:31 | 1. | 3 | 3 | ✓ | ✓ | 0.11 | 3→3 | 3→3 |
+
+### Farklı çıkan atlar
+
+- İstanbul 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 AL SAROUT KG K DB TJK %30.23 / ebayi %30.25, 2 MISS CALIFORNIA KG K TJK %7.21 / ebayi %7.16, 3 THIS CHARMING MAN KG K DB TJK %46.57 / ebayi %46.68, 4 MEDITERRANEAN BOY SK TJK %2.34 / ebayi %2.33, 5 DARMADUMAN SKG SK TJK %2.98 / ebayi %2.97, 6 KOÇAKTAY KG K TJK %10.06 / ebayi %10.01, 7 ŞAHİKA MARA TJK %0.62 / ebayi %0.61
