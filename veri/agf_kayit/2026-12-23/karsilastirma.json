@@ -69,5 +69,62 @@
     ]
    }
   ]
+ },
+ "İstanbul-2": {
+  "hipodrom": "İstanbul",
+  "kosu": 2,
+  "zaman": "14:05",
+  "tjk_goruntu": "14:05",
+  "ebayi_goruntu": "14:05",
+  "altililar": [
+   {
+    "altili": 1,
+    "favori_tjk": "4",
+    "favori_ebayi": "4",
+    "ayni_favori": true,
+    "ilk3_ayni": true,
+    "max_fark": 0.19,
+    "eslesmeyen": [],
+    "sabah_favori_tjk": "4",
+    "sabah_favori_ebayi": "4",
+    "atlar": [
+     {
+      "at": "1",
+      "ad": "OSULLIVAN KG SK",
+      "tjk": 15.24,
+      "ebayi": 15.25,
+      "fark": 0.01
+     },
+     {
+      "at": "2",
+      "ad": "KOCA SEYİD KG DB SK",
+      "tjk": 13.84,
+      "ebayi": 13.65,
+      "fark": -0.19
+     },
+     {
+      "at": "3",
+      "ad": "NOX ATRA KG DB SK",
+      "tjk": 5.17,
+      "ebayi": 5.21,
+      "fark": 0.04
+     },
+     {
+      "at": "4",
+      "ad": "KAZE NI KATSU DB SK",
+      "tjk": 63.03,
+      "ebayi": 63.16,
+      "fark": 0.13
+     },
+     {
+      "at": "5",
+      "ad": "REDATIVE DB SK",
+      "tjk": 2.73,
+      "ebayi": 2.74,
+      "fark": 0.01
+     }
+    ]
+   }
+  ]
  }
 }
