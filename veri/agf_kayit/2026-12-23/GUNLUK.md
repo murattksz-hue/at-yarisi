@@ -15,8 +15,11 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | İstanbul | 1 | 13:31 | 1. | 3 | 3 | ✓ | ✓ | 0.11 | 3→3 | 3→3 |
 | İstanbul | 2 | 14:05 | 1. | 4 | 4 | ✓ | ✓ | 0.19 | 4→4 | 4→4 |
+| İstanbul | 5 | 15:31 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
+| İstanbul | 5 | 15:31 | 2. | 3 | 3 | ✓ | ✓ | 0.51 | 3→3 | 3→3 |
 
 ### Farklı çıkan atlar
 
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 AL SAROUT KG K DB TJK %30.23 / ebayi %30.25, 2 MISS CALIFORNIA KG K TJK %7.21 / ebayi %7.16, 3 THIS CHARMING MAN KG K DB TJK %46.57 / ebayi %46.68, 4 MEDITERRANEAN BOY SK TJK %2.34 / ebayi %2.33, 5 DARMADUMAN SKG SK TJK %2.98 / ebayi %2.97, 6 KOÇAKTAY KG K TJK %10.06 / ebayi %10.01, 7 ŞAHİKA MARA TJK %0.62 / ebayi %0.61
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 14:05, ebayi 14:05): 1 OSULLIVAN KG SK TJK %15.24 / ebayi %15.25, 2 KOCA SEYİD KG DB SK TJK %13.84 / ebayi %13.65, 3 NOX ATRA KG DB SK TJK %5.17 / ebayi %5.21, 4 KAZE NI KATSU DB SK TJK %63.03 / ebayi %63.16, 5 REDATIVE DB SK TJK %2.73 / ebayi %2.74
+- İstanbul 5. koşu (2. altılı; TJK görüntüsü 15:30, ebayi 15:30): 1 JOYFUL FOREVER K DB TJK %13.97 / ebayi %14.14, 2 MAKE A FIRE DB SKG SK TJK %4.06 / ebayi %4.1, 3 AMMAYAMAN SK TJK %36.73 / ebayi %36.22, 4 İSEN BUGA KG K DB TJK %3.53 / ebayi %3.59, 5 LINARES K SKG SK TJK %3.88 / ebayi %3.91, 6 GIRALAMO KG SK TJK %10.89 / ebayi %11.1, 8 WINNER GETS IT ALL DB SK TJK %1.17 / ebayi %1.15, 9 DIVINE SON SKG SK TJK %24.33 / ebayi %24.34
