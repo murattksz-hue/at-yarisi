@@ -28,6 +28,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Şanlıurfa | 5 | 19:01 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 10→10 |
 | Şanlıurfa | 5 | 19:01 | 2. | 10 | 10 | ✓ | ✓ | 0.46 | 10→10 | 10→10 |
 | Şanlıurfa | 7 | 20:02 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 6→2 |
+| Şanlıurfa | 8 | 20:31 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 
 ### Farklı çıkan atlar
 
