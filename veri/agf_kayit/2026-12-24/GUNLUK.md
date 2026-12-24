@@ -13,3 +13,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| İzmir | 1 | 13:30 | 1. | 5 | 5 | ✓ | ✓ | 0.55 | 3→5 | 5→5 |
+
+### Farklı çıkan atlar
+
+- İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ÇEŞME KALESİ KG SK TJK %6.05 / ebayi %6.16, 2 SİYAH PENÇE DB SKG SK TJK %7.92 / ebayi %8.06, 4 BABA ÇAKMAK KG TJK %10.79 / ebayi %10.98, 5 BAY TAYLAN KG SK TJK %32.02 / ebayi %32.57, 6 YARENYAR DB SKG SK TJK %0.64 / ebayi %0.7, 7 KIVIRCIK MEMET KG DB SK TJK %2.98 / ebayi %3.03, 9 BERATIM KG SK TJK %9.0 / ebayi %9.21
