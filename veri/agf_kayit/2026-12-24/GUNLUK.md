@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:35 | 2. | 3 | 3 | ✓ | ✓ | 0.09 | 2→3 | 2→3 |
 | İzmir | 4 | 15:03 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 4→4 | 4→4 |
 | İzmir | 4 | 15:03 | 2. | 4 | 4 | ✓ | ✓ | 0.05 | 4→4 | 4→4 |
+| İzmir | 5 | 15:33 | 1. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
+| İzmir | 5 | 15:33 | 2. | 9 | 9 | ✓ | ✓ | 0.16 | 9→9 | 9→9 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:35, ebayi 14:35): 1 FREE BLOOD DB SK TJK %13.11 / ebayi %13.0, 2 ABUZER BABA DB SKG SK YP TJK %15.55 / ebayi %15.64, 3 SERİNTEPE KG DB SK TJK %14.34 / ebayi %14.24, 4 JÖN ROME KG SK TJK %10.27 / ebayi %10.31, 5 TOZYUTTURAN TJK %7.95 / ebayi %8.04, 6 CANYAMAN KG DB GKR TJK %13.11 / ebayi %13.15, 8 TERCAN HAN SK TJK %10.68 / ebayi %10.69, 9 SOSAN YILDIZI KG DB SK TJK %3.35 / ebayi %3.32, 10 SERTTAYKUT KG DB SK TJK %5.18 / ebayi %5.14
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:35, ebayi 14:35): 1 FREE BLOOD DB SK TJK %14.69 / ebayi %14.6, 2 ABUZER BABA DB SKG SK YP TJK %15.28 / ebayi %15.34, 3 SERİNTEPE KG DB SK TJK %16.12 / ebayi %16.1, 4 JÖN ROME KG SK TJK %9.71 / ebayi %9.77, 6 CANYAMAN KG DB GKR TJK %12.85 / ebayi %12.87, 8 TERCAN HAN SK TJK %10.44 / ebayi %10.46, 9 SOSAN YILDIZI KG DB SK TJK %2.86 / ebayi %2.84, 10 SERTTAYKUT KG DB SK TJK %4.61 / ebayi %4.58
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 15:03, ebayi 15:03): 1 GOLDEN SCORE K DB TJK %0.87 / ebayi %0.89, 2 MR DEMİRAYAK K DB TJK %8.72 / ebayi %8.68, 3 MAMMA LUNA DB TJK %5.13 / ebayi %5.14, 4 PERFECT WHITE SKG SK TJK %29.01 / ebayi %28.97, 5 CALL TO WARRIOR DB SK TJK %10.6 / ebayi %10.61, 6 THE LAST GRIFFIN DB TJK %3.5 / ebayi %3.55, 7 IRON TEMPEST KG DB SK TJK %4.47 / ebayi %4.49, 8 PARMIGIANO KG TJK %11.11 / ebayi %11.08, 9 BRAVE VICTORY SKG SK TJK %25.58 / ebayi %25.54, 10 SINCERO KG DB SK TJK %0.54 / ebayi %0.55, 11 THREE LETTER KG DB SK GKR TJK %0.47 / ebayi %0.5
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:33, ebayi 15:33): 1 BLUE STARLINK KG K TJK %2.35 / ebayi %2.33, 2 GLOWWORM K TJK %17.75 / ebayi %17.84, 3 GOLDEN DOLPHIN KG SK TJK %10.62 / ebayi %10.64, 5 LUCIELE KG DB SK TJK %1.48 / ebayi %1.47, 6 REYNA AZUL KG DB SK TJK %7.89 / ebayi %7.9, 7 STORY FOR US KG DB SK TJK %12.95 / ebayi %13.03, 9 THE LEGACY DB SK TJK %44.55 / ebayi %44.39, 10 WATROM KG K TJK %0.23 / ebayi %0.22
