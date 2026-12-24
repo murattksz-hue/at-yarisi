@@ -15,6 +15,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Antalya | 1 | 16:45 | 1. | 9 | 9 | ✓ | ✓ | 0.2 | 9→9 | 9→9 |
 | Antalya | 2 | 17:32 | 1. | 1 | 1 | ✓ | ✓ | 0.39 | 1→1 | 1→1 |
+| Antalya | 3 | 18:04 | 1. | 11 | 11 | ✓ | ✓ | 0.0 | 11→11 | 11→11 |
+| Antalya | 3 | 18:04 | 2. | 11 | 11 | ✓ | ✗ | 0.17 | 2→11 | 11→11 |
 | İzmir | 1 | 13:30 | 1. | 5 | 5 | ✓ | ✓ | 0.55 | 3→5 | 5→5 |
 | İzmir | 2 | 14:01 | 1. | 1 | 1 | ✓ | ✓ | 0.37 | 2→1 | 2→1 |
 | İzmir | 3 | 14:35 | 1. | 2 | 2 | ✓ | ✗ | 0.11 | 3→2 | 3→2 |
@@ -32,6 +34,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 - Antalya 1. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 1 TEMERARIO KG SK TJK %6.76 / ebayi %6.64, 2 AKARCA URAS SK TJK %26.51 / ebayi %26.71, 3 AYTOBABA KG DB SK TJK %0.78 / ebayi %0.75, 4 ÇİMEN SONER BEY KG SK TJK %19.54 / ebayi %19.58, 5 ILLEGAL SK TJK %4.87 / ebayi %4.76, 6 PRODUCER MAN KG K DB TJK %1.35 / ebayi %1.38, 7 SKY JACK KG DB SK TJK %9.71 / ebayi %9.76, 8 DRAGON STAR DB SKG SK TJK %0.54 / ebayi %0.52, 9 ELİFCİM SK TJK %28.9 / ebayi %28.86, 10 YILDIZLAR PRENSESİ DB SKG SK TJK %1.04 / ebayi %1.05
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 17:32, ebayi 17:32): 1 DRAGON IS FATHER SK TJK %41.26 / ebayi %40.87, 2 HAS TURBO DB SKG SK TJK %24.97 / ebayi %25.22, 3 İZOL ASLANI KG DB SK TJK %1.53 / ebayi %1.52, 5 MİR KARAN DB SKG SK TJK %8.62 / ebayi %8.64, 6 WELL SUPPORTED SK TJK %4.28 / ebayi %4.39, 7 MI GULIETTA K TJK %16.19 / ebayi %16.2
+- Antalya 3. koşu (2. altılı; TJK görüntüsü 18:04, ebayi 18:04): 1 AYANA KG K DB SK TJK %9.07 / ebayi %8.98, 2 BİTTER ÇİKOLATA KG DB SK TJK %15.81 / ebayi %15.73, 3 DİLDA HATUN KG SK TJK %2.02 / ebayi %2.0, 4 ESRİN HATUN KG DB SK TJK %1.67 / ebayi %1.73, 5 HEVSELİM KG SK TJK %0.8 / ebayi %0.78, 6 PİRAYE SULTAN KG TJK %11.23 / ebayi %11.35, 7 ABANOZ SKG SK TJK %6.52 / ebayi %6.67, 8 KARA ALEV KG SK TJK %5.89 / ebayi %5.94, 9 KIZIM ERVA KG DB TJK %3.29 / ebayi %3.32, 10 ZEYTİN GÜLÜ KG K DB TJK %4.43 / ebayi %4.39, 11 GÖKSU KATUN K DB TJK %21.17 / ebayi %21.0, 12 O BİR KRALİÇE KG DB SK TJK %2.35 / ebayi %2.37, 13 VİÇE HANIM DB SK TJK %15.76 / ebayi %15.75
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ÇEŞME KALESİ KG SK TJK %6.05 / ebayi %6.16, 2 SİYAH PENÇE DB SKG SK TJK %7.92 / ebayi %8.06, 4 BABA ÇAKMAK KG TJK %10.79 / ebayi %10.98, 5 BAY TAYLAN KG SK TJK %32.02 / ebayi %32.57, 6 YARENYAR DB SKG SK TJK %0.64 / ebayi %0.7, 7 KIVIRCIK MEMET KG DB SK TJK %2.98 / ebayi %3.03, 9 BERATIM KG SK TJK %9.0 / ebayi %9.21
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 SAYOKAN KG K DB TJK %70.8 / ebayi %71.17, 2 ANGEL DRACARYS KG SK TJK %17.55 / ebayi %17.28, 4 MUKKİ KG K DB TJK %7.94 / ebayi %7.84, 5 RED WHITE BLACK KG K DB GKR TJK %0.48 / ebayi %0.47
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:35, ebayi 14:35): 1 FREE BLOOD DB SK TJK %13.11 / ebayi %13.0, 2 ABUZER BABA DB SKG SK YP TJK %15.55 / ebayi %15.64, 3 SERİNTEPE KG DB SK TJK %14.34 / ebayi %14.24, 4 JÖN ROME KG SK TJK %10.27 / ebayi %10.31, 5 TOZYUTTURAN TJK %7.95 / ebayi %8.04, 6 CANYAMAN KG DB GKR TJK %13.11 / ebayi %13.15, 8 TERCAN HAN SK TJK %10.68 / ebayi %10.69, 9 SOSAN YILDIZI KG DB SK TJK %3.35 / ebayi %3.32, 10 SERTTAYKUT KG DB SK TJK %5.18 / ebayi %5.14
