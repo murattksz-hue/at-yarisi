@@ -18,6 +18,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 3 | 13:35 | 2. | 7 | 7 | ✓ | ✓ | 0.19 | 6→7 | 6→7 |
 | Bursa | 4 | 14:05 | 1. | 3 | 3 | ✓ | ✓ | 0.0 | 1→3 | 1→3 |
 | Bursa | 4 | 14:05 | 2. | 3 | 3 | ✓ | ✓ | 0.06 | 3→3 | 3→3 |
+| Bursa | 5 | 14:31 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 7→2 | 7→2 |
+| Bursa | 5 | 14:31 | 2. | 2 | 2 | ✓ | ✓ | 0.07 | 2→2 | 5→2 |
 
 ### Farklı çıkan atlar
 
@@ -25,3 +27,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Bursa 3. koşu (1. altılı; TJK görüntüsü 13:35, ebayi 13:35): 1 DEMRENİN KIZI KG K TJK %3.36 / ebayi %3.35, 2 AL SEHER KG K TJK %8.63 / ebayi %8.66, 4 HAVZALI KG DB SK TJK %6.03 / ebayi %6.02, 5 JALELA KG K TJK %15.0 / ebayi %14.99, 6 SİNOPLU MERVE TJK %21.75 / ebayi %21.71, 7 YEK GÜLÜM DB TJK %37.26 / ebayi %37.28
 - Bursa 3. koşu (2. altılı; TJK görüntüsü 13:35, ebayi 13:35): 1 DEMRENİN KIZI KG K TJK %3.57 / ebayi %3.56, 2 AL SEHER KG K TJK %8.79 / ebayi %8.76, 3 AYCASA KG K DB TJK %4.16 / ebayi %4.17, 4 HAVZALI KG DB SK TJK %6.02 / ebayi %6.01, 5 JALELA KG K TJK %15.21 / ebayi %15.13, 6 SİNOPLU MERVE TJK %22.87 / ebayi %22.81, 7 YEK GÜLÜM DB TJK %33.64 / ebayi %33.83, 10 MÜZEYYEN ABLA DB TJK %2.66 / ebayi %2.65, 11 ELİFLİ KG DB SK TJK %0.76 / ebayi %0.75
 - Bursa 4. koşu (2. altılı; TJK görüntüsü 14:05, ebayi 14:05): 1 KURUDUT K DB TJK %15.88 / ebayi %15.85, 3 AHMOZE KG K TJK %24.64 / ebayi %24.66, 5 ARSELYA KG DB SKG SK TJK %8.79 / ebayi %8.84, 6 CIVILTI KG DB SK TJK %0.61 / ebayi %0.6, 8 GÖZDE AŞK KG K TJK %5.19 / ebayi %5.15, 10 OĞUZKANI DB SKG SK TJK %2.79 / ebayi %2.77, 11 PRENSES ÖMÜR KG DB SK TJK %1.21 / ebayi %1.2, 12 ZÜHAL YILDIZI KG K TJK %14.47 / ebayi %14.53
+- Bursa 5. koşu (2. altılı; TJK görüntüsü 14:31, ebayi 14:31): 2 KOÇARSLAN KG K TJK %35.02 / ebayi %35.09, 3 RACING RAPTURE K TJK %7.8 / ebayi %7.79, 6 MONUMENTAL KG DB SK TJK %3.56 / ebayi %3.54, 7 VAYNAKH SK TJK %23.41 / ebayi %23.36
