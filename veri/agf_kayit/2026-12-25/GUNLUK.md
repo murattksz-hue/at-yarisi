@@ -14,7 +14,11 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bursa | 1 | 12:33 | 1. | 7 | 7 | ✓ | ✓ | 0.16 | 7→7 | 7→7 |
+| Bursa | 3 | 13:35 | 1. | 7 | 7 | ✓ | ✓ | 0.04 | 7→7 | 7→7 |
+| Bursa | 3 | 13:35 | 2. | 7 | 7 | ✓ | ✓ | 0.19 | 6→7 | 6→7 |
 
 ### Farklı çıkan atlar
 
 - Bursa 1. koşu (1. altılı; TJK görüntüsü 12:32, ebayi 12:32): 1 NADİDE KIZ KG K TJK %10.12 / ebayi %10.14, 2 NARENKA KG K TJK %15.08 / ebayi %14.92, 3 ADA PERİSİ KG DB SK TJK %5.5 / ebayi %5.55, 4 ATLISELAYIM GKR TJK %0.9 / ebayi %0.86, 5 AYDONAT KG DB SK TJK %7.29 / ebayi %7.24, 6 ECRİNCAN KG DB SK TJK %0.63 / ebayi %0.6, 7 KIZNEŞESİ KG K GKR TJK %43.73 / ebayi %43.87, 8 KUKLACI KIZ KG DB GKR TJK %10.19 / ebayi %10.28, 9 LEMİKIZ KG SK TJK %5.41 / ebayi %5.45, 10 PRENSES SUDE SKG SK TJK %0.48 / ebayi %0.46, 11 VAHŞİ GÜZEL KG DB TJK %0.68 / ebayi %0.64
+- Bursa 3. koşu (1. altılı; TJK görüntüsü 13:35, ebayi 13:35): 1 DEMRENİN KIZI KG K TJK %3.36 / ebayi %3.35, 2 AL SEHER KG K TJK %8.63 / ebayi %8.66, 4 HAVZALI KG DB SK TJK %6.03 / ebayi %6.02, 5 JALELA KG K TJK %15.0 / ebayi %14.99, 6 SİNOPLU MERVE TJK %21.75 / ebayi %21.71, 7 YEK GÜLÜM DB TJK %37.26 / ebayi %37.28
+- Bursa 3. koşu (2. altılı; TJK görüntüsü 13:35, ebayi 13:35): 1 DEMRENİN KIZI KG K TJK %3.57 / ebayi %3.56, 2 AL SEHER KG K TJK %8.79 / ebayi %8.76, 3 AYCASA KG K DB TJK %4.16 / ebayi %4.17, 4 HAVZALI KG DB SK TJK %6.02 / ebayi %6.01, 5 JALELA KG K TJK %15.21 / ebayi %15.13, 6 SİNOPLU MERVE TJK %22.87 / ebayi %22.81, 7 YEK GÜLÜM DB TJK %33.64 / ebayi %33.83, 10 MÜZEYYEN ABLA DB TJK %2.66 / ebayi %2.65, 11 ELİFLİ KG DB SK TJK %0.76 / ebayi %0.75
