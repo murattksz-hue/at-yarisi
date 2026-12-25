@@ -26,6 +26,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 8 | 16:02 | 2. | 9 | 9 | ✓ | ✓ | 0.0 | 9→9 | 9→9 |
 | İzmir | 1 | 18:05 | 1. | 2 | 2 | ✓ | ✓ | 0.03 | 10→2 | 2→2 |
 | İzmir | 2 | 18:30 | 1. | 1 | 1 | ✓ | ✓ | 0.23 | 1→1 | 1→1 |
+| İzmir | 3 | 19:03 | 1. | 2 | 2 | ✓ | ✓ | 0.07 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -36,3 +37,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Bursa 5. koşu (2. altılı; TJK görüntüsü 14:31, ebayi 14:31): 2 KOÇARSLAN KG K TJK %35.02 / ebayi %35.09, 3 RACING RAPTURE K TJK %7.8 / ebayi %7.79, 6 MONUMENTAL KG DB SK TJK %3.56 / ebayi %3.54, 7 VAYNAKH SK TJK %23.41 / ebayi %23.36
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 18:05, ebayi 18:05): 1 ALTIN ESMER DB SK TJK %2.27 / ebayi %2.3, 2 HASGÖKÇE KG SK TJK %21.78 / ebayi %21.76, 3 LATİFE SULTAN K TJK %9.72 / ebayi %9.7, 4 ÖKE HATUN KG DB SK TJK %21.47 / ebayi %21.46, 6 DENİZOVA KG K DB TJK %1.77 / ebayi %1.79, 7 GÖKÇEPINAR DB SK TJK %0.71 / ebayi %0.72, 8 KALEMLİ ŞAHI KG K TJK %1.29 / ebayi %1.31, 9 ÖZASYALI KG DB SK TJK %7.61 / ebayi %7.63, 10 TATLI TEBESSÜM SK TJK %18.14 / ebayi %18.11, 11 SHINDINDINE KG K TJK %10.62 / ebayi %10.59, 12 VARDAKOSTA KG SK TJK %1.74 / ebayi %1.75
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 18:30, ebayi 18:30): 1 SÜTLİMAN KG K DB TJK %18.77 / ebayi %18.95, 2 KOPUK UÇURTMA KG DB SK TJK %12.38 / ebayi %12.51, 3 Bİ ANKA KG K DB TJK %6.25 / ebayi %6.48, 4 YILDIZ SOY KG DB SK TJK %14.92 / ebayi %15.09, 6 KIZIM MERYEM KG DB SK TJK %5.47 / ebayi %5.56, 7 YILDIZ SULTAN KG DB SK TJK %1.51 / ebayi %1.52, 8 TAM YOL KG DB SK TJK %1.98 / ebayi %1.99, 10 FIGHT FOR ME KG DB TJK %9.15 / ebayi %9.37
+- İzmir 3. koşu (1. altılı; TJK görüntüsü 19:03, ebayi 19:03): 1 VARLIK EFESİ KG DB SK TJK %15.79 / ebayi %15.77, 2 ALTINTEPE KG K DB TJK %24.96 / ebayi %24.89, 4 SAĞLAMCAN KG DB SK TJK %10.78 / ebayi %10.8, 5 ŞİMŞEKKIRAN DB SKG SK TJK %1.89 / ebayi %1.9, 6 CABBAR EFE KG SK GKR TJK %14.33 / ebayi %14.36, 7 DEMON HUNTER KG DB SK TJK %3.94 / ebayi %3.91, 8 KAPTANPAŞALI KG DB TJK %2.9 / ebayi %2.89, 9 KOĞ TEPESİ KG SK TJK %7.59 / ebayi %7.61, 10 ŞAHLANTAY KG DB SK TJK %12.39 / ebayi %12.43
