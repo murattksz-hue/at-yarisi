@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py', 'scripts/video_iz.py', 'scripts/video_kontrol.py']
+    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py', 'scripts/video_iz.py', 'scripts/video_kontrol.py','scripts/video_mobil.py']
 permissions:
   contents: write
   actions: write
@@ -61,6 +61,7 @@ jobs:
             timeout 35m python -u scripts/video_analiz.py || rc=$?
             python scripts/video_profil.py
             python scripts/video22.py
+            python scripts/video_mobil.py
             save_batch
             if [[ ! -f .video-devam ]]; then exit "$rc"; fi
             if (( SECONDS >= 4200 )); then break; fi
