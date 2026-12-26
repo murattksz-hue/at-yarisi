@@ -13,12 +13,25 @@ COLORS=np.array([[214,10,45],[10,14,182],[237,138,37],[46,169,62],[5,6,9],
 
 
 def decode(path,nums):
- cmd=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1','-skip_frame','noref']
+ cmd=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
  if str(path).startswith('https:'):
   cmd+=['-protocol_whitelist','https,tls,tcp','-tls_verify','1','-rw_timeout','20000000','-f','mov']
- cmd+=['-i',str(path),'-t','300','-an','-vf','fps=1,scale=864:486','-pix_fmt','rgb24','-f','rawvideo','-']
- images=np.frombuffer(sp.check_output(cmd,timeout=180),np.uint8).reshape(-1,486,864,3)
- a=images[:,374:414]
+ cmd+=['-i',str(path),'-t','300','-an','-vf','fps=12,scale=864:486','-pix_fmt','rgb24','-f','rawvideo','-']
+ from video_iz import Tracker
+ tr=Tracker()
+ images=[]
+ with sp.Popen(cmd,stdout=sp.PIPE) as proc:
+  try:
+   for i in range(3600):
+    buf=proc.stdout.read(486*864*3)
+    if not buf:break
+    frame=np.frombuffer(buf,np.uint8).reshape(486,864,3)
+    tr.step(i,frame[:374])
+    if i%12==6:images.append(frame[374:414].copy())
+   if proc.wait(timeout=30):raise ValueError('video decode')
+  finally:
+   if proc.poll() is None:proc.kill()
+ a=np.asarray(images)
  if len(a)<15:raise ValueError('short')
  tiles=np.stack([a[:,8:31,x-19:x+19] for x in range(240,790,56)],axis=1)
  rgb=np.median(tiles[:,:,::2,::2],axis=(2,3))
@@ -34,10 +47,10 @@ def decode(path,nums):
  for t,line in frames.items():
   keep={n:p for n,p in line.items() if any(n in frames.get(t+j,{}) for j in (-1,1))}
   if len(keep)>=2:clean[t]=keep
- return len(a),clean,images
+ return len(a),clean,tr
 def measure(r,path):
  runners=[a for a in r['atlar'] if not a.get('KOSMAZ')]
- seconds,frames,images=decode(path,{int(a['NO']) for a in runners})
+ seconds,frames,tracker=decode(path,{int(a['NO']) for a in runners})
  lo=min(frames,default=0);hi=max(frames,default=-1)
  records=[]
  for a in runners:
@@ -56,27 +69,9 @@ def measure(r,path):
    elif gain!=None and gain>=3:tag='Geç atak adayı'
    elif early and early<=3:tag='Takipçi adayı'
   records.append([a['KOD'],a['AD'],n,a.get('SONUC'),a.get('AGF1'),a.get('GANYAN'),tag,early,before,late,gain,len(trace),trace])
- return images,frames,records
-def visual(images):
-    import torch
-    from torchvision.models.detection import ssdlite320_mobilenet_v3_large, SSDLite320_MobileNet_V3_Large_Weights
-    if not hasattr(visual,'model'):
-        torch.set_num_threads(2)
-        weights=SSDLite320_MobileNet_V3_Large_Weights.DEFAULT
-        visual.horse=weights.meta['categories'].index('horse')
-        visual.model=ssdlite320_mobilenet_v3_large(weights=weights).eval()
-    boxes={}
-    with torch.inference_mode():
-        for t in range(0,len(images),3):
-            x=torch.tensor(images[t,:374]).permute(2,0,1).float()/255
-            y=visual.model([x])[0]
-            boxes[t]=[[*b.round().int().tolist(),round(float(s),2)]
-                      for b,s,c in zip(y['boxes'],y['scores'],y['labels'])
-                      if int(c)==visual.horse and float(s)>=.55]
-    return boxes
-
+ return tracker,frames,records
 def analyse(r,url):
-    images,frames,records=measure(r,url)
+    tracker,frames,records=measure(r,url)
     horses=[]
     for b in records:
         a=next(h for h in r['atlar'] if int(h['NO'])==b[2])
@@ -85,8 +80,8 @@ def analyse(r,url):
                    saniye_sira=b[-1],gec_lider=bool(b[8]>1 and b[9]==1) if b[8] and b[9] and b[6]!='Yetersiz' else None)
         horses.append(row)
     return dict(surum=2,tam_analiz=False,pist=r.get('PISTADI_TR'),mesafe=r['MESAFE'],grup=r.get('GRUP_TR'),
-                okunan_saniye=len(frames),video_saniye=len(images),atlar=horses,
-                goruntu_at_kutulari=visual(images))
+                okunan_saniye=len(frames),video_saniye=len(tracker.boxes),atlar=horses,
+                goruntu_at_kutulari=tracker.boxes,hareket=tracker.finish(),iz_surum=1)
 
 def fetch(day,path):
     req=urllib.request.Request(f'https://ebayi.org/s/d/sonuclar/{day}/{path}',headers={'User-Agent':'Mozilla/5.0'})
@@ -156,11 +151,11 @@ def main():
                     break
                 else:
                     errors+=1
-                if done>=24:
+                if done>=8:
                     break
-            if done>=24:
+            if done>=8:
                 break
-        if done>=24:
+        if done>=8:
             failed[day]=(today-dt.timedelta(days=1)).isoformat()
             break
         if errors==previous_errors:

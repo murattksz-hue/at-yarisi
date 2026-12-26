@@ -86,7 +86,13 @@ def build(out,records,root=Path('veri')):
             for a in r['atlar']:
                 code=str(a.get('KOD'));row=rows.get((key,code))
                 if row:horses[code]=metrics(row,a,work.get(city,{}).get(row['at'],{}),model,date)
-            data[key]=dict(atlar=horses,inceleme=inspect_frames(r.get('goruntu_at_kutulari',{})))
+            info=inspect_frames(r.get('goruntu_at_kutulari',{}))
+            if r.get('iz_surum'):
+                h=r['hareket']
+                info.update(anonim_iz=len(h['izler']),kamera_eslesme=h['kamera_eslesme'],kare=h['kare'],
+                            konum_ornek=len(h.get('cizgiye_gore_piksel',[])),surekli_ortusme=h.get('surekli_ortusme',[]),cizgi_aday_sayisi=len(h['cizgi_adaylari']),ortusme_ornekleri=len(h['ortusme']),
+                            ritim_aday_hz=h['ritim_aday_hz'],kaynak=key+'.json')
+            data[key]=dict(atlar=horses,inceleme=info)
         result=dict(tam_analiz=False,aciklama='Yalnız kısmi göstergeler. Eksik numara veri yok. 6 ve 19 için anonim inceleme kareleri temas veya adım kanıtı değildir. 4 için viraj işareti yok.',gruplar={i:[s.split(':')[0],l] for i,(s,l) in enumerate(zip(fields,limits),1)},kosular=data)
         (dest/f'{day}.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
 if __name__=='__main__':

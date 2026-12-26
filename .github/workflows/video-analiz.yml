@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py']
+    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py', 'scripts/video_iz.py']
 permissions:
   contents: write
   actions: write
@@ -31,7 +31,10 @@ jobs:
           python-version: '3.12'
       - run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==2.2.6 opencv-python-headless==4.11.0.86
+          curl --retry 3 -fsSL https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx -o yolox_nano.onnx
+          echo "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d  yolox_nano.onnx" | sha256sum -c -
+          PYTHONPATH=scripts python -c 'from video_iz import model; model()' 
       - id: batches
         env:
           GH_TOKEN: ${{ github.token }}
