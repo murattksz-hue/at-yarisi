@@ -23,6 +23,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 7 | 16:01 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 3→3 | 3→3 |
 | Adana | 8 | 16:30 | 2. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
 | İstanbul | 1 | 16:16 | 1. | 4 | 4 | ✓ | ✓ | 0.18 | 4→4 | 4→4 |
+| İstanbul | 2 | 16:46 | 1. | 1 | 1 | ✓ | ✓ | 0.37 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
@@ -32,3 +33,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 4. koşu (2. altılı; TJK görüntüsü 14:32, ebayi 14:32): 1 RÜZGAR UĞUR DB SK TJK %6.39 / ebayi %6.42, 2 BABA RACİ DB SKG SK TJK %18.86 / ebayi %18.88, 3 LAST SYMPHONY KG SK TJK %4.6 / ebayi %4.63, 4 MY INVENTION KG DB SK TJK %16.52 / ebayi %16.5, 6 BON CHEVAL K DB TJK %13.07 / ebayi %13.05, 7 ŞEV DB SK TJK %1.05 / ebayi %1.03, 8 THE AUREL SK TJK %8.99 / ebayi %9.04, 9 ROCKIN TIZWAY KG K DB TJK %2.65 / ebayi %2.62, 10 MY LOVE GÖKSU KG SK TJK %1.51 / ebayi %1.48, 11 ELEGİE DB SKG SK TJK %0.77 / ebayi %0.76
 - Adana 6. koşu (2. altılı; TJK görüntüsü 15:28, ebayi 15:30): 1 RATTLESNAKE DB SK TJK %65.81 / ebayi %65.49, 2 ANATOLIAN HERO K DB TJK %7.88 / ebayi %8.03, 3 BABA OCAĞI KG K DB TJK %15.48 / ebayi %15.68, 5 MY LITTLE BOY SK TJK %0.34 / ebayi %0.38, 6 RED VICTORY KG K TJK %1.46 / ebayi %1.4, 7 YURIBOYKA KG K TJK %4.01 / ebayi %4.0
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 16:16, ebayi 16:16): 1 BAY CAVALLO DB SKG SK TJK %23.95 / ebayi %23.83, 2 HOLA Y CHAO KG K DB TJK %25.58 / ebayi %25.59, 3 LADY BEGÜM DB SK TJK %7.49 / ebayi %7.59, 4 SHINING LIFE KG DB SK TJK %30.28 / ebayi %30.1, 6 BABA ZÜLKÜF KG K DB TJK %0.84 / ebayi %0.9, 7 RUN LOLA RUN SK TJK %7.86 / ebayi %7.93, 8 NO MORE SORROW KG DB SK TJK %3.01 / ebayi %3.06
+- İstanbul 2. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 1 IMAGINE OF YAZ SK TJK %35.23 / ebayi %34.86, 2 ZEY ZEY K DB TJK %9.25 / ebayi %9.34, 3 ALAMARE TJK %1.15 / ebayi %1.25, 4 BETA FORCE KG K TJK %2.25 / ebayi %2.33, 6 DREAM WAVE DB SKG SK TJK %4.37 / ebayi %4.34, 7 GRAVITAS KG TJK %10.24 / ebayi %10.18, 8 MISS MELİZ K TJK %0.85 / ebayi %0.95, 9 OHANA KG SK TJK %0.95 / ebayi %1.03, 10 PERSEVERANT WINNER KG K TJK %0.91 / ebayi %1.02, 11 TONCHI DB SK TJK %2.35 / ebayi %2.43, 12 ZERYA DB SK TJK %28.17 / ebayi %27.99
