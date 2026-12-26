@@ -103,9 +103,15 @@ def main():
     archive=dt.date.fromisoformat(cursor.read_text().strip()) if cursor.exists() else today-dt.timedelta(days=4)
     dates=[today-dt.timedelta(days=i) for i in range(1,4)]
     dates.extend(archive-dt.timedelta(days=i) for i in range(5))
+    retry=out/'eksik_gunler.json'
+    failed=json.loads(retry.read_text()) if retry.exists() else {}
+    due=sorted(d for d,t in failed.items() if t<today.isoformat())
+    dates=list(dict.fromkeys(dates[:3]+[dt.date.fromisoformat(d) for d in due[:2]]+dates[3:]))
     for current in dates:
+        previous_errors=errors
         if current<dt.date(2021,1,1):break
         day=current.strftime('%Y%m%d')
+        failed[day]=today.isoformat()
         try:
             cities=fetch(day,'yarislar.json')
         except Exception as exc:
@@ -152,9 +158,15 @@ def main():
                 break
         if errors>=5 or done>=24:
             break
-        if current<=archive and not errors:
-            cursor.write_text((current-dt.timedelta(days=1)).isoformat())
+        if errors==previous_errors:
+            failed.pop(day,None)
+        if current==archive:
+            archive=current-dt.timedelta(days=1)
+            cursor.write_text(archive.isoformat())
+    retry.write_text(json.dumps(failed,sort_keys=True))
     print('Yeni kayıt',done,'Eksik',errors)
+    if done and errors<5 and archive>=dt.date(2021,1,1):
+        Path('.video-devam').touch()
     if errors:
         raise SystemExit(1)
 
