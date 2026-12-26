@@ -30,6 +30,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 4 | 18:04 | 2. | 4 | 4 | ✓ | ✓ | 0.03 | 2→4 | 2→4 |
 | İstanbul | 5 | 18:30 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 2→4 | 2→4 |
 | İstanbul | 5 | 18:30 | 2. | 4 | 4 | ✓ | ✓ | 0.12 | 4→4 | 4→4 |
+| İstanbul | 6 | 19:02 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
+| İstanbul | 6 | 19:02 | 2. | 1 | 1 | ✓ | ✓ | 0.07 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
@@ -42,3 +44,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 16:45, ebayi 16:45): 1 IMAGINE OF YAZ SK TJK %35.23 / ebayi %34.86, 2 ZEY ZEY K DB TJK %9.25 / ebayi %9.34, 3 ALAMARE TJK %1.15 / ebayi %1.25, 4 BETA FORCE KG K TJK %2.25 / ebayi %2.33, 6 DREAM WAVE DB SKG SK TJK %4.37 / ebayi %4.34, 7 GRAVITAS KG TJK %10.24 / ebayi %10.18, 8 MISS MELİZ K TJK %0.85 / ebayi %0.95, 9 OHANA KG SK TJK %0.95 / ebayi %1.03, 10 PERSEVERANT WINNER KG K TJK %0.91 / ebayi %1.02, 11 TONCHI DB SK TJK %2.35 / ebayi %2.43, 12 ZERYA DB SK TJK %28.17 / ebayi %27.99
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 18:04, ebayi 18:04): 1 KIMDRAKA SK TJK %9.15 / ebayi %9.14, 2 LITTLE FLORENTINA KG SK TJK %17.95 / ebayi %17.94, 3 ARABELLA KG K TJK %10.77 / ebayi %10.79, 4 BONANOVA KG K TJK %20.59 / ebayi %20.61, 5 BRISE DOR KG TJK %3.04 / ebayi %3.03, 6 CRESCENT RAIDERS DB SK TJK %1.11 / ebayi %1.1, 7 MARINA K DB TJK %0.92 / ebayi %0.91, 8 MONTEVERA SK TJK %18.3 / ebayi %18.33, 9 QUEEN KANIKEY KG DB SK TJK %1.86 / ebayi %1.85, 12 SUNDAY BREAKFAST KG DB SK TJK %2.08 / ebayi %2.07
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 18:28, ebayi 18:30): 1 O BİR ÇELİK KG K TJK %6.38 / ebayi %6.41, 2 KONAKLI KG SK TJK %26.18 / ebayi %26.29, 3 BAKA BABA KG DB SK TJK %5.43 / ebayi %5.37, 4 EFLAH KG DB TJK %37.95 / ebayi %37.83, 5 SANCAR KG DB SK TJK %2.47 / ebayi %2.41, 6 ALMUTANABİY KG TJK %7.05 / ebayi %7.11, 9 ORMANCIBEY KG DB SK TJK %8.0 / ebayi %8.09, 10 TORHAN TAY KG K GKR TJK %3.02 / ebayi %2.98
+- İstanbul 6. koşu (2. altılı; TJK görüntüsü 19:02, ebayi 19:02): 1 GIANT WAVE SK TJK %64.61 / ebayi %64.54, 3 KARTAL DB SK TJK %4.94 / ebayi %4.95, 4 MISTER EZEL SK ÖG TJK %8.63 / ebayi %8.67, 6 ÜMİTBEY KG K TJK %6.08 / ebayi %6.09
