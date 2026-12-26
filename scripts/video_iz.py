@@ -128,7 +128,7 @@ class Tracker:
                 window=log[k:k+36]
                 f=rhythm([r[6] for r in window])
                 if f and min(r[4]-r[2] for r in window)>=36 and not any(j in e[1:3] and window[0][0]<=e[0]<=window[-1][0] for e in self.events):
-                    rh.append([j,window[0][0],f])
+                    rh.append([j,window[0][0],f,[round(r[6],7) for r in window]])
         for t,j,k,o in self.events:
             if j in tracks and k in tracks:events.append([t,j,k,o])
         return dict(**geometry(tracks,self.lines,events),kare=self.total,kamera_eslesme=self.good,kamera=self.motion,izler=tracks,

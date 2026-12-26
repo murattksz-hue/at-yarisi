@@ -1,4 +1,5 @@
 """Koşu sonrası inceleme. Boş değer ölçülemedi demektir. Onay üretmez."""
+from video_kontrol import audit,before
 import csv,json,datetime as dt
 from pathlib import Path
 from itertools import combinations,groupby
@@ -78,7 +79,7 @@ def build(out,records,root=Path('veri')):
             _,city,n=key.split('_')
             b=next((v for k,v in bets.items() if norm(k)==city+'|'+n),{})
             model={}
-            if str(b.get('olusturma_tr','')).startswith(str(date)+'T') and b['olusturma_tr'][11:16]<str(b.get('saat') or ''):
+            if before(b,date):
                 for h in b.get('atlar',[]):
                     p=number(h.get('p_birlesik10'))
                     if p is not None and 0<=p<=1:model[h.get('ad')]=p
@@ -91,9 +92,9 @@ def build(out,records,root=Path('veri')):
                 h=r['hareket']
                 info.update(anonim_iz=len(h['izler']),kamera_eslesme=h['kamera_eslesme'],kare=h['kare'],
                             konum_ornek=len(h.get('cizgiye_gore_piksel',[])),surekli_ortusme=h.get('surekli_ortusme',[]),cizgi_aday_sayisi=len(h['cizgi_adaylari']),ortusme_ornekleri=len(h['ortusme']),
-                            ritim_aday_hz=h['ritim_aday_hz'],kaynak=key+'.json')
-            data[key]=dict(atlar=horses,inceleme=info)
-        result=dict(tam_analiz=False,aciklama='Yalnız kısmi göstergeler. Eksik numara veri yok. 6 ve 19 için anonim inceleme kareleri temas veya adım kanıtı değildir. 4 için viraj işareti yok.',gruplar={i:[s.split(':')[0],l] for i,(s,l) in enumerate(zip(fields,limits),1)},kosular=data)
+                            ritim_aday_hz=[z[:3] for z in h['ritim_aday_hz']],kaynak=key+'.json')
+            data[key]=dict(atlar=horses,inceleme=info,kontrol=audit(r,horses))
+        result=dict(tam_analiz=False,aciklama='gecen dizisi 1–22 sırasıyla kısmi kontrolden geçen at sayısıdır. aday anonim görüntü örneklerini sayar. Tam doğrulama için ayrı inceleme gerekir. Eksik numara veri yok. 6 ve 19 için anonim inceleme kareleri temas veya adım kanıtı değildir. 4 için viraj işareti yok.',gruplar={i:[s.split(':')[0],l] for i,(s,l) in enumerate(zip(fields,limits),1)},kosular=data)
         (dest/f'{day}.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
 if __name__=='__main__':
     out=Path('veri/video_analiz')
