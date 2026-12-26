@@ -111,11 +111,15 @@ def main():
         previous_errors=errors
         if current<dt.date(2021,1,1):break
         day=current.strftime('%Y%m%d')
+        if current!=archive and failed.get(day)==today.isoformat():continue
         failed[day]=today.isoformat()
         try:
             cities=fetch(day,'yarislar.json')
         except Exception as exc:
             print(day,type(exc).__name__)
+            if current==archive:
+                archive-=dt.timedelta(days=1)
+                cursor.write_text(archive.isoformat())
             errors+=1
             continue
         for city in cities:
@@ -152,11 +156,12 @@ def main():
                     break
                 else:
                     errors+=1
-                if errors>=5 or done>=24:
+                if done>=24:
                     break
-            if errors>=5 or done>=24:
+            if done>=24:
                 break
-        if errors>=5 or done>=24:
+        if done>=24:
+            failed[day]=(today-dt.timedelta(days=1)).isoformat()
             break
         if errors==previous_errors:
             failed.pop(day,None)
@@ -165,9 +170,9 @@ def main():
             cursor.write_text(archive.isoformat())
     retry.write_text(json.dumps(failed,sort_keys=True))
     print('Yeni kayıt',done,'Eksik',errors)
-    if done and errors<5 and archive>=dt.date(2021,1,1):
+    if done and archive>=dt.date(2021,1,1):
         Path('.video-devam').touch()
-    if errors:
+    if errors and not done:
         raise SystemExit(1)
 
 if __name__=='__main__':

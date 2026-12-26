@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py']
+    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py']
 permissions:
   contents: write
   actions: write
@@ -19,9 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: |
             scripts
             veri/video_analiz
+            veri/galop
+            veri/tahminler_10dk
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +56,7 @@ jobs:
             rc=0
             timeout 35m python -u scripts/video_analiz.py || rc=$?
             python scripts/video_profil.py
+            python scripts/video22.py
             save_batch
             if [[ ! -f .video-devam ]]; then exit "$rc"; fi
             if (( SECONDS >= 4200 )); then break; fi
