@@ -1,10 +1,10 @@
 name: Yarış video analizi
 on:
   schedule:
-    - cron: '17 0,8,16 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py']
+    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py']
 permissions:
   contents: write
 concurrency:
@@ -31,11 +31,13 @@ jobs:
       - id: scan
         run: python -u scripts/video_analiz.py
       - if: always() && steps.scan.outcome != 'skipped'
+        run: python scripts/video_profil.py
+      - if: always() && steps.scan.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -d veri/video_analiz || exit 0
-          git add -f -- veri/video_analiz/
+          find veri/video_analiz -type f \( -name '*.json' -o -name 'profil.csv' -o -name 'geri_tarama.txt' \) -print0 | xargs -0 -r git add -f --
           git diff --cached --quiet && exit 0
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

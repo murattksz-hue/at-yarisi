@@ -80,11 +80,11 @@ def analyse(r,url):
     horses=[]
     for b in records:
         a=next(h for h in r['atlar'] if int(h['NO'])==b[2])
-        row={k:a.get(k) for k in ['AD','KOD','NO','START','JOKEYADI','SONUC','GECCIKIS_BOY','DERECE','FARK']}
+        row={k:a.get(k) for k in ['AD','KOD','NO','START','JOKEYADI','SONUC','GECCIKIS_BOY','DERECE','FARK','AGF1','KILO','TAKI','KGS','EKURI','BABAKODU','ANTRENORADI']}
         row.update(stil=b[6],erken=b[7],son_oncesi=b[8],son=b[9],sira_kazanci=b[10],
                    saniye_sira=b[-1],gec_lider=bool(b[8]>1 and b[9]==1) if b[8] and b[9] and b[6]!='Yetersiz' else None)
         horses.append(row)
-    return dict(tam_analiz=False,pist=r.get('PISTADI_TR'),mesafe=r['MESAFE'],grup=r.get('GRUP_TR'),
+    return dict(surum=2,tam_analiz=False,pist=r.get('PISTADI_TR'),mesafe=r['MESAFE'],grup=r.get('GRUP_TR'),
                 okunan_saniye=len(frames),video_saniye=len(images),atlar=horses,
                 goruntu_at_kutulari=visual(images))
 
@@ -99,8 +99,13 @@ def main():
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     errors=0
     done=0
-    for offset in range(1,4):
-        day=(today-dt.timedelta(days=offset)).strftime('%Y%m%d')
+    cursor=out/'geri_tarama.txt'
+    archive=dt.date.fromisoformat(cursor.read_text().strip()) if cursor.exists() else today-dt.timedelta(days=4)
+    dates=[today-dt.timedelta(days=i) for i in range(1,4)]
+    dates.extend(archive-dt.timedelta(days=i) for i in range(5))
+    for current in dates:
+        if current<dt.date(2021,1,1):break
+        day=current.strftime('%Y%m%d')
         try:
             cities=fetch(day,'yarislar.json')
         except Exception as exc:
@@ -119,7 +124,7 @@ def main():
                 continue
             for r in races:
                 target=out/f"{day}_{h}_{int(r['NO'])}.json"
-                if target.exists() or not any(str(a.get('SONUC'))=='1' for a in r['atlar']):
+                if (target.exists() and json.loads(target.read_text()).get('surum')==2) or not any(str(a.get('SONUC'))=='1' for a in r['atlar']):
                     continue
                 for field in ['VIDEO','emiVideoUrl']:
                     url=(r.get(field) or '').replace('http:','https:')
@@ -130,7 +135,12 @@ def main():
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
                         continue
-                    target.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False))
+                    tmp=target.with_suffix('.tmp')
+                    tmp.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False))
+                    check=json.loads(tmp.read_text())
+                    assert len(check['atlar'])==len([a for a in r['atlar'] if not a.get('KOSMAZ')])
+                    assert not check['tam_analiz'] and check['video_saniye']>0
+                    tmp.replace(target)
                     print(target.name,data['okunan_saniye'],flush=True)
                     done+=1
                     break
@@ -142,6 +152,8 @@ def main():
                 break
         if errors>=5 or done>=24:
             break
+        if current<=archive and not errors:
+            cursor.write_text((current-dt.timedelta(days=1)).isoformat())
     print('Yeni kayıt',done,'Eksik',errors)
     if errors:
         raise SystemExit(1)
