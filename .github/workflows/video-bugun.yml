@@ -1,10 +1,8 @@
 name: Güncel koşu videoları
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 7-20 * * *'
+    - cron: '17 20 * * *'
   workflow_dispatch:
-  push:
-    paths: ['scripts/video_bugun.py', '.github/workflows/video-bugun.yml']
 permissions:
   contents: read
 concurrency:
