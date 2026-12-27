@@ -1,4 +1,4 @@
-"""Her koşunun KAZANANINI her yönden kaydeder; sürpriz (kesin ganyan ≥10) olanları ayrıca işaretler. Sonra sürprizler favori kazananlarla kıyaslanır.
+"""Her koşunun KAZANANINI her yönden kaydeder; sürpriz (kesin ganyan ≥10 veya son AGF <%10) olanları ayrıca işaretler. Sonra sürprizler favori kazananlarla kıyaslanır.
 Kullanım: kazanan_profil.py YYYY-AA-GG Hipodrom KosuNo      → veri/kazanan_profil.csv'ye satır (tekrar yazmaz)
           kazanan_profil.py ozet                           → sürpriz vs diğer kazananlar karşılaştırması
 Kaynaklar (hepsi gerçek): ebayi sonuç JSON (KGS, HP, start, jokey, son 6, ganyan), veri/para_takip.csv (AGF sabah/son, ganyan −60/−30/son, 💰/🤫),
@@ -9,6 +9,10 @@ EBK={'Adana':'ADANA','İzmir':'IZMIR','İstanbul':'ISTANBUL','Bursa':'BURSA','An
 def f(v):
     try: return float(str(v).replace(',','.'))
     except Exception: return None
+def surpriz_mi(kesin, agf_son):
+    oran, pay = f(kesin), f(agf_son)
+    return int((oran is not None and oran >= 10) or (pay is not None and 0 < pay < 10))
+
 def sira(d,k):  # büyükten küçüğe sıra
     # eşitlikte sıra YOK: sonuç JSON'u bitiş sırasında olduğundan sıralı sort bağı kazananı öne alıyordu (26.11 düzeltme)
     return 1+sum(1 for x in d if (d[x] or 0)>(d.get(k) or 0)) if k in d else ''
@@ -19,7 +23,7 @@ def profil(T,H,NO):
     if not A: return None
     w=next(a for a in A if a['SONUC']=='1'); G={a['NO']:f(a['GANYAN']) for a in A}; HP={a['NO']:f(a.get('HANDIKAP')) for a in A}
     r=dict(tarih=T,hip=H,kosu=NO,tur=k.get('CINSDETAY_TR'),mesafe=k.get('MESAFE'),pist=k.get('PISTADI_TR'),kosan=len(A),no=w['NO'],at=w['AD'],
-           kesin=G[w['NO']],surpriz=int((G[w['NO']] or 0)>=10),ganyan_sira=sorted(G,key=lambda x:G[x] or 999).index(w['NO'])+1,
+           kesin=G[w['NO']],ganyan_sira=sorted(G,key=lambda x:G[x] or 999).index(w['NO'])+1,
            hp=HP[w['NO']],hp_sira=sira(HP,w['NO']),kgs=w.get('KGS'),start=w.get('START'),jokey=w.get('JOKEYADI'),kilo=w.get('KILO'),son6=w.get('SON6'),yas=w.get('YAS'))
     # model sırası (sabah dondurulmuş)
     for m,suf in (('agfli',''),('agfsiz','_agfsiz')):
@@ -83,6 +87,9 @@ def profil(T,H,NO):
     if os.path.exists(pt):
         x=next((x for x in csv.DictReader(open(pt,encoding='utf-8')) if x['tarih']==T and x['hip']==H and x['kosu']==NO and x['at']==w['AD']),None)
         if x: r['sinyal']=x.get('sinyal','')
+    if not r.get('agf_son'):
+        r['agf_son'] = f(w.get('AGF1')) or f(w.get('AGF2'))
+    r['surpriz'] = surpriz_mi(r['kesin'], r.get('agf_son'))
     return r
 ALAN=['tarih','hip','kosu','tur','mesafe','pist','kosan','no','at','kesin','surpriz','ganyan_sira','model_agfli_sira','model_agfli_p','model_agfsiz_sira','model_agfsiz_p','aday_sayisi',
       'agf_sabah','agf_sabah_sira','agf_son','agf_son_sira','agf_fark','agf_artis_sira','g60','g30','g_son','para','sessiz','hp','hp_sira','kgs','start','jokey','kilo','yas','son6',
@@ -94,7 +101,7 @@ if sys.argv[1]=='ozet':
         v=[f(x[a]) for x in L if f(x.get(a)) is not None]; return f"{sum(v)/len(v):.2f} (n={len(v)})" if v else '-'
     def oran(L,a,kosul):
         v=[x for x in L if x.get(a) not in ('',None)]; return f"%{100*sum(kosul(x[a]) for x in v)/len(v):.0f} ({sum(kosul(x[a]) for x in v)}/{len(v)})" if v else '-'
-    for ad,L in (('SÜRPRİZ (gny≥10)',[x for x in R if x['surpriz']=='1']),('diğer kazananlar',[x for x in R if x['surpriz']=='0'])):
+    for ad,L in (('SÜRPRİZ (ganyan ≥10 veya son AGF <%10)',[x for x in R if x['surpriz']=='1']),('diğer kazananlar',[x for x in R if x['surpriz']=='0'])):
         print(f"== {ad}: {len(L)} koşu")
         for a in ('kesin','model_agfli_sira','model_agfsiz_sira','agf_sabah_sira','agf_son_sira','agf_fark','agf_artis_sira','hp_sira','kgs','onceki_sira'): print(f"   ort {a:18} {ort(L,a)}")
         print(f"   💰 para girişi {oran(L,'para',lambda v:v=='1')} | 🤫 sessiz AGF {oran(L,'sessiz',lambda v:v=='1')} | AGF düştü {oran(L,'agf_fark',lambda v:f(v)<-1)} | AGF arttı {oran(L,'agf_fark',lambda v:f(v)>1)}")
@@ -105,6 +112,7 @@ if sys.argv[1]=='guncelle':
     R=list(csv.DictReader(open(OUT,encoding='utf-8'))) if os.path.exists(OUT) else []
     G=set(sys.argv[2:]); yeni=[]
     for x in R:
+        x['surpriz'] = surpriz_mi(x.get('kesin'), x.get('agf_son'))
         if x['tarih'] in G:
             try:
                 y=profil(x['tarih'],x['hip'],x['kosu']); yeni.append(y or x)
