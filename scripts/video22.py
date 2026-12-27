@@ -67,6 +67,8 @@ def metrics(row,a,work,model,date):
         g[22].update(p=p,hata_kare=round((int(pos==1)-p)**2,6),sira=1+sum(q>p for q in model.values()))
     return {i:x for i,x in g.items() if x}
 def build(out,records,root=Path('veri')):
+    from video_tempo import History
+    history=History()
     dest=out/'analiz22';dest.mkdir(exist_ok=True)
     with (out/'profil.csv').open(encoding='utf-8-sig') as f:
         rows={(r['kosu'],r['kod']):r for r in csv.DictReader(f,delimiter=';')}
@@ -90,10 +92,13 @@ def build(out,records,root=Path('veri')):
             info=inspect_frames(r.get('goruntu_at_kutulari',{}))
             if r.get('iz_surum'):
                 h=r['hareket']
+                if "adaylar" in h:info["gorsel"]=h["adaylar"]
                 info.update(anonim_iz=len(h['izler']),kamera_eslesme=h['kamera_eslesme'],kare=h['kare'],
                             konum_ornek=len(h.get('cizgiye_gore_piksel',[])),surekli_ortusme=h.get('surekli_ortusme',[]),cizgi_aday_sayisi=len(h['cizgi_adaylari']),ortusme_ornekleri=len(h['ortusme']),
                             ritim_aday_hz=[z[:3] for z in h['ritim_aday_hz']],kaynak=key+'.json')
             data[key]=dict(atlar=horses,inceleme=info,kontrol=audit(r,horses))
+            c=r.get("resmi") or read(out/"tempo"/f"{day}_{city}.json").get(n,{})
+            data[key]["tempo"]=history.add(key,r,c)
         result=dict(tam_analiz=False,aciklama='gecen dizisi 1–22 sırasıyla kısmi kontrolden geçen at sayısıdır. aday anonim görüntü örneklerini sayar. Tam doğrulama için ayrı inceleme gerekir. Eksik numara veri yok. 6 ve 19 için anonim inceleme kareleri temas veya adım kanıtı değildir. 4 için viraj işareti yok.',gruplar={i:[s.split(':')[0],l] for i,(s,l) in enumerate(zip(fields,limits),1)},kosular=data)
         (dest/f'{day}.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
 if __name__=='__main__':

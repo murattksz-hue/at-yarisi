@@ -1,4 +1,5 @@
 '''TJK video akışından gözlem. Ham medya yazılmaz, silinmez.'''
+from video_tempo import context
 import datetime as dt
 import json
 from pathlib import Path
@@ -79,9 +80,12 @@ def analyse(r,url):
         row.update(stil=b[6],erken=b[7],son_oncesi=b[8],son=b[9],sira_kazanci=b[10],
                    saniye_sira=b[-1],gec_lider=bool(b[8]>1 and b[9]==1) if b[8] and b[9] and b[6]!='Yetersiz' else None)
         horses.append(row)
+    from video_gorsel import inspect
+    motion=tracker.finish()
+    motion["adaylar"]=inspect(tracker,motion,r)
     return dict(surum=2,tam_analiz=False,pist=r.get('PISTADI_TR'),mesafe=r['MESAFE'],grup=r.get('GRUP_TR'),
                 okunan_saniye=len(frames),video_saniye=len(tracker.boxes),atlar=horses,
-                goruntu_at_kutulari=tracker.boxes,hareket=tracker.finish(),iz_surum=1)
+                goruntu_at_kutulari=tracker.boxes,hareket=motion,iz_surum=1)
 
 def fetch(day,path):
     req=urllib.request.Request(f'https://ebayi.org/s/d/sonuclar/{day}/{path}',headers={'User-Agent':'Mozilla/5.0'})
@@ -122,7 +126,7 @@ def main():
             if h not in 'ADANA ANKARA ANTALYA BURSA DIYARBAKIR ELAZIG ISTANBUL IZMIR KOCAELI SANLIURFA'.split():
                 continue
             try:
-                races=fetch(day,'full/'+h+'.json')['kosular']
+                payload=fetch(day,'full/'+h+'.json');races=payload['kosular']
             except Exception as exc:
                 print(day,h,type(exc).__name__)
                 errors+=1
@@ -137,6 +141,7 @@ def main():
                         continue
                     try:
                         data=analyse(r,url)
+                        data['resmi']=context(r,payload.get('hava'))
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
                         continue

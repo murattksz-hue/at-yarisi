@@ -72,6 +72,7 @@ def rhythm(seq):
 class Tracker:
     def __init__(self):
         self.ids=0;self.active={};self.last=None;self.logs=defaultdict(list)
+        self.colors=defaultdict(list);self.legs=defaultdict(list)
         self.boxes={};self.events=[];self.lines=[];self.good=0;self.total=0;self.motion=[]
     def step(self,i,img):
         gray=cv.cvtColor(img,cv.COLOR_RGB2GRAY)
@@ -113,6 +114,15 @@ class Tracker:
             roi=gray[y+(d-y)//2:d,x:r]
             energy=np.abs(cv.Sobel(roi,cv.CV_32F,1,0)).mean(1)
             centroid=float(np.average(np.arange(len(energy)),weights=energy+1))/len(energy)
+            if d-y>=42 and r-x>=48 and p>=.45 and not any(k!=j and overlap(self.active[j],b)>.06 for k,b in self.active.items()):
+                lower=roi[len(roi)//2:]
+                edges=np.abs(cv.Sobel(lower,cv.CV_32F,1,0)).mean(0)
+                self.legs[j].append((t,float(np.average(np.arange(len(edges)),weights=edges+1))/len(edges)))
+                if i%3==0:
+                    from video_gorsel import color
+                    patch=img[y:y+(d-y)//3,x+(r-x)//4:r-(r-x)//4,::-1]
+                    hist=color(patch)
+                    if hist is not None:self.colors[j].append(hist)
             delta=None
             if self.logs[j] and m is not None:
                 _,a,b,c,e,*_=self.logs[j][-1]
