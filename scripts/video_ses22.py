@@ -1,0 +1,130 @@
+"""Koşu sonrası ses ve görüntü incelemesi. Onay veya tahmin üretmez."""
+from collections import Counter, defaultdict
+from pathlib import Path
+import json, hashlib, os, re, math, io
+from video22 import fields, limits, norm, read
+from video_kontrol import audit
+from video_yaz import API, FIELDS, get_sessions, unique
+
+# Konu ilişkisi, tek başına ilgili grubun ölçümünü kanıtlamaz.
+topics = {
+    'gec_cikis': (1,17), 'geride': (2,3), 'lider': (2,3,11),
+    'liderligi_aldi': (2,3,5,11,14), 'ikinci': (2,3),
+    'atak': (5,13,14), 'trafik': (6,17), 'ic_kulvar': (4,15),
+    'dis_kulvar': (4,15), 'fark_acti': (5,14)
+}
+def compare(event,runners):
+    a,b=event.get('anons_baslangic'),event.get('anons_bitis')
+    if not all(isinstance(t,(int,float)) and math.isfinite(t) for t in (a,b)) or not 0<=a<=b:
+        return 'anons zamanı eksik',{}
+    matches=[h for h in runners if str(h.get('NO'))==str(event.get('no'))]
+    if len(matches)!=1:return ('görüntü bekleniyor' if not runners else 'at numarası belirsiz'),{}
+    horse=matches[0]
+    name=event.get('at_adayi') or event.get('at')
+    if not name or norm(name)!=norm(horse.get('AD','')):return 'at adı uyuşmuyor',{}
+    trace={str(t):int(v) for t,v in (horse.get('saniye_sira') or {}).items()
+           if int(a)<=int(t)<=int(b) and v and int(v)>0}
+    if not trace:return 'sıra eksik, ses adayı',{}
+    pos={'lider':1,'liderligi_aldi':1,'ikinci':2}.get(event.get('olay'))
+    if not pos:return 'sıra ile doğrulanamaz',trace
+    if pos not in trace.values():return 'olası çelişki',trace
+    if len(set(trace.values()))>1:return 'aralıkta sıra değişiyor',trace
+    if event.get('guven')!='iki çözüm ve tam ad eşleşti':return 'sıra uyumlu, anons belirsiz',trace
+    return 'sıra uyumlu',trace
+
+def report(key,video,sound,base):
+    if sound.get('kosu',key)!=key:raise ValueError('race')
+    runners=video.get('atlar',[])
+    check=audit(video,base['atlar']) if runners and base.get('atlar') else {}
+    groups={}
+    for i,(field,limit) in enumerate(zip(fields,limits),1):
+        groups[str(i)]=dict(ad=field.split(':')[0],sinir=limit,
+            kismi_kontrol_gecen_at=check['gecen'][i-1] if check else None,
+            ses_olaylari=[],dogrudan_sira_kontrolu=(i==3))
+    observations=[]
+    for e in sound.get('olaylar',[]):
+        state,trace=compare(e,runners)
+        refs=topics.get(e.get('olay'),())
+        for i in refs:groups[str(i)]['ses_olaylari'].append(len(observations)+1)
+        observations.append(dict(id=len(observations)+1,anons=e,gruplar=refs,
+                                 karsilastirma=state,saniye_sira=trace))
+    for i,g in groups.items():
+        g['ses_durumu']=('ses bekleniyor' if not sound else
+            'doğrudan ses ölçütü yok' if not any(int(i) in v for v in topics.values()) else
+            'ilgili anons yok' if not g['ses_olaylari'] else
+            'sıra karşılaştırması' if i=='3' else 'yardımcı anons, ölçüm doğrulanmadı')
+    return dict(kosu=key,tam_analiz=False,aciklama='Anons zamanı yaklaşık. İki çözüm aynı olayın tekrarı olabilir. Sıra uyumu yalnız anons aralığı içindir. Kısmi kontroller onay değildir.',
+        goruntu_var=bool(runners),ses_var=bool(sound),ses_surum=sound.get('ses_surum'),
+        kontrol=check,gruplar=groups,olaylar=observations,
+        ozet=dict(Counter(x['karsilastirma'] for x in observations)),
+        goruntu_analizi=video,grup_olcumleri=base,ses_analizi=sound)
+
+def index(ro,folder):
+    files=defaultdict(list)
+    params=dict(q=f"'{folder}' in parents and trashed=false",fields=f'nextPageToken,incompleteSearch,files({FIELDS})',pageSize=1000)
+    while True:
+        r=ro.get(API,params=params,timeout=35)
+        r.raise_for_status()
+        page=r.json()
+        if page.get('incompleteSearch'):raise ValueError('incomplete')
+        for f in page['files']:files[f['name']].append(f)
+        if not page.get('nextPageToken'):return files
+        params['pageToken']=page['nextPageToken']
+
+def archive(ro,drive,folder,files,key,body):
+    from googleapiclient.http import MediaIoBaseUpload
+    digest=hashlib.sha256(body).hexdigest()
+    name=f'{key}_analiz22_{digest[:16]}.json'
+    items=files.get(name,[])
+    def valid(x):
+        return x and x['parents']==[folder] and x['name']==name and not x['trashed'] and int(x['size'])==len(body) and x['sha256Checksum']==digest
+    if items:
+        if len(items)!=1 or not valid(items[0]):raise ValueError('conflict')
+        return False
+    if unique(ro,folder,name):raise ValueError('concurrent')
+    res=drive.files().create(body={'name':name,'parents':[folder]},
+        media_body=MediaIoBaseUpload(io.BytesIO(body),mimetype='application/json'),fields='id').execute(num_retries=0)
+    saved=unique(ro,folder,name)
+    if not valid(saved) or saved['id']!=res['id']:raise ValueError('readback')
+    return True
+
+def main():
+    from googleapiclient.discovery import build
+    from google_auth_httplib2 import AuthorizedHttp
+    import httplib2
+    os.environ['AT_DRIVE_WRITER']=json.dumps({k:os.environ.pop('AT_'+k.upper()).strip() for k in ('client_id','client_secret','refresh_token')})
+    ro,rw,folder=get_sessions()
+    drive=build('drive','v3',http=AuthorizedHttp(rw.credentials,http=httplib2.Http(timeout=55)),cache_discovery=False)
+    files=index(ro,folder)
+    root=Path('veri/video_analiz')
+    counts=Counter()
+    states=Counter()
+    day=None
+    for name in sorted(files):
+        if not re.fullmatch(r'20[0-9]{6}_[A-Z]{3,16}_[1-9][0-9]?[.]mp4',name):continue
+        key=name[:-4]
+        try:
+            if len(files[name])!=1 or files[name][0]['mimeType']!='video/mp4':raise ValueError('duplicate')
+            video=read(root/(key+'.json'))
+            sound=read(Path('veri/video_ses')/(key+'.json'))
+            if not video and not sound:
+                counts['bekleyen']+=1
+                continue
+            if day!=key[:8]:
+                daily=read(root/'analiz22'/(key[:8]+'.json')).get('kosular',{})
+                day=key[:8]
+            data=report(key,video,sound,daily.get(key,{}))
+            data['arsiv_video_sha256']=files[name][0]['sha256Checksum']
+            body=json.dumps(data,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
+            created=archive(ro,drive,folder,files,key,body)
+            counts['yeni' if created else 'mevcut']+=1
+            counts['birlikte' if video and sound else 'yalnız_ses' if sound else 'yalnız_görüntü']+=1
+            states.update(data['ozet'])
+        except Exception as e:
+            print('::warning::',key,type(e).__name__,flush=True)
+            counts['hata']+=1
+            if type(e).__name__ in ('RefreshError','HttpError','HTTPError'):break
+    print('ARSIV22',dict(counts),dict(states))
+    if counts['hata']:raise SystemExit(1)
+
+if __name__=='__main__':main()
