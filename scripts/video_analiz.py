@@ -15,6 +15,7 @@ COLORS=np.array([[214,10,45],[10,14,182],[237,138,37],[46,169,62],[5,6,9],
 
 def decode(path,nums):
  cmd=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
+ if not str(path).startswith('https:'):cmd+=['-protocol_whitelist','file','-f','mov']
  if str(path).startswith('https:'):
   cmd+=['-protocol_whitelist','https,tls,tcp','-tls_verify','1','-rw_timeout','20000000','-f','mov']
  cmd+=['-i',str(path),'-t','300','-an','-vf','fps=12,scale=864:486','-pix_fmt','rgb24','-f','rawvideo','-']

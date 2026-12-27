@@ -4,7 +4,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py', 'scripts/video_iz.py', 'scripts/video_kontrol.py','scripts/video_mobil.py','scripts/video_tempo.py','scripts/video_gorsel.py','scripts/video_tempo_test.py']
+    paths: ['.github/workflows/video-analiz.yml', 'scripts/video_analiz.py', 'scripts/video_profil.py', 'scripts/video22.py', 'scripts/video_iz.py', 'scripts/video_kontrol.py','scripts/video_mobil.py','scripts/video_tempo.py','scripts/video_gorsel.py','scripts/video_tempo_test.py','scripts/video_drive.py']
 permissions:
   contents: write
   actions: write
@@ -37,6 +37,19 @@ jobs:
           echo "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d  yolox_nano.onnx" | sha256sum -c -
           python scripts/video_tempo_test.py
           PYTHONPATH=scripts python -c 'from video_iz import model; model()' 
+      - name: Özel Drive arşivini kontrol et
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+        run: |
+          if [ -z "$AT_DRIVE_READER" ]; then
+            echo 'Drive bağlantısı bekleniyor'
+            exit 0
+          fi
+          env -u AT_DRIVE_READER pip install 'google-auth[requests]==2.40.3'
+          python scripts/video_drive.py
       - id: batches
         env:
           GH_TOKEN: ${{ github.token }}
