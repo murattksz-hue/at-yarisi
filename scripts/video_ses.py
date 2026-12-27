@@ -70,9 +70,9 @@ def listen(model,source,roster):
     for prompt in [None,'At yarışları. '+', '.join(sorted(r['AD'] for r in roster.values()))]:
         segs,_=model.transcribe(audio,language='tr',initial_prompt=prompt,word_timestamps=True,
                                 condition_on_previous_text=False,beam_size=3)
-        words=[(norm(w.word),w.start,w.end) for s in segs if s.no_speech_prob<0.7 for w in s.words or []]
+        words=[(norm(w.word),w.start,w.end) for s in segs for w in s.words or []]
         passes.append(events(words,roster))
-    return dict(kaynak='spiker',durum='iki çözümde ortak adaylar',tam_analiz=False,
+    return dict(ses_surum=2,kaynak='spiker',durum='iki çözümde ortak adaylar',tam_analiz=False,
                 dinlenen_saniye=round(len(audio)/16000,1),olaylar=combine(*passes,roster))
 
 @lru_cache(maxsize=16)
@@ -87,7 +87,10 @@ def main():
     folder.mkdir(parents=True,exist_ok=True)
     queue=[]
     for path in Path('veri/video_analiz').glob('20*_*.json'):
-        if not re.fullmatch(r'20\d{6}_[A-Z]{3,16}_\d{1,2}',path.stem) or (folder/path.name).exists():continue
+        if not re.fullmatch(r'20\d{6}_[A-Z]{3,16}_\d{1,2}',path.stem):continue
+        if (folder/path.name).exists():
+            prior=json.loads((folder/path.name).read_text())
+            if prior.get('ses_surum')==2 or prior.get('olaylar'):continue
         data=json.loads(path.read_text())
         queue.append((bool(data.get('okunan_saniye')),path))
     if not queue:return
@@ -114,7 +117,9 @@ def main():
                 break
             else: raise ValueError('kaynak')
             report['kosu']=path.stem
-            with (folder/path.name).open('x') as f:json.dump(report,f,ensure_ascii=False)
+            tmp=folder/(path.stem+'.tmp')
+            tmp.write_text(json.dumps(report,ensure_ascii=False))
+            tmp.replace(folder/path.name)
             print(path.stem,len(report['olaylar']),flush=True)
             done+=1
         except Exception as exc:print('::warning::',path.stem,type(exc).__name__,flush=True)
