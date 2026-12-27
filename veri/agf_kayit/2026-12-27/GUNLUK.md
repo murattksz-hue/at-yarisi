@@ -15,8 +15,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | İzmir | 1 | 13:30 | 1. | 3 | 3 | ✓ | ✓ | 0.08 | 3→3 | 3→3 |
 | İzmir | 2 | 14:01 | 1. | 6 | 6 | ✓ | ✓ | 0.2 | 6→6 | 6→6 |
+| İzmir | 3 | 14:31 | 1. | 8 | 8 | ✓ | ✓ | 0.71 | 8→8 | 8→8 |
+| İzmir | 3 | 14:31 | 2. | 8 | 8 | ✓ | ✓ | 0.25 | 8→8 | 8→8 |
 
 ### Farklı çıkan atlar
 
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ALTIN KÜPELİ KG SK GKR TJK %0.51 / ebayi %0.5, 3 EGE SULTANI KG TJK %65.05 / ebayi %65.06, 4 İPEKKUM SKG SK YP TJK %0.55 / ebayi %0.56, 5 KONTES RUHLU KG K TJK %18.17 / ebayi %18.25, 6 PARELİ KG DB SK TJK %8.74 / ebayi %8.7, 7 UZUNCA BURÇ KG K DB TJK %2.11 / ebayi %2.1, 8 YURTHİSAR KG DB SK GKR TJK %1.85 / ebayi %1.82
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 ERGEN KG K DB TJK %3.65 / ebayi %3.58, 2 ESENGÜR KG DB SK TJK %22.48 / ebayi %22.49, 4 ÖZGÜNSULTAN KG DB SK ÖG TJK %10.43 / ebayi %10.32, 5 KIVIRCIKKIZ KG DB TJK %1.49 / ebayi %1.45, 6 COLEGA KG SK TJK %45.14 / ebayi %45.34
+- İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %10.54 / ebayi %10.34, 2 ŞİFNE EFESİ DB SK TJK %2.27 / ebayi %2.19, 3 BENDEME KG K DB GKR TJK %4.45 / ebayi %4.31, 4 GÜRSELHAN DB SKG SK TJK %13.28 / ebayi %13.07, 5 DEMİRNAL KG DB SK TJK %5.38 / ebayi %5.42, 6 COŞKUNTAY DB TJK %14.65 / ebayi %14.46, 8 NALDÖKEN AĞASI KG DB SK TJK %24.0 / ebayi %24.13, 9 EGE KARTALI KG DB SK TJK %1.23 / ebayi %1.18, 10 İHTİMAL KG K TJK %16.2 / ebayi %16.91
+- İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %9.44 / ebayi %9.34, 2 ŞİFNE EFESİ DB SK TJK %1.77 / ebayi %1.75, 3 BENDEME KG K DB GKR TJK %3.81 / ebayi %3.77, 4 GÜRSELHAN DB SKG SK TJK %13.51 / ebayi %13.42, 5 DEMİRNAL KG DB SK TJK %4.79 / ebayi %4.74, 6 COŞKUNTAY DB TJK %15.02 / ebayi %14.87, 7 SARSALA KG DB SK TJK %6.98 / ebayi %6.94, 8 NALDÖKEN AĞASI KG DB SK TJK %28.48 / ebayi %28.73, 9 EGE KARTALI KG DB SK TJK %0.75 / ebayi %0.79, 10 İHTİMAL KG K TJK %15.45 / ebayi %15.66
