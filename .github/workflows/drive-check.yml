@@ -1,0 +1,43 @@
+name: Drive bağlantı kontrolü
+on:
+  push:
+    branches: [at-drive-check-52081755265]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Klasör yetkisini ve yükleme oturumunu doğrula
+        env:
+          CFG: ${{ secrets.AT_DRIVE_WRITER }}
+          FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+        shell: python
+        run: |
+          import json,os,urllib.request as u,urllib.parse as p,urllib.error as e,re
+          def check(ok,label):
+              if not ok: raise SystemExit('FAIL '+label)
+              print('OK '+label,flush=True)
+          check(bool(os.environ['CFG']),'secret')
+          try: c=json.loads(os.environ['CFG'])
+          except Exception: raise SystemExit('FAIL JSON')
+          keys=['client_id','client_secret','refresh_token']
+          check(isinstance(c,dict) and all(c.get(k) for k in keys),'JSON')
+          f=os.environ['FOLDER']
+          check(bool(re.fullmatch('[A-Za-z0-9_-]+',f)),'folder config')
+          try:
+              data=p.urlencode(dict({k:c[k] for k in keys},grant_type='refresh_token')).encode()
+              token=json.load(u.urlopen('https://oauth2.googleapis.com/token',data,timeout=20))['access_token']
+              print('OK OAuth')
+              h={'Authorization':'Bearer '+token}
+              m=json.load(u.urlopen(u.Request('https://www.googleapis.com/drive/v3/files/'+f+'?fields=id,trashed,ownedByMe,mimeType,capabilities(canAddChildren)',headers=h),timeout=20))
+              check(m['id']==f and not m['trashed'] and m['ownedByMe'] and m['mimeType']=='application/vnd.google-apps.folder' and m['capabilities']['canAddChildren'],'folder write')
+              h.update({'Content-Type':'application/json','X-Upload-Content-Type':'video/mp4'})
+              body=json.dumps(dict(name='kontrol.mp4',parents=[f],mimeType='video/mp4')).encode()
+              with u.urlopen(u.Request('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',body,h),timeout=20) as res:
+                  check(res.status==200 and bool(res.headers.get('Location')),'MP4 upload session')
+          except e.HTTPError as err:
+              try: reason=json.loads(err.read()).get('error')
+              except Exception: reason=None
+              raise SystemExit('HTTP '+str(err.code)+(' '+reason if reason in ('invalid_client','invalid_grant','unauthorized_client') else ''))
+          except Exception as err: raise SystemExit(type(err).__name__)
