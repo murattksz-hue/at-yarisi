@@ -54,12 +54,41 @@ jobs:
       - id: batches
         env:
           GH_TOKEN: ${{ github.token }}
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
           UPLOAD_KEY: ${{ secrets.AT_DRIVE_WRITER }}
           READ_KEY: ${{ secrets.AT_DRIVE_READER }}
           ARCHIVE_ID: ${{ secrets.AT_DRIVE_FOLDER }}
         run: |
           set -euo pipefail
-          export -n UPLOAD_KEY READ_KEY ARCHIVE_ID
+          export -n READ_KEY ARCHIVE_ID GH_TOKEN
+          if ! WRITER_JSON=$(python - <<'PY'
+          import json,os
+          keys=['client_id','client_secret','refresh_token']
+          vals={k:os.environ.get('AT_'+k.upper(),'').strip() for k in keys}
+          if any(vals.values()):
+              c=vals
+          else:
+              try: c=json.loads(os.environ.get('UPLOAD_KEY','') or '{}')
+              except ValueError: raise SystemExit('AT_DRIVE_WRITER JSON hatası')
+              if not isinstance(c,dict): raise SystemExit('JSON hatası')
+              c={k:str(c.get(k,'')).strip() for k in keys}
+          for k,v in c.items():
+              if not v or any(ch.isspace() or ch in ['"',"'"] for ch in v):
+                  raise SystemExit('Eksik veya geçersiz: AT_'+k.upper())
+          if not c['client_id'].endswith('.apps.googleusercontent.com'):
+              raise SystemExit('AT_CLIENT_ID biçimi geçersiz')
+          print(json.dumps(c))
+          PY
+          ); then
+            echo "::warning::Drive ayarları eksik veya geçersiz. TJK analizi devam ediyor."
+            WRITER_JSON=''
+          fi
+          unset AT_CLIENT_ID AT_CLIENT_SECRET AT_REFRESH_TOKEN UPLOAD_KEY
+          UPLOAD_KEY="$WRITER_JSON"
+          unset WRITER_JSON
+          export GH_TOKEN
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           gh auth setup-git
