@@ -109,7 +109,7 @@ def save_text(ro,rw,folder,item,body):
     from googleapiclient.discovery import build
     from google_auth_httplib2 import AuthorizedHttp
     import httplib2,io,hashlib
-    name=item['name'][:-4]+'.txt'
+    name=item['name'][:-4]+'_01.txt'
     current=unique(ro,folder,item['name'])
     if not current or current['id']!=item['id'] or current['sha256Checksum']!=item['sha256Checksum']:
         raise ValueError('video changed')
