@@ -13,6 +13,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 | Hipodrom | Koşu | Saat | Altılı | Favori TJK | Favori ebayi | Aynı favori | İlk 3 aynı | Maks fark | Sabah→şimdi favori TJK | Sabah→şimdi favori ebayi |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Adana | 1 | 16:50 | 1. | 6 | 6 | ✓ | ✓ | 0.21 | 5→6 | 5→6 |
 | İzmir | 1 | 13:30 | 1. | 3 | 3 | ✓ | ✓ | 0.08 | 3→3 | 3→3 |
 | İzmir | 2 | 14:01 | 1. | 6 | 6 | ✓ | ✓ | 0.2 | 6→6 | 6→6 |
 | İzmir | 3 | 14:31 | 1. | 8 | 8 | ✓ | ✓ | 0.71 | 8→8 | 8→8 |
@@ -27,6 +28,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 
 ### Farklı çıkan atlar
 
+- Adana 1. koşu (1. altılı; TJK görüntüsü 16:50, ebayi 16:50): 1 DİNAMİT KIZ DB SKG SK TJK %7.66 / ebayi %7.65, 2 PRINCESS QALİ KG SK TJK %0.85 / ebayi %0.83, 3 LORD VİDAR KG K DB TJK %4.39 / ebayi %4.33, 4 MY BLUE HEAVEN K SKG TJK %5.54 / ebayi %5.5, 6 TAKEACHANCEONME KG DB SK TJK %27.44 / ebayi %27.48, 7 SIR AT SKG SK TJK %10.75 / ebayi %10.8, 9 SAKLIKAPI KG DB TJK %1.7 / ebayi %1.69, 11 KING OF PROTI DB SK TJK %19.88 / ebayi %20.09
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 13:30, ebayi 13:30): 1 ALTIN KÜPELİ KG SK GKR TJK %0.51 / ebayi %0.5, 3 EGE SULTANI KG TJK %65.05 / ebayi %65.06, 4 İPEKKUM SKG SK YP TJK %0.55 / ebayi %0.56, 5 KONTES RUHLU KG K TJK %18.17 / ebayi %18.25, 6 PARELİ KG DB SK TJK %8.74 / ebayi %8.7, 7 UZUNCA BURÇ KG K DB TJK %2.11 / ebayi %2.1, 8 YURTHİSAR KG DB SK GKR TJK %1.85 / ebayi %1.82
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 ERGEN KG K DB TJK %3.65 / ebayi %3.58, 2 ESENGÜR KG DB SK TJK %22.48 / ebayi %22.49, 4 ÖZGÜNSULTAN KG DB SK ÖG TJK %10.43 / ebayi %10.32, 5 KIVIRCIKKIZ KG DB TJK %1.49 / ebayi %1.45, 6 COLEGA KG SK TJK %45.14 / ebayi %45.34
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %10.54 / ebayi %10.34, 2 ŞİFNE EFESİ DB SK TJK %2.27 / ebayi %2.19, 3 BENDEME KG K DB GKR TJK %4.45 / ebayi %4.31, 4 GÜRSELHAN DB SKG SK TJK %13.28 / ebayi %13.07, 5 DEMİRNAL KG DB SK TJK %5.38 / ebayi %5.42, 6 COŞKUNTAY DB TJK %14.65 / ebayi %14.46, 8 NALDÖKEN AĞASI KG DB SK TJK %24.0 / ebayi %24.13, 9 EGE KARTALI KG DB SK TJK %1.23 / ebayi %1.18, 10 İHTİMAL KG K TJK %16.2 / ebayi %16.91
