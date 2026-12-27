@@ -1,0 +1,49 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AtAnaliz · Drive bağlantısı</title>
+<style>
+*{box-sizing:border-box}body{background:#eff5f3;color:#123830;font:16px/1.5 system-ui;margin:0}main{max-width:480px;margin:6vh auto;padding:24px}b{color:#08735e}h1{line-height:1.15}label{display:block;font-weight:600;margin-top:20px}input,button{width:100%;padding:14px;border-radius:12px;border:1px solid #abc4bb;font:inherit;margin-top:6px}button{background:#00664f;color:white;font-weight:bold;margin-top:24px}button:disabled{opacity:.55}small{display:block;margin-top:16px}#msg{font-weight:600}
+</style>
+<main><b>AtAnaliz &nbsp; / &nbsp; Google Drive</b>
+<h1>Video klasörünü bağla</h1>
+<p>Drive’ın sahibi olan hesapla giriş yapıp mevcut yarış videoları klasörünü seç. Bu sayfa dosya yüklemez veya silmez.</p>
+<label for="client">Web istemci kimliği (Client ID)</label>
+<input id="client" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…apps.googleusercontent.com">
+<label for="key">Google Picker API anahtarı</label>
+<input type="password" id="key" autocomplete="off" placeholder="AIza…">
+<small>Client secret veya oturum kodu girme. Bilgiler yalnızca Google’a gönderilir. Sayfa bunları kaydetmez.</small>
+<button disabled id="go">Google ile klasör seç</button>
+<p role="status" id="msg">Google yükleniyor…</p></main>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script src="https://apis.google.com/js/api.js"></script>
+<script>
+const el=id=>document.getElementById(id),say=t=>el('msg').textContent=t,btn=el('go')
+const fail=()=>say('Google yüklenemedi. Chrome’da sayfayı yenile.')
+if(!window.gapi||!window.google?.accounts)fail()
+else gapi.load('picker',{callback:()=>{btn.disabled=false;say('')},onerror:fail,timeout:15000,ontimeout:fail})
+btn.onclick=()=>{
+ const client_id=el('client').value.trim(),key=el('key').value.trim()
+ if(!/^\d+-[\w-]+\.apps\.googleusercontent\.com$/.test(client_id))return say('Web Client ID değerini kontrol et.')
+ if(!/^AIza[\w-]{35}$/.test(key))return say('Picker API anahtarını kontrol et.')
+ say('Google hesabını seç.')
+ google.accounts.oauth2.initTokenClient({client_id,scope:'https://www.googleapis.com/auth/drive.file',include_granted_scopes:false,
+ error_callback:()=>say('Giriş tamamlanmadı. Chrome’da açılır pencerelere izin ver.'),
+ callback:r=>{
+ if(!r.access_token)return say('Google izni alınamadı.')
+ say('Mevcut video klasörünü seç.')
+ const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder')
+ new google.picker.PickerBuilder().setLocale('tr').setAppId(client_id.split('-')[0]).setDeveloperKey(key).setOAuthToken(r.access_token).setOrigin(location.origin).addView(view).setCallback(async data=>{
+ if(data.action==='cancel')say('Seçim iptal edildi.')
+ if(data.action!=='picked')return
+ say('Klasör izni kontrol ediliyor…')
+ try{
+ const res=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(data.docs[0].id)+'?fields=name,mimeType,capabilities(canAddChildren)',{headers:{Authorization:'Bearer '+r.access_token}})
+ if(!res.ok)return say('Drive erişimi doğrulanamadı ('+res.status+').')
+ const f=await res.json()
+ say(f.mimeType==='application/vnd.google-apps.folder'&&f.capabilities?.canAddChildren?'“'+f.name+'” klasörüne dosya ekleme izni doğrulandı. GitHub aktarımı ayrıca kontrol edilmeli.':'Klasöre dosya ekleme izni yok.')
+ }catch{say('Bağlantı hatası. Yeniden dene.')}
+ }).build().setVisible(true)
+ }}).requestAccessToken({prompt:'select_account'})
+}
+</script></html>
