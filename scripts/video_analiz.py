@@ -1,4 +1,4 @@
-'''TJK video akışından gözlem. Ham medya yazılmaz, silinmez.'''
+'''TJK video akışından gözlem. Özel arşiv etkinse doğrulanmış geçici kopyadan oku.'''
 from video_tempo import context
 import datetime as dt
 import json
@@ -94,6 +94,13 @@ def fetch(day,path):
         return json.load(res)
 
 def main():
+    import tempfile
+    from video_yaz import get_sessions,prepare
+    try:
+        sessions=get_sessions()
+    except Exception as e:
+        print('::error::Drive yazma yetkisi kontrol edilemedi',type(e).__name__)
+        raise SystemExit(2)
     out=Path('veri/video_analiz')
     out.mkdir(exist_ok=True,parents=True)
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
@@ -141,7 +148,13 @@ def main():
                     if not re.fullmatch(r'https://(video-cdn[.]tjk[.]org|tjk-vod[.]ercdn[.]net)/videoftp/[a-zA-Z0-9/_-]+[.]mp4',url):
                         continue
                     try:
-                        data=analyse(r,url)
+                        if sessions:
+                            with tempfile.TemporaryDirectory() as stage:
+                                path,digest=prepare(sessions,target.stem,url,stage)
+                                data=analyse(r,path)
+                                data['video_kaynak']='Drive'
+                        else:
+                            data=analyse(r,url)
                         data['resmi']=context(r,payload.get('hava'))
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
