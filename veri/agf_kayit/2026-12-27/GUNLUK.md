@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 3 | 14:31 | 2. | 8 | 8 | ✓ | ✓ | 0.25 | 8→8 | 8→8 |
 | İzmir | 4 | 15:00 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 4→1 | 1→1 |
 | İzmir | 4 | 15:00 | 2. | 1 | 1 | ✓ | ✓ | 0.83 | 4→1 | 1→1 |
+| İzmir | 5 | 15:33 | 1. | 5 | 5 | ✓ | ✓ | 0.0 | 5→5 | 5→5 |
+| İzmir | 5 | 15:33 | 2. | 5 | 5 | ✓ | ✗ | 1.01 | 5→5 | 5→5 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %10.54 / ebayi %10.34, 2 ŞİFNE EFESİ DB SK TJK %2.27 / ebayi %2.19, 3 BENDEME KG K DB GKR TJK %4.45 / ebayi %4.31, 4 GÜRSELHAN DB SKG SK TJK %13.28 / ebayi %13.07, 5 DEMİRNAL KG DB SK TJK %5.38 / ebayi %5.42, 6 COŞKUNTAY DB TJK %14.65 / ebayi %14.46, 8 NALDÖKEN AĞASI KG DB SK TJK %24.0 / ebayi %24.13, 9 EGE KARTALI KG DB SK TJK %1.23 / ebayi %1.18, 10 İHTİMAL KG K TJK %16.2 / ebayi %16.91
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %9.44 / ebayi %9.34, 2 ŞİFNE EFESİ DB SK TJK %1.77 / ebayi %1.75, 3 BENDEME KG K DB GKR TJK %3.81 / ebayi %3.77, 4 GÜRSELHAN DB SKG SK TJK %13.51 / ebayi %13.42, 5 DEMİRNAL KG DB SK TJK %4.79 / ebayi %4.74, 6 COŞKUNTAY DB TJK %15.02 / ebayi %14.87, 7 SARSALA KG DB SK TJK %6.98 / ebayi %6.94, 8 NALDÖKEN AĞASI KG DB SK TJK %28.48 / ebayi %28.73, 9 EGE KARTALI KG DB SK TJK %0.75 / ebayi %0.79, 10 İHTİMAL KG K TJK %15.45 / ebayi %15.66
 - İzmir 4. koşu (2. altılı; TJK görüntüsü 14:48, ebayi 15:00): 1 DARK GLORY DB SKG SK TJK %28.15 / ebayi %27.33, 2 EMPEROR K DB TJK %24.35 / ebayi %23.52, 3 DELİ ALPERİN OĞLU KG K DB TJK %13.2 / ebayi %13.26, 5 OTTOMAN TJK %4.68 / ebayi %5.13, 6 GOLDEN BEST SK TJK %4.9 / ebayi %5.49, 7 RÜZGARIN ESİNTİSİ  KG K TJK %15.35 / ebayi %15.89, 8 MIO ZIO KG DB SK TJK %8.36 / ebayi %8.74
+- İzmir 5. koşu (2. altılı; TJK görüntüsü 15:27, ebayi 15:33): 1 ADENYA DB SKG SK TJK %10.89 / ebayi %11.62, 2 ALYA HANIM KG K GKR TJK %2.4 / ebayi %2.5, 3 DEMİRİN KILICI KG DB TJK %1.39 / ebayi %1.34, 4 GÖZTEPELİ KIZ DB SK TJK %1.15 / ebayi %1.1, 5 KINIK KG K DB TJK %65.43 / ebayi %64.42, 6 LAYLA KG K TJK %11.14 / ebayi %11.33, 7 ÖZYÜREK KG K DB TJK %5.34 / ebayi %5.48, 8 YURTKURAN KG K TJK %2.25 / ebayi %2.21
