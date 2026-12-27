@@ -1,0 +1,45 @@
+name: Drive erişim testi
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/drive-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - run: python3 -m venv .venv && .venv/bin/pip install 'google-auth[requests]==2.40.3'
+      - name: Drive MP4 SHA256
+        env:
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+        run: |
+          PYTHONPATH=scripts .venv/bin/python - <<'PY'
+          import os,json,tempfile
+          from pathlib import Path
+          from google.oauth2.service_account import Credentials
+          from google.auth.transport.requests import AuthorizedSession
+          from video_drive import select,download
+          stage='JSON'
+          try:
+              info=json.loads(os.environ.pop('AT_DRIVE_READER'))
+              assert info['token_uri']=='https://oauth2.googleapis.com/token'
+              s=AuthorizedSession(Credentials.from_service_account_info(info,scopes=['https://www.googleapis.com/auth/drive.readonly']))
+              stage='LIST'
+              with tempfile.TemporaryDirectory() as d:
+                  files=list(select(s,os.environ['AT_DRIVE_FOLDER'],Path(d)))
+                  print('MATCHES',len(files))
+                  stage='MP4'
+                  download(s,files[0],Path(d)/'check.mp4')
+                  print('SHA256_OK')
+          except Exception as e:
+              print('CHECK_FAILED',stage,type(e).__name__,getattr(getattr(e,'response',None),'status_code',None))
+              raise SystemExit(1)
+          PY
