@@ -12,7 +12,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-12-08 · 6. bitti (10 at, ganyan 6,70) · jokey değişti 1 · mesafe -300 m · pist değişti 0
 - **Olası notlar:** iç kulvar (start 2) ; jokey değişti ; mesafe -300 m (küçük değişim) ; hipodrom değişti ; AGF yükseldi 6.1→13.6 (para girişi?) ; AGF'siz model daha üstte (2. / AGF'li 4.)
 
-## Adana 4. koşu — EFRUZKIZI  `A10`
+## Adana 4. koşu — EFRUZKIZI  `G+A10`
 
 - Handikap 15 · 1300 m · Kum · 13 koşan · kesin ganyan **9.2** (ganyan sırası 6)
 - AGF sabah 16.65 (4.) → son 9.31 (5.) · ganyan −60 dk 8.4 → −30 dk 7.8 → son 7.8
@@ -28,7 +28,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-12-08 · 5. bitti (8 at, ganyan 16,85) · jokey değişti 1 · mesafe 100 m · pist değişti 1
 - **Olası notlar:** iç kulvar (start 3) ; jokey değişti ; pist yüzeyi değişti ; AGF yükseldi 2.2→6.1 (para girişi?)
 
-## Adana 8. koşu — ÖZ GÜMÜŞ  `A10+AS10`
+## Adana 8. koşu — ÖZ GÜMÜŞ  `G+A10+AS10`
 
 - ŞARTLI 5 · 1500 m · Sentetik · 15 koşan · kesin ganyan **6.3** (ganyan sırası 6)
 - AGF sabah 0.34 (6.) → son 9.96 (4.) · ganyan −60 dk 8.8 → −30 dk 9.95 → son 7.7
@@ -38,17 +38,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

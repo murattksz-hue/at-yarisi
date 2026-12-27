@@ -1,6 +1,6 @@
 # Sürpriz kazananlar — 2026-12-26
 
-Kayıtlı kazanan: 17 · sürpriz (herhangi bir tanım): 8. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
+Kayıtlı kazanan: 18 · sürpriz (herhangi bir tanım): 9. Tanımlar: **G** ganyan ≥10 · **A10** kapanış AGF <%10 · **AS10** sabah AGF <%10 · **A5** kapanış AGF <%5.
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
@@ -68,19 +68,27 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-28 · 3. bitti (10 at, ganyan 4,05) · jokey değişti 1 · mesafe 200 m · pist değişti 0
 - **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim) ; AGF yükseldi 7.0→36.1 (para girişi?) ; AGF'siz model daha üstte (2. / AGF'li 3.) ; ilk kez bu mesafe
 
+## İstanbul 9. koşu — HULUSİBEY  `G+A10`
+
+- Handikap 15 · 1400 m · Sentetik · 16 koşan · kesin ganyan **9.05** (ganyan sırası 6)
+- AGF sabah 10.44 (4.) → son 9.05 (4.) · ganyan −60 dk 14.8 → −30 dk 14.75 → son 11.75
+- Model sırası: AGF'li 5. (%9) · AGF'siz 3. · HP sırası 2. · start 7 · KGS 14
+- Önceki koşu: 2026-12-12 · 1. bitti (12 at, ganyan 7,45) · jokey değişti 0 · mesafe 200 m · pist değişti 0
+- **Olası notlar:** mesafe +200 m (küçük değişim) ; AGF düştü 10.4→9.1 ; AGF'siz model daha üstte (3. / AGF'li 5.)
+
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

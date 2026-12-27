@@ -4,7 +4,7 @@ Kayıtlı kazanan: 17 · sürpriz (herhangi bir tanım): 7. Tanımlar: **G** gan
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
-## Bursa 3. koşu — SUGAR STORM  `A10+AS10`
+## Bursa 3. koşu — SUGAR STORM  `G+A10+AS10`
 
 - ŞARTLI 4 · 1400 m · Kum · 6 koşan · kesin ganyan **7.3** (ganyan sırası 4)
 - AGF sabah 0.21 (5.) → son 5.28 (4.) · ganyan −60 dk 5.65 → −30 dk 5.25 → son 12.6
@@ -28,7 +28,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-03 · 8. bitti (11 at, ganyan 11,05) · jokey değişti 1 · mesafe 200 m · pist değişti 0
 - **Olası notlar:** iç kulvar (start 1) ; jokey değişti ; mesafe +200 m (küçük değişim) ; hipodrom değişti ; sabah AGF kısmi (ilk yayında atların %0'i dolu): AGF hareketi/AS10 güvenilmez ; AGF'siz model daha üstte (4. / AGF'li 8.)
 
-## Şanlıurfa 2. koşu — KARAŞİMŞEK  `A10`
+## Şanlıurfa 2. koşu — KARAŞİMŞEK  `G+A10`
 
 - ŞARTLI 3 · 1800 m · Kum · 6 koşan · kesin ganyan **6.0** (ganyan sırası 4)
 - AGF sabah 0.0 (6.) → son 9.35 (5.) · ganyan −60 dk 4.75 → −30 dk 2.7 → son 6.15
@@ -62,17 +62,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

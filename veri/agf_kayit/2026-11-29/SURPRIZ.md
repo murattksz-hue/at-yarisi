@@ -20,7 +20,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-11 · 3. bitti (5 at, ganyan 2,45) · jokey değişti 1 · mesafe 200 m · pist değişti 0
 - **Olası notlar:** jokey değişti ; mesafe +200 m (küçük değişim) ; hipodrom değişti ; AGF yükseldi 9.9→17.3 (para girişi?) ; ganyan son 30 dk'da 10.3→4.05 (💰) ; AGF'siz model daha üstte (2. / AGF'li 3.) ; ilk kez bu mesafe
 
-## İzmir 4. koşu — BABA KUNTER  `A10+AS10`
+## İzmir 4. koşu — BABA KUNTER  `G+A10+AS10`
 
 - ŞARTLI 4 · 1200 m · Kum · 12 koşan · kesin ganyan **8.1** (ganyan sırası 4)
 - AGF sabah 3.93 (5.) → son 9.67 (4.) · ganyan −60 dk 10.3 → −30 dk 12.75 → son 7.15
@@ -38,17 +38,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

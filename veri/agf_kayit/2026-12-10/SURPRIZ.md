@@ -12,7 +12,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-28 · 6. bitti (12 at, ganyan 7,90) · jokey değişti 1 · mesafe -100 m · pist değişti 0
 - **Olası notlar:** jokey değişti ; hipodrom değişti ; AGF yükseldi 1.2→5.0 (para girişi?) ; AGF sessiz (🤫) ; ilk kez bu hipodromda
 
-## Antalya 5. koşu — SEHER ZAMANI  `A10+AS10`
+## Antalya 5. koşu — SEHER ZAMANI  `G+A10+AS10`
 
 - KV-7 · 1400 m · Kum · 10 koşan · kesin ganyan **7.35** (ganyan sırası 8)
 - AGF sabah 5.14 (8.) → son 8.84 (6.) · ganyan −60 dk 8.45 → −30 dk 7.1 → son 5.2
@@ -20,7 +20,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-18 · 1. bitti (9 at, ganyan 1,50) · jokey değişti 1 · mesafe -100 m · pist değişti 1
 - **Olası notlar:** jokey değişti ; pist yüzeyi değişti ; hipodrom değişti ; AGF yükseldi 5.1→8.8 (para girişi?) ; ilk kez bu hipodromda
 
-## Antalya 6. koşu — EL QUIQUE  `A10+AS10`
+## Antalya 6. koşu — EL QUIQUE  `G+A10+AS10`
 
 - G 3 · 1400 m · Sentetik · 8 koşan · kesin ganyan **2.35** (ganyan sırası 2)
 - AGF sabah 2.55 (7.) → son 6.46 (5.) · ganyan −60 dk 2.7 → −30 dk 1.85 → son 2.4
@@ -28,7 +28,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-21 · 1. bitti (10 at, ganyan 7,65) · jokey değişti 1 · mesafe 0 m · pist değişti 0
 - **Olası notlar:** iç kulvar (start 1) ; jokey değişti ; hipodrom değişti ; AGF yükseldi 2.5→6.5 (para girişi?) ; AGF'siz model daha üstte (6. / AGF'li 7.) ; ilk kez bu hipodromda
 
-## İzmir 3. koşu — KAYALARIN ŞAHI  `A10+AS10`
+## İzmir 3. koşu — KAYALARIN ŞAHI  `G+A10+AS10`
 
 - Kısa Vade Handikap 22 · 1600 m · Kum · 13 koşan · kesin ganyan **7.5** (ganyan sırası 5)
 - AGF sabah 6.77 (8.) → son 9.82 (5.) · ganyan −60 dk 7.65 → −30 dk 7.45 → son 10.6
@@ -62,17 +62,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.

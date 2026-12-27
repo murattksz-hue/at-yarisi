@@ -1,21 +1,21 @@
 # Baba × koşul tercihleri (piyasa-düzeltmeli)
 
-Kaynak: at_gecmisi (2020-01-01 – 2026-12-25); n>=150 ve |z|>=2,5; 4639 hücreden 86 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
+Kaynak: at_gecmisi (2020-01-01 – 2026-12-26); n>=150 ve |z|>=2,5; 4640 hücreden 86 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
 
 | Baba | Boyut | Değer | n | Birinci | Beklenen | A/E | z | A/E (2. yarı) |
 |---|---|---|---|---|---|---|---|---|
 | FAST 'N' FAMOUS (AUS) | aile | Handikap | 221 | 49 | 26.2 | 1.87 | 5.0 | 1.52 |
 | KLUGER (JPN) | hip | İzmir | 151 | 42 | 25.1 | 1.67 | 4.3 | 1.67 |
-| KAYAYÜREKLİ | aile | Handikap | 638 | 90 | 61.4 | 1.46 | 4.0 | 1.54 |
-| KAYAYÜREKLİ | mesafe | 1500-1700 | 356 | 56 | 34.7 | 1.62 | 4.0 | 1.59 |
-| GOOD CURRY | pist | Kum | 486 | 94 | 67.3 | 1.4 | 3.8 | 1.4 |
+| KAYAYÜREKLİ | aile | Handikap | 639 | 90 | 61.5 | 1.46 | 4.0 | 1.54 |
+| KAYAYÜREKLİ | mesafe | 1500-1700 | 357 | 56 | 34.9 | 1.61 | 4.0 | 1.58 |
+| GOOD CURRY | pist | Kum | 487 | 95 | 67.7 | 1.4 | 3.9 | 1.4 |
 | TOUGH GUY | pist | Kum | 202 | 55 | 36.3 | 1.52 | 3.8 | 1.52 |
 | ŞİMŞEĞİNOĞLU | hip | Şanlıurfa | 860 | 110 | 79.1 | 1.39 | 3.8 | 1.49 |
 | SUPER SAVER (USA) | hip | Şanlıurfa | 172 | 28 | 15.0 | 1.87 | 3.6 | 1.87 |
 | KAYAYÜREKLİ | aile | Maiden (kazanmamışlar) | 488 | 65 | 44.4 | 1.47 | 3.5 | 1.49 |
 | RUN AWAY AND HIDE (USA) | mesafe | ≤1200 | 294 | 52 | 34.0 | 1.53 | 3.5 | 1.37 |
-| TAMERİNOĞLU | pist | Kum | 3101 | 304 | 362.2 | 0.84 | -3.5 | 0.87 |
 | TAMERİNOĞLU | aile | Şartlı | 1502 | 134 | 173.7 | 0.77 | -3.4 | 0.75 |
+| TAMERİNOĞLU | pist | Kum | 3102 | 305 | 362.3 | 0.84 | -3.4 | 0.87 |
 | DERVİŞ AĞA | pist | Kum | 280 | 38 | 23.3 | 1.63 | 3.3 | 0.0 |
 | FAST 'N' FAMOUS (AUS) | pist | Çim | 329 | 64 | 45.0 | 1.42 | 3.3 | 1.06 |
 | HİSARBEY | pist | Kum | 451 | 18 | 36.0 | 0.5 | -3.3 | 0.43 |
@@ -26,11 +26,11 @@ Kaynak: at_gecmisi (2020-01-01 – 2026-12-25); n>=150 ve |z|>=2,5; 4639 hücred
 | ŞİMŞEĞİNOĞLU | pist | Kum | 2436 | 276 | 229.7 | 1.2 | 3.3 | 1.27 |
 | AUTHORIZED (IRE) | hip | İstanbul | 460 | 25 | 43.9 | 0.57 | -3.2 | 0.5 |
 | EXPANSION (USA) | pist | Kum | 279 | 48 | 32.6 | 1.47 | 3.1 | 1.65 |
-| HAKEEM (USA) | mesafe | 1300-1400 | 1339 | 198 | 163.8 | 1.21 | 3.1 | 1.08 |
 | KLUGER (JPN) | mesafe | ≤1200 | 161 | 27 | 16.0 | 1.68 | 3.1 | 1.68 |
 | POWERSCOURT (GB) | mesafe | 1300-1400 | 304 | 13 | 27.5 | 0.47 | -3.1 | 0.31 |
 | TÜMÖZ BEY | mesafe | 1800-2100 | 805 | 125 | 98.4 | 1.27 | 3.1 | 1.19 |
 | ÖZDURAN | mesafe | ≤1200 | 404 | 55 | 37.8 | 1.45 | 3.1 | 1.46 |
+| HAKEEM (USA) | mesafe | 1300-1400 | 1341 | 198 | 164.1 | 1.21 | 3.0 | 1.08 |
 | JOKER | hip | Şanlıurfa | 283 | 35 | 22.0 | 1.59 | 3.0 | 1.82 |
 | KAYAYÜREKLİ | pist | Çim | 695 | 94 | 71.2 | 1.32 | 3.0 | 1.35 |
 | KLUGER (JPN) | mesafe | 1300-1400 | 295 | 46 | 31.7 | 1.45 | 3.0 | 1.45 |
@@ -56,11 +56,11 @@ Kaynak: at_gecmisi (2020-01-01 – 2026-12-25); n>=150 ve |z|>=2,5; 4639 hücred
 | JOKER | mesafe | 1500-1700 | 294 | 35 | 23.1 | 1.52 | 2.7 | 1.29 |
 | KARA YAĞIZ | hip | Elazığ | 183 | 33 | 21.7 | 1.52 | 2.7 | 1.79 |
 | LUXOR | hip | İstanbul | 1648 | 262 | 226.5 | 1.16 | 2.7 | 1.14 |
-| MADRABAZ | mesafe | 1300-1400 | 163 | 24 | 14.6 | 1.64 | 2.7 | 1.64 |
-| TIZWAY (USA) | mesafe | 1500-1700 | 467 | 71 | 53.6 | 1.33 | 2.7 | 1.33 |
+| MADRABAZ | mesafe | 1300-1400 | 165 | 24 | 14.8 | 1.63 | 2.7 | 1.63 |
+| TIZWAY (USA) | mesafe | 1500-1700 | 468 | 71 | 53.7 | 1.32 | 2.7 | 1.33 |
 | TÜMÖZ BEY | aile | Maiden (kazanmamışlar) | 646 | 75 | 56.8 | 1.32 | 2.7 | 1.08 |
 | VICTORY GALLOP (CAN) | aile | Maiden (kazanmamışlar) | 990 | 100 | 127.0 | 0.79 | -2.7 | 0.83 |
 | BİLGİN | hip | Kocaeli | 459 | 62 | 45.9 | 1.35 | 2.6 | 1.15 |
 | GOOD CURRY | aile | Maiden (kazanmamışlar) | 158 | 26 | 16.6 | 1.56 | 2.6 | 1.56 |
-| GÜMBÜRGÜMBÜR | aile | Handikap | 362 | 46 | 32.4 | 1.42 | 2.6 | 1.42 |
 | JUSTENUFFHUMOR (USA) | pist | Çim | 315 | 46 | 32.5 | 1.41 | 2.6 | 1.75 |
+| KURTEL | hip | Ankara | 170 | 6 | 15.3 | 0.39 | -2.6 | 0.77 |

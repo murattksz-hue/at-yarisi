@@ -4,7 +4,7 @@ Kayıtlı kazanan: 15 · sürpriz (herhangi bir tanım): 6. Tanımlar: **G** gan
 
 _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
-## Bursa 2. koşu — ESKİ TOPRAK  `A10+AS10`
+## Bursa 2. koşu — ESKİ TOPRAK  `G+A10+AS10`
 
 - Handikap 15 · 2100 m · Kum · 11 koşan · kesin ganyan **8.65** (ganyan sırası 4)
 - AGF sabah 7.74 (4.) → son 6.79 (5.) · ganyan −60 dk 40.05 → −30 dk 8.75 → son 11.7
@@ -20,7 +20,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-07-01 · 5. bitti (14 at, ganyan 7,70) · jokey değişti 1 · mesafe 0 m · pist değişti 1
 - **Olası notlar:** iç kulvar (start 3) ; jokey değişti ; pist yüzeyi değişti ; hipodrom değişti ; AGF yükseldi 9.4→17.2 (para girişi?) ; ilk kez bu hipodromda
 
-## Bursa 4. koşu — LADY CLASSMAN  `A10+AS10`
+## Bursa 4. koşu — LADY CLASSMAN  `G+A10+AS10`
 
 - ŞARTLI 4 · 1400 m · Kum · 12 koşan · kesin ganyan **8.95** (ganyan sırası 6)
 - AGF sabah 6.59 (5.) → son 7.13 (5.) · ganyan −60 dk 18.4 → −30 dk 12.25 → son 16.25
@@ -44,7 +44,7 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 - Önceki koşu: 2026-11-21 · 8. bitti (11 at, ganyan 9,90) · jokey değişti 1 · mesafe 200 m · pist değişti 0
 - **Olası notlar:** iç kulvar (start 3) ; jokey değişti ; mesafe +200 m (küçük değişim) ; hipodrom değişti ; AGF düştü 11.6→5.9 ; ganyan son 30 dk'da 16.65→11.1 (💰) ; ilk kez bu hipodromda ; ilk kez bu mesafe
 
-## Şanlıurfa 2. koşu — ZIZKA  `A10+AS10`
+## Şanlıurfa 2. koşu — ZIZKA  `G+A10+AS10`
 
 - ŞARTLI 4 · 1800 m · Kum · 8 koşan · kesin ganyan **7.2** (ganyan sırası 5)
 - AGF sabah 4.56 (7.) → son 5.85 (6.) · ganyan −60 dk 25.45 → −30 dk 20.95 → son 8.95
@@ -54,17 +54,17 @@ _Olası notlar kural tabanlıdır, kesin neden değildir; örnek az._
 
 ## Bütün günler: sürpriz kazananlar ve diğerleri
 
-Sürpriz **G**: 103 · **A10**: 174 · diğer kazananlar: 314
+Sürpriz **G**: 179 · **A10**: 177 · diğer kazananlar: 324
 
 | Özellik | Sürpriz G | Sürpriz A10 | Diğer kazananlar |
 |---|---|---|---|
-| jokey değişti | %79 (81/103) | %72 (125/174) | %59 (186/314) |
-| iç kulvar (start ≤3) | %28 (29/103) | %30 (52/174) | %33 (105/314) |
-| 💰 para girişi | %15 (15/102) | %19 (32/172) | %36 (108/301) |
-| 🤫 AGF sessiz | %21 (21/102) | %15 (26/172) | %9 (26/300) |
-| AGF'li model ilk 3'te | %9 (9/103) | %17 (29/174) | %85 (268/314) |
-| AGF'siz model ilk 3'te | %13 (13/103) | %18 (31/174) | %84 (264/314) |
-| pist yüzeyi değişti | %33 (33/99) | %35 (58/165) | %19 (58/304) |
-| mesafe ≥200 m değişti | %48 (48/99) | %45 (74/165) | %46 (141/304) |
+| jokey değişti | %72 (128/179) | %72 (127/177) | %59 (192/324) |
+| iç kulvar (start ≤3) | %30 (54/179) | %31 (54/177) | %33 (106/324) |
+| 💰 para girişi | %19 (33/177) | %18 (32/175) | %36 (113/311) |
+| 🤫 AGF sessiz | %15 (26/177) | %15 (26/175) | %9 (28/310) |
+| AGF'li model ilk 3'te | %16 (29/179) | %16 (29/177) | %86 (278/324) |
+| AGF'siz model ilk 3'te | %18 (33/179) | %18 (32/177) | %84 (273/324) |
+| pist yüzeyi değişti | %34 (58/170) | %35 (58/168) | %18 (58/314) |
+| mesafe ≥200 m değişti | %45 (77/170) | %45 (76/168) | %47 (148/314) |
 
 Not: örnek küçük; yorum için `BILGI.md` ve geçmiş veriyle (surpriz_ortak, surpriz_nerede) birlikte oku.
