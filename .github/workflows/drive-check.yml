@@ -2,11 +2,12 @@ name: Drive bağlantı kontrolü
 on:
   push:
     branches: [at-drive-check-52081755265]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 9
     steps:
       - name: Klasör yetkisini ve yükleme oturumunu doğrula
         env:
@@ -55,3 +56,36 @@ jobs:
               except Exception: reason=None
               raise SystemExit('HTTP '+str(err.code)+(' '+reason if reason in ('invalid_client','invalid_grant','unauthorized_client') else ''))
           except Exception as err: raise SystemExit(type(err).__name__)
+
+      - uses: actions/checkout@v4
+        if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        with:
+          ref: bcaa911a45372a4f17c45b124c3cd129eda42dbb
+          sparse-checkout: scripts
+          persist-credentials: false
+      - if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        run: python3 -m pip install 'google-auth[requests]==2.40.3'
+      - name: Yarış arşivine tek MP4 aktar ve doğrula
+        if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        env:
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
+        shell: python
+        run: |
+          import tempfile,sys,json,os
+          sys.path.insert(0,'scripts')
+          import video_yaz as v
+          os.environ['AT_DRIVE_WRITER']=json.dumps({k:os.environ.pop('AT_'+k.upper()).strip() for k in ('client_id','client_secret','refresh_token')})
+          try:
+              sessions=v.get_sessions()
+              ro,rw,folder=sessions
+              key='20261220_IZMIR_1'
+              if v.unique(ro,folder,key+'.mp4'):sys.exit('Already archived')
+              with tempfile.TemporaryDirectory() as stage:
+                  path,digest=v.prepare(sessions,key,'https://video-cdn.tjk.org/videoftp/2026/12/26122021_m.mp4',stage)
+                  print('Verified bytes',path.stat().st_size)
+          except Exception as exc:
+              sys.exit(type(exc).__name__ + (' '+str(exc) if isinstance(exc,v.ArchiveError) else ''))
