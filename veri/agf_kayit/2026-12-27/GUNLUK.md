@@ -17,6 +17,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İzmir | 2 | 14:01 | 1. | 6 | 6 | ✓ | ✓ | 0.2 | 6→6 | 6→6 |
 | İzmir | 3 | 14:31 | 1. | 8 | 8 | ✓ | ✓ | 0.71 | 8→8 | 8→8 |
 | İzmir | 3 | 14:31 | 2. | 8 | 8 | ✓ | ✓ | 0.25 | 8→8 | 8→8 |
+| İzmir | 4 | 15:00 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 4→1 | 1→1 |
+| İzmir | 4 | 15:00 | 2. | 1 | 1 | ✓ | ✓ | 0.83 | 4→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
@@ -24,3 +26,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İzmir 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:00): 1 ERGEN KG K DB TJK %3.65 / ebayi %3.58, 2 ESENGÜR KG DB SK TJK %22.48 / ebayi %22.49, 4 ÖZGÜNSULTAN KG DB SK ÖG TJK %10.43 / ebayi %10.32, 5 KIVIRCIKKIZ KG DB TJK %1.49 / ebayi %1.45, 6 COLEGA KG SK TJK %45.14 / ebayi %45.34
 - İzmir 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %10.54 / ebayi %10.34, 2 ŞİFNE EFESİ DB SK TJK %2.27 / ebayi %2.19, 3 BENDEME KG K DB GKR TJK %4.45 / ebayi %4.31, 4 GÜRSELHAN DB SKG SK TJK %13.28 / ebayi %13.07, 5 DEMİRNAL KG DB SK TJK %5.38 / ebayi %5.42, 6 COŞKUNTAY DB TJK %14.65 / ebayi %14.46, 8 NALDÖKEN AĞASI KG DB SK TJK %24.0 / ebayi %24.13, 9 EGE KARTALI KG DB SK TJK %1.23 / ebayi %1.18, 10 İHTİMAL KG K TJK %16.2 / ebayi %16.91
 - İzmir 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 KAZANCI KG DB GKR TJK %9.44 / ebayi %9.34, 2 ŞİFNE EFESİ DB SK TJK %1.77 / ebayi %1.75, 3 BENDEME KG K DB GKR TJK %3.81 / ebayi %3.77, 4 GÜRSELHAN DB SKG SK TJK %13.51 / ebayi %13.42, 5 DEMİRNAL KG DB SK TJK %4.79 / ebayi %4.74, 6 COŞKUNTAY DB TJK %15.02 / ebayi %14.87, 7 SARSALA KG DB SK TJK %6.98 / ebayi %6.94, 8 NALDÖKEN AĞASI KG DB SK TJK %28.48 / ebayi %28.73, 9 EGE KARTALI KG DB SK TJK %0.75 / ebayi %0.79, 10 İHTİMAL KG K TJK %15.45 / ebayi %15.66
+- İzmir 4. koşu (2. altılı; TJK görüntüsü 14:48, ebayi 15:00): 1 DARK GLORY DB SKG SK TJK %28.15 / ebayi %27.33, 2 EMPEROR K DB TJK %24.35 / ebayi %23.52, 3 DELİ ALPERİN OĞLU KG K DB TJK %13.2 / ebayi %13.26, 5 OTTOMAN TJK %4.68 / ebayi %5.13, 6 GOLDEN BEST SK TJK %4.9 / ebayi %5.49, 7 RÜZGARIN ESİNTİSİ  KG K TJK %15.35 / ebayi %15.89, 8 MIO ZIO KG DB SK TJK %8.36 / ebayi %8.74
