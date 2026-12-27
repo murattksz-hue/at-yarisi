@@ -32,7 +32,7 @@ jobs:
       - run: |
           python scripts/video_ses_test.py
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          python -m pip install faster-whisper==1.2.1
+          python -m pip install faster-whisper==1.2.1 google-api-python-client==2.169.0 'google-auth[requests]==2.40.3'
       - uses: actions/cache@v4
         with:
           path: /tmp/at-whisper
@@ -45,6 +45,12 @@ jobs:
           done
           echo '3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671  model.bin' | sha256sum -c -
       - run: python -u scripts/video_ses.py
+        env:
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
       - name: Yalnız spiker gözlemlerini kaydet
         env:
           GH_TOKEN: ${{ github.token }}
