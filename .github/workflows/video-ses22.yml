@@ -24,6 +24,7 @@ jobs:
           sparse-checkout: |
             scripts
             veri/video_analiz
+            veri/sonuc
             veri/video_ses
       - uses: actions/setup-python@v5
         with:

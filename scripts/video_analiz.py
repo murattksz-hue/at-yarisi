@@ -120,6 +120,48 @@ def read_video(race, url, key, sessions):
     return data
 
 
+def program_history(today,out,sessions):
+    from video_program import roster,previous
+    from itertools import islice
+    import tempfile
+    count=0
+    # Share the existing eight-race batch with the historical cursor.
+    failed=out/'program_deneme.json'
+    seen=json.loads(failed.read_text()) if failed.exists() else {}
+    seen={k:d for k,d in seen.items() if d==today.isoformat()}
+    candidates=previous(today,out,roster(today))
+    for key,ids in islice((p for p in candidates if p[0] not in seen),4):
+        seen[key]=today.isoformat()
+        failed.write_text(json.dumps(seen))
+        day,city,n=key.split('_')
+        try:
+            payload=fetch(day,'full/'+city+'.json')
+            race=next(r for r in payload['kosular'] if int(r['NO'])==int(n))
+            if race.get('TARIH')!=dt.datetime.strptime(day,'%Y%m%d').strftime('%d/%m/%Y'):continue
+            runners=[a for a in race['atlar'] if not a.get('KOSMAZ')]
+            if not ids.intersection(str(a.get('KOD')) for a in runners):continue
+            from video_sonuc import restore
+            restore(key,race)
+            if not any(str(a.get('SONUC'))=='1' for a in runners):continue
+            for field in ('VIDEO','emiVideoUrl'):
+                url=(race.get(field) or '').replace('http:','https:')
+                if not re.fullmatch(r'https://(video-cdn[.]tjk[.]org|tjk-vod[.]ercdn[.]net)/videoftp/[a-zA-Z0-9/_-]+[.]mp4',url):continue
+                try:
+                    from video_yaz import prepare
+                    with tempfile.TemporaryDirectory() as tmp:
+                        path,digest=prepare(sessions,key,url,tmp)
+                        result=analyse(race,path)
+                    if len(result['atlar'])!=len(runners) or result['video_saniye']<=0:continue
+                    result.update(video_kaynak='Drive',video_sha256=digest,resmi=context(race,payload.get('hava')))
+                    body=json.dumps(result,ensure_ascii=False,allow_nan=False)
+                    with (out/(key+'.json')).open('x') as f:f.write(body)
+                    count+=1
+                    print('Program geçmişi',key,flush=True)
+                    break
+                except sp.CalledProcessError:continue
+        except Exception as e:print('::warning::',key,type(e).__name__)
+    return count
+
 def main():
     from video_yaz import get_sessions
     try:
@@ -132,6 +174,9 @@ def main():
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     errors=0
     done=0
+    if sessions:
+        try:done=program_history(today,out,sessions)
+        except Exception as exc:print('::warning::Program geçmişi',type(exc).__name__)
     cursor=out/'geri_tarama.txt'
     archive=dt.date.fromisoformat(cursor.read_text().strip()) if cursor.exists() else today-dt.timedelta(days=4)
     dates=[today-dt.timedelta(days=i) for i in range(1,4)]
@@ -169,6 +214,9 @@ def main():
                 continue
             for r in races:
                 target=out/f"{day}_{h}_{int(r['NO'])}.json"
+                if current<today and r.get('TARIH')==current.strftime('%d/%m/%Y'):
+                    from video_sonuc import restore
+                    restore(target.stem,r)
                 if (target.exists() and json.loads(target.read_text()).get('surum')==2) or not any(str(a.get('SONUC'))=='1' for a in r['atlar']):
                     continue
                 if current==today:

@@ -30,5 +30,7 @@ def build(out):
             b=encode(records)
             index[month]=[hashlib.sha256(b).hexdigest(),len(records)]
             (root/f'{month}.json').write_bytes(b)
+    from video_esle import publish
+    publish(out,root,encode)
     if index:(root/'index.json').write_bytes(encode(index))
 if __name__=='__main__':build(Path('veri/video_analiz'))

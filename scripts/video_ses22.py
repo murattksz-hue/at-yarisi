@@ -114,6 +114,15 @@ def main():
                 daily=read(root/'analiz22'/(key[:8]+'.json')).get('kosular',{})
                 day=key[:8]
             data=report(key,video,sound,daily.get(key,{}))
+            if video:
+                from video_sonuc import winner
+                result=winner(key,video,root.parent)
+                if result:data['resmi_kazanan']=result
+            if video and sound:
+                from video_esle import match
+                flags,stats=match(key,video,sound)
+                if stats:
+                    data['ekran_anons']=dict(at_kodlari=sorted(flags),sayim=dict(stats),kesin_kimlik=False)
             data['arsiv_video_sha256']=files[name][0]['sha256Checksum']
             body=json.dumps(data,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
             created=archive(ro,drive,folder,files,key,body)

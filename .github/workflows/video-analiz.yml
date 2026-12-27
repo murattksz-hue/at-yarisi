@@ -23,6 +23,9 @@ jobs:
           sparse-checkout: |
             scripts
             veri/video_analiz
+            veri/sonuc
+            veri/at_gecmisi
+            veri/video_ses
             veri/galop
             veri/tahminler_10dk
           persist-credentials: false

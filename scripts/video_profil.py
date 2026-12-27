@@ -32,6 +32,12 @@ def build(records,out):
         writer=None
         for key,r in records:
             day,city,n=key.split('_')
+            from video_sonuc import winner
+            official=winner(key,r,out.parent)
+            if official and not any(str(a.get('SONUC'))=='1' for a in r['atlar']):
+                for a in r['atlar']:
+                    if str(a.get('KOD'))==official['kod'] and str(a.get('NO'))==official['no']:
+                        a['SONUC']='1'
             surface=r['pist']
             m=int(r['mesafe'])
             A=[a for a in r['atlar'] if a.get('KOD')]
