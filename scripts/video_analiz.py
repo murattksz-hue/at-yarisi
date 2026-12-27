@@ -93,14 +93,40 @@ def fetch(day,path):
     with urllib.request.urlopen(req,timeout=25) as res:
         return json.load(res)
 
+def drive_warning(exc):
+    reason = type(exc).__name__
+    for arg in exc.args:
+        if isinstance(arg, dict) and arg.get('error') in (
+                'unauthorized_client', 'invalid_client', 'invalid_grant', 'invalid_scope'):
+            reason = arg['error']
+    print('::warning::Drive aktarımı doğrulanamadı. TJK üzerinden analiz sürüyor.', reason, flush=True)
+
+
+def read_video(race, url, key, sessions):
+    if sessions:
+        import tempfile
+        from video_yaz import prepare
+        with tempfile.TemporaryDirectory() as stage:
+            try:
+                path, _ = prepare(sessions, key, url, stage)
+            except Exception as exc:
+                drive_warning(exc)
+            else:
+                data = analyse(race, path)
+                data['video_kaynak'] = 'Drive'
+                return data
+    data = analyse(race, url)
+    data['video_kaynak'] = 'TJK'
+    return data
+
+
 def main():
-    import tempfile
-    from video_yaz import get_sessions,prepare
+    from video_yaz import get_sessions
     try:
         sessions=get_sessions()
     except Exception as e:
-        print('::error::Drive yazma yetkisi kontrol edilemedi',type(e).__name__)
-        raise SystemExit(2)
+        drive_warning(e)
+        sessions=None
     out=Path('veri/video_analiz')
     out.mkdir(exist_ok=True,parents=True)
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
@@ -148,13 +174,7 @@ def main():
                     if not re.fullmatch(r'https://(video-cdn[.]tjk[.]org|tjk-vod[.]ercdn[.]net)/videoftp/[a-zA-Z0-9/_-]+[.]mp4',url):
                         continue
                     try:
-                        if sessions:
-                            with tempfile.TemporaryDirectory() as stage:
-                                path,digest=prepare(sessions,target.stem,url,stage)
-                                data=analyse(r,path)
-                                data['video_kaynak']='Drive'
-                        else:
-                            data=analyse(r,url)
+                        data=read_video(r,url,target.stem,sessions)
                         data['resmi']=context(r,payload.get('hava'))
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
