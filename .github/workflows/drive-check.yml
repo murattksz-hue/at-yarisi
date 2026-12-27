@@ -2,11 +2,12 @@ name: Drive bağlantı kontrolü
 on:
   push:
     branches: [at-drive-check-52081755265]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 9
     steps:
       - name: Klasör yetkisini ve yükleme oturumunu doğrula
         env:
@@ -44,14 +45,47 @@ jobs:
               token=json.load(u.urlopen('https://oauth2.googleapis.com/token',data,timeout=20))['access_token']
               print('OK OAuth')
               h={'Authorization':'Bearer '+token}
-              req=u.Request('https://www.googleapis.com/drive/v3/about?fields=storageQuota',headers=h)
-              quota=json.load(u.urlopen(req,timeout=20))['storageQuota']
-              import base64,subprocess,tempfile
-              values=[int(quota.get(k,-1)) for k in ['limit','usage','usageInDrive','usageInDriveTrash']]
-              with tempfile.NamedTemporaryFile() as f:
-                  f.write("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoUHVuTtsxqI0aqWJPnTk\njVzAg42V7QdqAFfJG9VR0vQ6WbslEToK1qLeEDOLyCTn3dnNDSnMUde4hWCFlOE9\nK5nD9Q3SDL692wfgXxEKPl9MPmF4d7iSI6DlK4c9BEz3oR5liloQvW9EtFWYijFm\nRJRbcNFFCwzS6Lkrv12JLkXiChfPVGQwdMRLwnGzamOLbl4gmwZXh/0j4VckAii3\nn43YsFZ4gbCyldS0mZo7fwXLrzEp3VKsgVdhs6oysr6RBwDUm/ezss8zqyhpWH+5\noKyTyJ0oKoxPOzk3yOYYxex2JZN8R2Gsn9njoaKhJ0Z8lwBxZ2wrh8WwtfmOA4tD\nqQIDAQAB\n-----END PUBLIC KEY-----\n".encode())
-                  f.flush()
-                  cipher=subprocess.check_output(['openssl','pkeyutl','-encrypt','-pubin','-inkey',f.name,'-pkeyopt','rsa_padding_mode:oaep'],input=json.dumps(values).encode())
-                  print('STORAGE_RESULT',base64.b64encode(cipher).decode())
+              m=json.load(u.urlopen(u.Request('https://www.googleapis.com/drive/v3/files/'+f+'?fields=id,trashed,ownedByMe,mimeType,capabilities(canAddChildren)',headers=h),timeout=20))
+              check(m['id']==f and not m['trashed'] and m['ownedByMe'] and m['mimeType']=='application/vnd.google-apps.folder' and m['capabilities']['canAddChildren'],'folder write')
+              h.update({'Content-Type':'application/json','X-Upload-Content-Type':'video/mp4'})
+              body=json.dumps(dict(name='kontrol.mp4',parents=[f],mimeType='video/mp4')).encode()
+              with u.urlopen(u.Request('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',body,h),timeout=20) as res:
+                  check(res.status==200 and bool(res.headers.get('Location')),'MP4 upload session')
+          except e.HTTPError as err:
+              try: reason=json.loads(err.read()).get('error')
+              except Exception: reason=None
+              raise SystemExit('HTTP '+str(err.code)+(' '+reason if reason in ('invalid_client','invalid_grant','unauthorized_client') else ''))
+          except Exception as err: raise SystemExit(type(err).__name__)
+
+      - uses: actions/checkout@v4
+        if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        with:
+          ref: bcaa911a45372a4f17c45b124c3cd129eda42dbb
+          sparse-checkout: scripts
+          persist-credentials: false
+      - if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        run: python3 -m pip install 'google-auth[requests]==2.40.3'
+      - name: Yarış arşivine tek MP4 aktar ve doğrula
+        if: github.run_attempt == 1 && github.event.head_commit.message == 'İzmir 20 Aralık 1. koşu için tek seferlik aktarım doğrulaması'
+        env:
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
+        shell: python
+        run: |
+          import tempfile,sys,json,os
+          sys.path.insert(0,'scripts')
+          import video_yaz as v
+          os.environ['AT_DRIVE_WRITER']=json.dumps({k:os.environ.pop('AT_'+k.upper()).strip() for k in ('client_id','client_secret','refresh_token')})
+          try:
+              sessions=v.get_sessions()
+              ro,rw,folder=sessions
+              key='20261220_IZMIR_1'
+              if v.unique(ro,folder,key+'.mp4'):sys.exit('Already archived')
+              with tempfile.TemporaryDirectory() as stage:
+                  path,digest=v.prepare(sessions,key,'https://video-cdn.tjk.org/videoftp/2026/12/26122021_m.mp4',stage)
+                  print('Verified bytes',path.stat().st_size)
           except Exception as exc:
-              sys.exit(type(exc).__name__)
+              sys.exit(type(exc).__name__ + (' '+str(exc) if isinstance(exc,v.ArchiveError) else ''))
