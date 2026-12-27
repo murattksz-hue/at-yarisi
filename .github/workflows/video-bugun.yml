@@ -1,0 +1,29 @@
+name: Güncel koşu videoları
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 7-20 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/video_bugun.py', '.github/workflows/video-bugun.yml']
+permissions:
+  contents: read
+concurrency:
+  group: video-bugun
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - run: python3 -m pip install 'google-auth[requests]==2.40.3'
+      - run: python3 -u scripts/video_bugun.py
+        env:
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
+          AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
+          AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}

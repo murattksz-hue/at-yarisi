@@ -134,6 +134,8 @@ def main():
     out=Path('veri/video_ses')
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
+        import datetime as dt
+        today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y%m%d')
         queue=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
@@ -141,7 +143,7 @@ def main():
             if path.exists() and json.loads(path.read_text()).get('ses_surum')==3:continue
             video=Path('veri/video_analiz')/path.name
             data=json.loads(video.read_text()) if video.exists() else {}
-            queue.append((bool(data.get('okunan_saniye')),key,item,data))
+            queue.append(((key[:8]!=today,bool(data.get('okunan_saniye'))),key,item,data))
         if not queue:return
         model=WhisperModel(os.environ['SES_MODEL'],device='cpu',compute_type='int8',cpu_threads=3)
         start=time.monotonic()

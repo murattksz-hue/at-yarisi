@@ -140,12 +140,14 @@ def main():
     failed=json.loads(retry.read_text()) if retry.exists() else {}
     due=sorted(d for d,t in failed.items() if t<today.isoformat())
     dates=list(dict.fromkeys(dates[:3]+[dt.date.fromisoformat(d) for d in due[:2]]+dates[3:]))
+    # Today's uploader owns Drive writes. Only consume verified clips here.
+    if sessions:dates.insert(0,today)
     for current in dates:
         previous_errors=errors
         if current<dt.date(2021,1,1):break
         day=current.strftime('%Y%m%d')
-        if current!=archive and failed.get(day)==today.isoformat():continue
-        failed[day]=today.isoformat()
+        if current not in (today,archive) and failed.get(day)==today.isoformat():continue
+        if current!=today:failed[day]=today.isoformat()
         try:
             cities=fetch(day,'yarislar.json')
         except Exception as exc:
@@ -169,12 +171,29 @@ def main():
                 target=out/f"{day}_{h}_{int(r['NO'])}.json"
                 if (target.exists() and json.loads(target.read_text()).get('surum')==2) or not any(str(a.get('SONUC'))=='1' for a in r['atlar']):
                     continue
+                if current==today:
+                    if r.get('TARIH')!=today.strftime('%d/%m/%Y'):continue
+                    from video_yaz import unique
+                    try:
+                        if not unique(sessions[0],sessions[2],target.stem+'.mp4'):continue
+                    except Exception as exc:
+                        drive_warning(exc)
+                        continue
                 for field in ['VIDEO','emiVideoUrl']:
                     url=(r.get(field) or '').replace('http:','https:')
                     if not re.fullmatch(r'https://(video-cdn[.]tjk[.]org|tjk-vod[.]ercdn[.]net)/videoftp/[a-zA-Z0-9/_-]+[.]mp4',url):
                         continue
                     try:
-                        data=read_video(r,url,target.stem,sessions)
+                        if current==today:
+                            from video_drive import download
+                            import tempfile
+                            with tempfile.TemporaryDirectory() as tmpdir:
+                                clip=Path(tmpdir)/(target.stem+'.mp4')
+                                download(sessions[0],unique(sessions[0],sessions[2],clip.name),clip)
+                                data=analyse(r,clip)
+                                data['video_kaynak']='Drive'
+                        else:
+                            data=read_video(r,url,target.stem,sessions)
                         data['resmi']=context(r,payload.get('hava'))
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
@@ -195,7 +214,7 @@ def main():
             if done>=8:
                 break
         if done>=8:
-            failed[day]=(today-dt.timedelta(days=1)).isoformat()
+            if current!=today:failed[day]=(today-dt.timedelta(days=1)).isoformat()
             break
         if errors==previous_errors:
             failed.pop(day,None)
