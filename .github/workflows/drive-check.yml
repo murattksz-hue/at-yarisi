@@ -10,7 +10,10 @@ jobs:
     steps:
       - name: Klasör yetkisini ve yükleme oturumunu doğrula
         env:
-          CFG: ${{ secrets.AT_DRIVE_WRITER }}
+          AT_CLIENT_ID: ${{ secrets.AT_CLIENT_ID }}
+          AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
+          AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
+          UPLOAD_KEY: ${{ secrets.AT_DRIVE_WRITER }}
           FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
         shell: python
         run: |
@@ -18,11 +21,22 @@ jobs:
           def check(ok,label):
               if not ok: raise SystemExit('FAIL '+label)
               print('OK '+label,flush=True)
-          check(bool(os.environ['CFG']),'secret')
-          try: c=json.loads(os.environ['CFG'])
-          except Exception: raise SystemExit('FAIL JSON')
+          import json,os
           keys=['client_id','client_secret','refresh_token']
-          check(isinstance(c,dict) and all(c.get(k) for k in keys),'JSON')
+          vals={k:os.environ.get('AT_'+k.upper(),'').strip() for k in keys}
+          if any(vals.values()):
+              c=vals
+          else:
+              try: c=json.loads(os.environ.get('UPLOAD_KEY','') or '{}')
+              except ValueError: raise SystemExit('AT_DRIVE_WRITER JSON hatası')
+              if not isinstance(c,dict): raise SystemExit('JSON hatası')
+              c={k:str(c.get(k,'')).strip() for k in keys}
+          for k,v in c.items():
+              if not v or any(ch.isspace() or ch in ['"',"'"] for ch in v):
+                  raise SystemExit('Eksik veya geçersiz: AT_'+k.upper())
+          if not c['client_id'].endswith('.apps.googleusercontent.com'):
+              raise SystemExit('AT_CLIENT_ID biçimi geçersiz')
+          print('OK separate' if any(vals.values()) else 'OK legacy')
           f=os.environ['FOLDER']
           check(bool(re.fullmatch('[A-Za-z0-9_-]+',f)),'folder config')
           try:
