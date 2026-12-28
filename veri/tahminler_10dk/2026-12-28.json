@@ -14289,6 +14289,2375 @@
      "at_carpan": 0.948
     }
    ]
+  },
+  "Bursa|9": {
+   "tip": {
+    "tur": "Şartlı 5",
+    "aile": "Şartlı",
+    "irk": "Arap",
+    "yas": "4+",
+    "mesafe": "1400",
+    "mesafe_band": "1400-1699",
+    "pist": "?"
+   },
+   "hip": "Bursa",
+   "kosu": 9,
+   "saat": "17:00",
+   "olusturma_tr": "2026-12-28T16:49:11+03:00",
+   "goruntu_utc": "1348",
+   "goruntu_koşuya_dk": 12,
+   "piyasa_kaynak": "AGF",
+   "secim_1": "CANASİLİM",
+   "secim_ilk3": [
+    "CANASİLİM",
+    "BAD REFTAR",
+    "SURERTAY"
+   ],
+   "surpriz_riski": "yüksek",
+   "risk_piyasa": "yüksek",
+   "risk_v2": "orta",
+   "surpriz_p": 0.378,
+   "liste_uzunlugu": 6,
+   "secim_liste": [
+    "CANASİLİM",
+    "BAD REFTAR",
+    "SURERTAY",
+    "BARBUDA",
+    "ÖMERİNOĞLU",
+    "ZEMBEREK"
+   ],
+   "guven": "düşük",
+   "atlar": [
+    {
+     "ad": "GÜROBASI",
+     "p_birlesik10": 0.0324,
+     "p_piyasa10": 0.0411,
+     "p_v9_agfli": 0.0057,
+     "p_v9_agfsiz": 0.0302,
+     "h2h": 0.029,
+     "tercih": {
+      "baba": "AYABAKAN",
+      "kendi_mesafe": {
+       "n": 63,
+       "birinci": 1,
+       "ilk3": 16
+      },
+      "baba_mesafe": {
+       "n": 766,
+       "birinci": 80,
+       "ae": 1.08,
+       "z": 0.7
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 42,
+       "birinci": 1,
+       "ilk3": 11
+      },
+      "baba_aile": {
+       "n": 589,
+       "birinci": 71,
+       "ae": 1.09,
+       "z": 0.8
+      },
+      "kendi_hip": {
+       "n": 27,
+       "birinci": 0,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 387,
+       "birinci": 38,
+       "ae": 1.16,
+       "z": 1.0
+      },
+      "annebaba": "TAMERİNOĞLU",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        415,
+        34,
+        0.92,
+        -0.5
+       ],
+       "1300-1400": [
+        718,
+        58,
+        0.9,
+        -0.9
+       ],
+       "1500-1700": [
+        359,
+        28,
+        0.88,
+        -0.7
+       ],
+       "1800-2100": [
+        548,
+        69,
+        1.09,
+        0.8
+       ],
+       "2200+": [
+        69,
+        7,
+        0.84,
+        -0.5
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        8,
+        1,
+        1
+       ],
+       "1300-1400": [
+        63,
+        1,
+        16
+       ],
+       "1500-1700": [
+        24,
+        1,
+        6
+       ],
+       "1800-2100": [
+        17,
+        1,
+        2
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        407,
+        47,
+        1.02,
+        0.1
+       ],
+       "1300-1400": [
+        766,
+        80,
+        1.08,
+        0.7
+       ],
+       "1500-1700": [
+        358,
+        34,
+        1.12,
+        0.7
+       ],
+       "1800-2100": [
+        463,
+        49,
+        0.96,
+        -0.3
+       ],
+       "2200+": [
+        76,
+        12,
+        1.22,
+        0.8
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.07,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      41,
+      0,
+      10
+     ],
+     "sicil_carpan": 0.947,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "AYABAKAN",
+      "baba_tip": "nötr",
+      "annebaba": "TAMERİNOĞLU",
+      "annebaba_tip": "uzun",
+      "anne": "KIZILGÜNEŞ",
+      "anne_tip": "uzun",
+      "mesafe": 1400,
+      "bugun": [
+       130,
+       7,
+       39
+      ],
+      "uzun": [
+       25,
+       2,
+       8
+      ],
+      "kisa": [
+       117,
+       6,
+       37
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.113,
+     "antrenor_carpan": 0.995,
+     "sahip_carpan": 1.0,
+     "at_carpan": 0.981
+    },
+    {
+     "ad": "AYDINEFESİ",
+     "p_birlesik10": 0.0274,
+     "p_piyasa10": 0.0338,
+     "p_v9_agfli": 0.0054,
+     "p_v9_agfsiz": 0.0517,
+     "h2h": 0.074,
+     "tercih": {
+      "baba": "ALİ RUHİ",
+      "kendi_mesafe": {
+       "n": 38,
+       "birinci": 6,
+       "ilk3": 7
+      },
+      "baba_mesafe": {
+       "n": 85,
+       "birinci": 7,
+       "ae": 1.08,
+       "z": 0.2
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 23,
+       "birinci": 4,
+       "ilk3": 7
+      },
+      "baba_aile": {
+       "n": 48,
+       "birinci": 5,
+       "ae": 1.19,
+       "z": 0.4
+      },
+      "kendi_hip": {
+       "n": 23,
+       "birinci": 2,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 96,
+       "birinci": 6,
+       "ae": 0.83,
+       "z": -0.5
+      },
+      "annebaba": "PEGASUS",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        48,
+        5,
+        1.19,
+        0.4
+       ],
+       "1300-1400": [
+        129,
+        15,
+        1.29,
+        1.1
+       ],
+       "1500-1700": [
+        39,
+        1,
+        0.3,
+        -1.4
+       ],
+       "1800-2100": [
+        103,
+        10,
+        0.97,
+        -0.1
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        10,
+        1,
+        1
+       ],
+       "1300-1400": [
+        38,
+        6,
+        7
+       ],
+       "1500-1700": [
+        7,
+        0,
+        1
+       ],
+       "1800-2100": [
+        5,
+        0,
+        2
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "1300-1400": [
+        85,
+        7,
+        1.08,
+        0.2
+       ],
+       "1800-2100": [
+        38,
+        2,
+        0.55,
+        -0.9
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.043,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      32,
+      3,
+      7
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "uzun",
+      "baba": "ALİ RUHİ",
+      "baba_tip": null,
+      "annebaba": "PEGASUS",
+      "annebaba_tip": "orta",
+      "anne": "KIRGÜLÜ",
+      "anne_tip": "veri yetersiz",
+      "mesafe": 1400,
+      "bugun": [
+       71,
+       9,
+       16
+      ],
+      "uzun": [
+       4,
+       0,
+       2
+      ],
+      "kisa": [
+       68,
+       9,
+       15
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.904,
+     "antrenor_carpan": 0.987,
+     "sahip_carpan": 0.897,
+     "at_carpan": 1.018
+    },
+    {
+     "ad": "GÜMBÜR ŞAH",
+     "p_birlesik10": 0.0112,
+     "p_piyasa10": 0.0209,
+     "p_v9_agfli": 0.0104,
+     "p_v9_agfsiz": 0.0373,
+     "h2h": -0.186,
+     "tercih": {
+      "baba": "GÜMBÜRGÜMBÜR",
+      "kendi_mesafe": {
+       "n": 11,
+       "birinci": 2,
+       "ilk3": 5
+      },
+      "baba_mesafe": {
+       "n": 610,
+       "birinci": 60,
+       "ae": 1.05,
+       "z": 0.4
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 5,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "baba_aile": {
+       "n": 429,
+       "birinci": 54,
+       "ae": 0.99,
+       "z": -0.1
+      },
+      "kendi_hip": {
+       "n": 10,
+       "birinci": 1,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 237,
+       "birinci": 17,
+       "ae": 0.8,
+       "z": -1.0
+      },
+      "annebaba": "CAŞ",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        497,
+        42,
+        0.91,
+        -0.7
+       ],
+       "1300-1400": [
+        838,
+        79,
+        0.92,
+        -0.8
+       ],
+       "1500-1700": [
+        483,
+        53,
+        1.02,
+        0.2
+       ],
+       "1800-2100": [
+        626,
+        63,
+        0.97,
+        -0.3
+       ],
+       "2200+": [
+        120,
+        16,
+        1.09,
+        0.4
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        9,
+        1,
+        3
+       ],
+       "1300-1400": [
+        11,
+        2,
+        5
+       ],
+       "1500-1700": [
+        3,
+        0,
+        0
+       ],
+       "1800-2100": [
+        6,
+        1,
+        1
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        525,
+        69,
+        1.1,
+        0.9
+       ],
+       "1300-1400": [
+        610,
+        60,
+        1.05,
+        0.4
+       ],
+       "1500-1700": [
+        225,
+        18,
+        0.8,
+        -1.1
+       ],
+       "1800-2100": [
+        167,
+        19,
+        1.24,
+        1.0
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.047,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      10,
+      1,
+      4
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "GÜMBÜRGÜMBÜR",
+      "baba_tip": "uzun",
+      "annebaba": "CAŞ",
+      "annebaba_tip": "nötr",
+      "anne": "SARIBİRGÜL",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       22,
+       3,
+       8
+      ],
+      "uzun": [
+       5,
+       0,
+       0
+      ],
+      "kisa": [
+       23,
+       3,
+       8
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.913,
+     "antrenor_carpan": 0.964,
+     "sahip_carpan": 1.037,
+     "at_carpan": 1.038
+    },
+    {
+     "ad": "KAPTAN ARAS",
+     "p_birlesik10": 0.005,
+     "p_piyasa10": 0.0095,
+     "p_v9_agfli": 0.0042,
+     "p_v9_agfsiz": 0.0122,
+     "h2h": 0.019,
+     "tercih": {
+      "baba": "ÖZHABER",
+      "kendi_mesafe": {
+       "n": 15,
+       "birinci": 3,
+       "ilk3": 5
+      },
+      "baba_mesafe": {
+       "n": 444,
+       "birinci": 53,
+       "ae": 1.18,
+       "z": 1.4
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 6,
+       "birinci": 1,
+       "ilk3": 1
+      },
+      "baba_aile": {
+       "n": 448,
+       "birinci": 49,
+       "ae": 0.84,
+       "z": -1.4
+      },
+      "kendi_hip": {
+       "n": 21,
+       "birinci": 3,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 342,
+       "birinci": 40,
+       "ae": 1.13,
+       "z": 0.9
+      },
+      "annebaba": "PEGASUS",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        48,
+        5,
+        1.19,
+        0.4
+       ],
+       "1300-1400": [
+        129,
+        15,
+        1.29,
+        1.1
+       ],
+       "1500-1700": [
+        39,
+        1,
+        0.3,
+        -1.4
+       ],
+       "1800-2100": [
+        103,
+        10,
+        0.97,
+        -0.1
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        8,
+        1,
+        3
+       ],
+       "1300-1400": [
+        15,
+        3,
+        5
+       ],
+       "1500-1700": [
+        3,
+        0,
+        0
+       ],
+       "1800-2100": [
+        6,
+        0,
+        0
+       ],
+       "2200+": [
+        1,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        241,
+        31,
+        1.08,
+        0.5
+       ],
+       "1300-1400": [
+        444,
+        53,
+        1.18,
+        1.4
+       ],
+       "1500-1700": [
+        218,
+        24,
+        1.0,
+        -0.0
+       ],
+       "1800-2100": [
+        313,
+        41,
+        1.03,
+        0.2
+       ],
+       "2200+": [
+        49,
+        4,
+        0.71,
+        -0.8
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.153,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      21,
+      3,
+      4
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "ÖZHABER",
+      "baba_tip": "nötr",
+      "annebaba": "PEGASUS",
+      "annebaba_tip": "orta",
+      "anne": "ALSELMA",
+      "anne_tip": "kisa",
+      "mesafe": 1400,
+      "bugun": [
+       25,
+       4,
+       8
+      ],
+      "uzun": [
+       5,
+       0,
+       0
+      ],
+      "kisa": [
+       25,
+       4,
+       8
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.908,
+     "antrenor_carpan": 1.019,
+     "sahip_carpan": 1.02,
+     "at_carpan": 1.053
+    },
+    {
+     "ad": "SAMET EFENDİ",
+     "p_birlesik10": 0.0339,
+     "p_piyasa10": 0.0408,
+     "p_v9_agfli": 0.003,
+     "p_v9_agfsiz": 0.0408,
+     "h2h": 0.115,
+     "tercih": {
+      "baba": "MENGÜBERT",
+      "kendi_mesafe": {
+       "n": 8,
+       "birinci": 2,
+       "ilk3": 4
+      },
+      "baba_mesafe": {
+       "n": 37,
+       "birinci": 7,
+       "ae": 2.2,
+       "z": 2.4
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 6,
+       "birinci": 0,
+       "ilk3": 5
+      },
+      "kendi_hip": {
+       "n": 1,
+       "birinci": 0,
+       "ilk3": 0
+      },
+      "annebaba": "BEYEFENDİ",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        85,
+        4,
+        0.66,
+        -0.9
+       ],
+       "1300-1400": [
+        143,
+        12,
+        0.85,
+        -0.6
+       ],
+       "1500-1700": [
+        67,
+        8,
+        1.08,
+        0.2
+       ],
+       "1800-2100": [
+        94,
+        10,
+        0.91,
+        -0.3
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        6,
+        1,
+        4
+       ],
+       "1300-1400": [
+        8,
+        2,
+        4
+       ],
+       "1500-1700": [
+        4,
+        1,
+        1
+       ],
+       "1800-2100": [
+        4,
+        0,
+        1
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "1300-1400": [
+        37,
+        7,
+        2.2,
+        2.4
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.382,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      1,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "MENGÜBERT",
+      "baba_tip": null,
+      "annebaba": "BEYEFENDİ",
+      "annebaba_tip": "nötr",
+      "anne": "SARIGOBAK",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       18,
+       4,
+       9
+      ],
+      "uzun": [
+       4,
+       0,
+       1
+      ],
+      "kisa": [
+       18,
+       4,
+       9
+      ]
+     },
+     "mesafe_carpan": 1.072,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.006,
+     "antrenor_carpan": 0.906,
+     "sahip_carpan": 1.002,
+     "at_carpan": 1.062
+    },
+    {
+     "ad": "ZEMBEREK",
+     "p_birlesik10": 0.0627,
+     "p_piyasa10": 0.0714,
+     "p_v9_agfli": 0.0148,
+     "p_v9_agfsiz": 0.0653,
+     "h2h": 0.013,
+     "tercih": {
+      "baba": "DİLİRAN",
+      "kendi_mesafe": {
+       "n": 15,
+       "birinci": 2,
+       "ilk3": 6
+      },
+      "baba_mesafe": {
+       "n": 517,
+       "birinci": 53,
+       "ae": 1.01,
+       "z": 0.0
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 7,
+       "birinci": 0,
+       "ilk3": 1
+      },
+      "baba_aile": {
+       "n": 332,
+       "birinci": 31,
+       "ae": 0.98,
+       "z": -0.2
+      },
+      "kendi_hip": {
+       "n": 7,
+       "birinci": 1,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 197,
+       "birinci": 16,
+       "ae": 1.07,
+       "z": 0.3
+      },
+      "annebaba": "ODİNHAN",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        378,
+        28,
+        0.78,
+        -1.5
+       ],
+       "1300-1400": [
+        584,
+        51,
+        0.91,
+        -0.8
+       ],
+       "1500-1700": [
+        328,
+        31,
+        0.95,
+        -0.3
+       ],
+       "1800-2100": [
+        432,
+        37,
+        0.79,
+        -1.6
+       ],
+       "2200+": [
+        51,
+        8,
+        1.17,
+        0.5
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        11,
+        2,
+        3
+       ],
+       "1300-1400": [
+        15,
+        2,
+        6
+       ],
+       "1500-1700": [
+        4,
+        0,
+        0
+       ],
+       "1800-2100": [
+        6,
+        0,
+        1
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        359,
+        33,
+        0.94,
+        -0.4
+       ],
+       "1300-1400": [
+        517,
+        53,
+        1.01,
+        0.0
+       ],
+       "1500-1700": [
+        211,
+        21,
+        1.1,
+        0.5
+       ],
+       "1800-2100": [
+        195,
+        20,
+        1.04,
+        0.2
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.005,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      7,
+      1,
+      4
+     ],
+     "sicil_carpan": 1.09,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "DİLİRAN",
+      "baba_tip": "nötr",
+      "annebaba": "ODİNHAN",
+      "annebaba_tip": "nötr",
+      "anne": "TUNÇKANAT",
+      "anne_tip": "orta",
+      "mesafe": 1400,
+      "bugun": [
+       29,
+       4,
+       9
+      ],
+      "uzun": [
+       6,
+       0,
+       1
+      ],
+      "kisa": [
+       28,
+       4,
+       9
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.026,
+     "antrenor_carpan": 0.994,
+     "sahip_carpan": 1.042,
+     "at_carpan": 1.017
+    },
+    {
+     "ad": "ÖMERİNOĞLU",
+     "p_birlesik10": 0.0681,
+     "p_piyasa10": 0.0876,
+     "p_v9_agfli": 0.0175,
+     "p_v9_agfsiz": 0.1236,
+     "h2h": -0.038,
+     "tercih": {
+      "baba": "ORÇUN",
+      "kendi_mesafe": {
+       "n": 14,
+       "birinci": 2,
+       "ilk3": 5
+      },
+      "baba_mesafe": {
+       "n": 313,
+       "birinci": 30,
+       "ae": 1.14,
+       "z": 0.8
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 4,
+       "birinci": 0,
+       "ilk3": 3
+      },
+      "baba_aile": {
+       "n": 292,
+       "birinci": 32,
+       "ae": 1.01,
+       "z": 0.1
+      },
+      "kendi_hip": {
+       "n": 0
+      },
+      "baba_hip": {
+       "n": 64,
+       "birinci": 5,
+       "ae": 0.9,
+       "z": -0.3
+      },
+      "annebaba": "AYABAKAN",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        299,
+        33,
+        1.06,
+        0.4
+       ],
+       "1300-1400": [
+        484,
+        49,
+        0.98,
+        -0.1
+       ],
+       "1500-1700": [
+        192,
+        22,
+        1.16,
+        0.8
+       ],
+       "1800-2100": [
+        296,
+        27,
+        1.03,
+        0.2
+       ],
+       "2200+": [
+        56,
+        8,
+        1.27,
+        0.8
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        10,
+        1,
+        4
+       ],
+       "1300-1400": [
+        14,
+        2,
+        5
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        3,
+        1,
+        1
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        206,
+        22,
+        1.07,
+        0.4
+       ],
+       "1300-1400": [
+        313,
+        30,
+        1.14,
+        0.8
+       ],
+       "1500-1700": [
+        137,
+        13,
+        1.19,
+        0.7
+       ],
+       "1800-2100": [
+        243,
+        28,
+        1.16,
+        0.9
+       ],
+       "2200+": [
+        33,
+        1,
+        0.32,
+        -1.3
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.112,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      0,
+      0,
+      0
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "ORÇUN",
+      "baba_tip": "nötr",
+      "annebaba": "AYABAKAN",
+      "annebaba_tip": "nötr",
+      "anne": "RÜZGAR YELE",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       22,
+       3,
+       8
+      ],
+      "uzun": [
+       3,
+       1,
+       1
+      ],
+      "kisa": [
+       24,
+       3,
+       9
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.995,
+     "antrenor_carpan": 1.001,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.04
+    },
+    {
+     "ad": "BAD REFTAR",
+     "p_birlesik10": 0.1655,
+     "p_piyasa10": 0.1355,
+     "p_v9_agfli": 0.0318,
+     "p_v9_agfsiz": 0.0921,
+     "h2h": 0.064,
+     "tercih": {
+      "baba": "EMBİR HAN",
+      "kendi_mesafe": {
+       "n": 12,
+       "birinci": 3,
+       "ilk3": 5
+      },
+      "baba_mesafe": {
+       "n": 249,
+       "birinci": 30,
+       "ae": 1.25,
+       "z": 1.4
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 13,
+       "birinci": 3,
+       "ilk3": 7
+      },
+      "baba_aile": {
+       "n": 208,
+       "birinci": 31,
+       "ae": 1.26,
+       "z": 1.5
+      },
+      "kendi_hip": {
+       "n": 8,
+       "birinci": 2,
+       "ilk3": 4
+      },
+      "baba_hip": {
+       "n": 158,
+       "birinci": 16,
+       "ae": 1.16,
+       "z": 0.7
+      },
+      "annebaba": "KURTEL",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        34,
+        4,
+        1.49,
+        0.9
+       ],
+       "1300-1400": [
+        44,
+        4,
+        1.48,
+        0.8
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        11,
+        4,
+        7
+       ],
+       "1300-1400": [
+        12,
+        3,
+        5
+       ],
+       "1500-1700": [
+        2,
+        0,
+        1
+       ],
+       "1800-2100": [
+        0,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        154,
+        26,
+        1.47,
+        2.3
+       ],
+       "1300-1400": [
+        249,
+        30,
+        1.25,
+        1.4
+       ],
+       "1500-1700": [
+        92,
+        9,
+        0.87,
+        -0.5
+       ],
+       "1800-2100": [
+        90,
+        13,
+        1.49,
+        1.6
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.19,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      8,
+      2,
+      4
+     ],
+     "sicil_carpan": 1.09,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "EMBİR HAN",
+      "baba_tip": "uzun",
+      "annebaba": "KURTEL",
+      "annebaba_tip": null,
+      "anne": "EMİRHATUN",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       25,
+       7,
+       13
+      ],
+      "uzun": [
+       0,
+       0,
+       0
+      ],
+      "kisa": [
+       23,
+       7,
+       12
+      ]
+     },
+     "mesafe_carpan": 1.072,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.975,
+     "antrenor_carpan": 0.937,
+     "sahip_carpan": 0.978,
+     "at_carpan": 1.094
+    },
+    {
+     "ad": "BARBUDA",
+     "p_birlesik10": 0.1066,
+     "p_piyasa10": 0.121,
+     "p_v9_agfli": 0.018,
+     "p_v9_agfsiz": 0.0928,
+     "h2h": 0.119,
+     "tercih": {
+      "baba": "ARHANBEY",
+      "kendi_mesafe": {
+       "n": 32,
+       "birinci": 3,
+       "ilk3": 12
+      },
+      "baba_mesafe": {
+       "n": 84,
+       "birinci": 6,
+       "ae": 1.03,
+       "z": 0.1
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 27,
+       "birinci": 4,
+       "ilk3": 11
+      },
+      "baba_aile": {
+       "n": 51,
+       "birinci": 5,
+       "ae": 1.34,
+       "z": 0.7
+      },
+      "kendi_hip": {
+       "n": 53,
+       "birinci": 6,
+       "ilk3": 21
+      },
+      "baba_hip": {
+       "n": 110,
+       "birinci": 8,
+       "ae": 1.06,
+       "z": 0.2
+      },
+      "annebaba": "BİLGİN",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        688,
+        81,
+        1.15,
+        1.4
+       ],
+       "1300-1400": [
+        1167,
+        130,
+        1.16,
+        1.9
+       ],
+       "1500-1700": [
+        591,
+        54,
+        0.95,
+        -0.4
+       ],
+       "1800-2100": [
+        963,
+        102,
+        1.04,
+        0.4
+       ],
+       "2200+": [
+        166,
+        20,
+        1.04,
+        0.2
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        9,
+        1,
+        5
+       ],
+       "1300-1400": [
+        32,
+        3,
+        12
+       ],
+       "1500-1700": [
+        7,
+        1,
+        1
+       ],
+       "1800-2100": [
+        14,
+        2,
+        4
+       ],
+       "2200+": [
+        4,
+        0,
+        2
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        47,
+        4,
+        1.15,
+        0.3
+       ],
+       "1300-1400": [
+        84,
+        6,
+        1.03,
+        0.1
+       ],
+       "1800-2100": [
+        33,
+        4,
+        2.06,
+        1.6
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.014,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      53,
+      6,
+      21
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "ARHANBEY",
+      "baba_tip": null,
+      "annebaba": "BİLGİN",
+      "annebaba_tip": "kisa",
+      "anne": "TAMBORA",
+      "anne_tip": "nötr",
+      "mesafe": 1400,
+      "bugun": [
+       44,
+       5,
+       18
+      ],
+      "uzun": [
+       12,
+       1,
+       4
+      ],
+      "kisa": [
+       44,
+       5,
+       18
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.0,
+     "antrenor_carpan": 0.987,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.041
+    },
+    {
+     "ad": "CANASİLİM",
+     "p_birlesik10": 0.2728,
+     "p_piyasa10": 0.2247,
+     "p_v9_agfli": 0.8414,
+     "p_v9_agfsiz": 0.1805,
+     "h2h": 0.182,
+     "tercih": {
+      "baba": "SEMEND",
+      "kendi_mesafe": {
+       "n": 9,
+       "birinci": 1,
+       "ilk3": 4
+      },
+      "baba_mesafe": {
+       "n": 209,
+       "birinci": 16,
+       "ae": 0.77,
+       "z": -1.2
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 19,
+       "birinci": 3,
+       "ilk3": 9
+      },
+      "baba_aile": {
+       "n": 165,
+       "birinci": 18,
+       "ae": 1.2,
+       "z": 0.9
+      },
+      "kendi_hip": {
+       "n": 20,
+       "birinci": 2,
+       "ilk3": 10
+      },
+      "baba_hip": {
+       "n": 88,
+       "birinci": 5,
+       "ae": 0.58,
+       "z": -1.4
+      },
+      "annebaba": "EMAEL (PL)",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        139,
+        21,
+        1.37,
+        1.7
+       ],
+       "1300-1400": [
+        265,
+        24,
+        0.93,
+        -0.4
+       ],
+       "1500-1700": [
+        168,
+        10,
+        0.56,
+        -2.1
+       ],
+       "1800-2100": [
+        329,
+        38,
+        1.26,
+        1.6
+       ],
+       "2200+": [
+        43,
+        7,
+        1.53,
+        1.2
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        2,
+        1,
+        1
+       ],
+       "1300-1400": [
+        9,
+        1,
+        4
+       ],
+       "1500-1700": [
+        6,
+        0,
+        3
+       ],
+       "1800-2100": [
+        24,
+        4,
+        12
+       ],
+       "2200+": [
+        1,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        112,
+        7,
+        0.72,
+        -0.9
+       ],
+       "1300-1400": [
+        209,
+        16,
+        0.77,
+        -1.2
+       ],
+       "1500-1700": [
+        93,
+        9,
+        0.88,
+        -0.5
+       ],
+       "1800-2100": [
+        177,
+        25,
+        1.56,
+        2.4
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.205,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      20,
+      2,
+      10
+     ],
+     "sicil_carpan": 1.09,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "SEMEND",
+      "baba_tip": "uzun",
+      "annebaba": "EMAEL (PL)",
+      "annebaba_tip": "kisa",
+      "anne": "NURDANGÜZEL",
+      "anne_tip": "veri yetersiz",
+      "mesafe": 1400,
+      "bugun": [
+       16,
+       2,
+       8
+      ],
+      "uzun": [
+       20,
+       2,
+       9
+      ],
+      "kisa": [
+       12,
+       2,
+       5
+      ]
+     },
+     "mesafe_carpan": 1.03,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.109,
+     "antrenor_carpan": 1.0,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.03
+    },
+    {
+     "ad": "SURERTAY",
+     "p_birlesik10": 0.1637,
+     "p_piyasa10": 0.1406,
+     "p_v9_agfli": 0.0235,
+     "p_v9_agfsiz": 0.2036,
+     "h2h": 0.119,
+     "tercih": {
+      "baba": "BESLENEY",
+      "kendi_mesafe": {
+       "n": 10,
+       "birinci": 3,
+       "ilk3": 4
+      },
+      "baba_mesafe": {
+       "n": 128,
+       "birinci": 13,
+       "ae": 1.01,
+       "z": 0.0
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 25,
+       "birinci": 6,
+       "ilk3": 16
+      },
+      "baba_aile": {
+       "n": 123,
+       "birinci": 14,
+       "ae": 1.27,
+       "z": 1.0
+      },
+      "kendi_hip": {
+       "n": 33,
+       "birinci": 8,
+       "ilk3": 19
+      },
+      "baba_hip": {
+       "n": 131,
+       "birinci": 16,
+       "ae": 1.15,
+       "z": 0.6
+      },
+      "annebaba": "ONURKAAN",
+      "annebaba_mesafe_hepsi": {
+       "≤1200": [
+        86,
+        10,
+        1.01,
+        0.0
+       ],
+       "1300-1400": [
+        112,
+        13,
+        1.27,
+        1.0
+       ],
+       "1500-1700": [
+        45,
+        5,
+        1.19,
+        0.4
+       ],
+       "1800-2100": [
+        51,
+        6,
+        0.87,
+        -0.4
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        6,
+        1,
+        4
+       ],
+       "1300-1400": [
+        10,
+        3,
+        4
+       ],
+       "1500-1700": [
+        6,
+        0,
+        1
+       ],
+       "1800-2100": [
+        18,
+        3,
+        10
+       ],
+       "2200+": [
+        5,
+        1,
+        2
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        71,
+        4,
+        0.68,
+        -0.8
+       ],
+       "1300-1400": [
+        128,
+        13,
+        1.01,
+        0.0
+       ],
+       "1500-1700": [
+        95,
+        6,
+        0.8,
+        -0.6
+       ],
+       "1800-2100": [
+        155,
+        14,
+        1.02,
+        0.1
+       ],
+       "2200+": [
+        41,
+        2,
+        0.63,
+        -0.7
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.007,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      33,
+      8,
+      19
+     ],
+     "sicil_carpan": 1.09,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "BESLENEY",
+      "baba_tip": "nötr",
+      "annebaba": "ONURKAAN",
+      "annebaba_tip": "veri yetersiz",
+      "anne": "ECEBALIN",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       18,
+       4,
+       8
+      ],
+      "uzun": [
+       22,
+       4,
+       11
+      ],
+      "kisa": [
+       17,
+       4,
+       9
+      ]
+     },
+     "mesafe_carpan": 1.041,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 1.036,
+     "antrenor_carpan": 1.0,
+     "sahip_carpan": 1.023,
+     "at_carpan": 1.024
+    },
+    {
+     "ad": "EL FURAT",
+     "p_birlesik10": 0.0071,
+     "p_piyasa10": 0.0103,
+     "p_v9_agfli": 0.0045,
+     "p_v9_agfsiz": 0.0239,
+     "h2h": -0.136,
+     "tercih": {
+      "baba": "RED ROSE",
+      "kendi_mesafe": {
+       "n": 21,
+       "birinci": 3,
+       "ilk3": 8
+      },
+      "baba_mesafe": {
+       "n": 36,
+       "birinci": 4,
+       "ae": 1.29,
+       "z": 0.6
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 15,
+       "birinci": 0,
+       "ilk3": 4
+      },
+      "kendi_hip": {
+       "n": 43,
+       "birinci": 4,
+       "ilk3": 15
+      },
+      "baba_hip": {
+       "n": 44,
+       "birinci": 4,
+       "ae": 1.01,
+       "z": 0.0
+      },
+      "annebaba": "KOBRA",
+      "annebaba_mesafe_hepsi": {
+       "1300-1400": [
+        45,
+        6,
+        1.54,
+        1.2
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        8,
+        0,
+        3
+       ],
+       "1300-1400": [
+        21,
+        3,
+        8
+       ],
+       "1500-1700": [
+        4,
+        0,
+        2
+       ],
+       "1800-2100": [
+        16,
+        0,
+        3
+       ],
+       "2200+": [
+        1,
+        1,
+        1
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "1300-1400": [
+        36,
+        4,
+        1.29,
+        0.6
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": 0.107,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      43,
+      4,
+      15
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "RED ROSE",
+      "baba_tip": null,
+      "annebaba": "KOBRA",
+      "annebaba_tip": "veri yetersiz",
+      "anne": "ALYA EYLÜL",
+      "anne_tip": "nötr",
+      "mesafe": 1400,
+      "bugun": [
+       31,
+       3,
+       12
+      ],
+      "uzun": [
+       11,
+       1,
+       3
+      ],
+      "kisa": [
+       31,
+       3,
+       12
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.92,
+     "antrenor_carpan": 0.951,
+     "sahip_carpan": 1.002,
+     "at_carpan": 0.99
+    },
+    {
+     "ad": "OĞLUM KUTAY",
+     "p_birlesik10": 0.0378,
+     "p_piyasa10": 0.0552,
+     "p_v9_agfli": 0.0177,
+     "p_v9_agfsiz": 0.0409,
+     "h2h": -0.154,
+     "tercih": {
+      "baba": "DEMİRDÖVEN",
+      "kendi_mesafe": {
+       "n": 4,
+       "birinci": 1,
+       "ilk3": 2
+      },
+      "baba_mesafe": {
+       "n": 325,
+       "birinci": 28,
+       "ae": 1.16,
+       "z": 0.9
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 4,
+       "birinci": 1,
+       "ilk3": 1
+      },
+      "baba_aile": {
+       "n": 285,
+       "birinci": 23,
+       "ae": 0.84,
+       "z": -1.0
+      },
+      "kendi_hip": {
+       "n": 7,
+       "birinci": 1,
+       "ilk3": 2
+      },
+      "baba_hip": {
+       "n": 139,
+       "birinci": 9,
+       "ae": 1.04,
+       "z": 0.1
+      },
+      "annebaba": "KARATAŞ",
+      "annebaba_mesafe_hepsi": {},
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        1,
+        0,
+        0
+       ],
+       "1300-1400": [
+        4,
+        1,
+        2
+       ],
+       "1500-1700": [
+        0,
+        0,
+        0
+       ],
+       "1800-2100": [
+        3,
+        0,
+        0
+       ],
+       "2200+": [
+        0,
+        0,
+        0
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "≤1200": [
+        272,
+        26,
+        1.16,
+        0.8
+       ],
+       "1300-1400": [
+        325,
+        28,
+        1.16,
+        0.9
+       ],
+       "1500-1700": [
+        136,
+        6,
+        0.52,
+        -1.8
+       ],
+       "1800-2100": [
+        178,
+        11,
+        0.6,
+        -1.9
+       ]
+      },
+      "mesafe_uyum": "uyumlu",
+      "baba_log_ae": 0.126,
+      "hedef": true,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      7,
+      1,
+      2
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "kisa",
+      "baba": "DEMİRDÖVEN",
+      "baba_tip": "kisa",
+      "annebaba": "KARATAŞ",
+      "annebaba_tip": null,
+      "anne": "BİRSENLİ",
+      "anne_tip": null,
+      "mesafe": 1400,
+      "bugun": [
+       5,
+       1,
+       2
+      ],
+      "uzun": [
+       1,
+       0,
+       0
+      ],
+      "kisa": [
+       5,
+       1,
+       2
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.968,
+     "antrenor_carpan": 0.937,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.096
+    },
+    {
+     "ad": "ŞAH DRAGON",
+     "p_birlesik10": 0.0059,
+     "p_piyasa10": 0.0074,
+     "p_v9_agfli": 0.0021,
+     "p_v9_agfsiz": 0.0052,
+     "h2h": -0.222,
+     "tercih": {
+      "baba": "ŞAH ŞEHRİYAR",
+      "kendi_mesafe": {
+       "n": 18,
+       "birinci": 0,
+       "ilk3": 2
+      },
+      "baba_mesafe": {
+       "n": 39,
+       "birinci": 0,
+       "ae": 0.0,
+       "z": -1.5
+      },
+      "kendi_pist": {
+       "n": 0
+      },
+      "kendi_aile": {
+       "n": 26,
+       "birinci": 2,
+       "ilk3": 6
+      },
+      "baba_aile": {
+       "n": 63,
+       "birinci": 3,
+       "ae": 0.53,
+       "z": -1.2
+      },
+      "kendi_hip": {
+       "n": 18,
+       "birinci": 1,
+       "ilk3": 3
+      },
+      "baba_hip": {
+       "n": 55,
+       "birinci": 4,
+       "ae": 0.99,
+       "z": -0.0
+      },
+      "annebaba": "TUNÇSTAR",
+      "annebaba_mesafe_hepsi": {
+       "1300-1400": [
+        33,
+        2,
+        0.96,
+        -0.1
+       ],
+       "1800-2100": [
+        32,
+        4,
+        1.54,
+        0.9
+       ]
+      },
+      "kendi_mesafe_hepsi": {
+       "≤1200": [
+        4,
+        0,
+        1
+       ],
+       "1300-1400": [
+        18,
+        0,
+        2
+       ],
+       "1500-1700": [
+        7,
+        1,
+        2
+       ],
+       "1800-2100": [
+        18,
+        3,
+        6
+       ],
+       "2200+": [
+        3,
+        1,
+        1
+       ]
+      },
+      "baba_mesafe_hepsi": {
+       "1300-1400": [
+        39,
+        0,
+        0.0,
+        -1.5
+       ],
+       "1800-2100": [
+        62,
+        7,
+        1.5,
+        1.2
+       ]
+      },
+      "mesafe_uyum": null,
+      "baba_log_ae": -0.323,
+      "hedef": false,
+      "baslik": {
+       "mesafe": "1300-1400",
+       "pist": "?",
+       "aile": "Şartlı",
+       "hip": "Bursa"
+      }
+     },
+     "sicil": [
+      48,
+      6,
+      16
+     ],
+     "sicil_carpan": 1.0,
+     "mesafe_sicil": {
+      "tip": "karma",
+      "baba": "ŞAH ŞEHRİYAR",
+      "baba_tip": "uzun",
+      "annebaba": "TUNÇSTAR",
+      "annebaba_tip": null,
+      "anne": "LAPİS",
+      "anne_tip": "orta",
+      "mesafe": 1400,
+      "bugun": [
+       72,
+       7,
+       25
+      ],
+      "uzun": [
+       38,
+       6,
+       13
+      ],
+      "kisa": [
+       64,
+       7,
+       23
+      ]
+     },
+     "mesafe_carpan": 1.0,
+     "apranti_carpan": 1.0,
+     "jokey_carpan": 0.973,
+     "antrenor_carpan": 0.987,
+     "sahip_carpan": 1.0,
+     "at_carpan": 1.033
+    }
+   ]
   }
  }
 }
