@@ -18,6 +18,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 3 | 13:02 | 1. | 2 | 2 | ✓ | ✓ | 0.05 | 2→2 | 2→2 |
 | Bursa | 4 | 13:31 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 2→4 | 2→4 |
 | Bursa | 4 | 13:31 | 2. | 4 | 4 | ✓ | ✓ | 0.0 | 2→4 | 2→4 |
+| Bursa | 5 | 14:01 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 1→4 | 1→4 |
+| Bursa | 5 | 14:01 | 2. | 4 | 4 | ✓ | ✓ | 0.0 | 1→4 | 1→4 |
 
 ### Farklı çıkan atlar
 
