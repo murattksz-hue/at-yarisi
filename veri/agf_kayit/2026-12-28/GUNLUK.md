@@ -30,6 +30,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Şanlıurfa | 3 | 18:05 | 2. | 4 | 4 | ✓ | ✓ | 1.86 | 4→4 | 4→4 |
 | Şanlıurfa | 4 | 18:32 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | Şanlıurfa | 4 | 18:32 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| Şanlıurfa | 5 | 19:02 | 1. | 4 | 4 | ✓ | ✓ | 0.0 | 10→4 | 10→4 |
+| Şanlıurfa | 5 | 19:02 | 2. | 4 | 4 | ✓ | ✓ | 0.1 | 3→4 | 3→4 |
 
 ### Farklı çıkan atlar
 
@@ -42,3 +44,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Şanlıurfa 3. koşu: ebayi'de eşleşmeyen at: LARALİVA KG K DB
 - Şanlıurfa 3. koşu (2. altılı; TJK görüntüsü 17:16, ebayi 18:05): 1 ÇELİK STAR KG DB SK TJK %1.8 / ebayi %1.78, 2 LION OF THE NORTH DB SKG SK TJK %8.33 / ebayi %8.35, 3 POWER OF IRON KG K DB TJK %2.93 / ebayi %3.1, 4 KURTTEKİN OĞLU KG SK TJK %68.62 / ebayi %67.24, 5 GHOSHA KG DB SK TJK %1.45 / ebayi %3.31, 6 WIND CITY DB SKG SK TJK %7.2 / ebayi %6.95, 7 DOLAR SKG SK TJK %1.87 / ebayi %1.73, 8 DESERT MASTER KG SK TJK %2.93 / ebayi %3.08, 9 GARGARON KG K TJK %0.7 / ebayi %0.63, 10 DİREN KAPORTACI KG K DB TJK %0.37 / ebayi %0.3, 11 NORTHERN TOUCH KG K DB TJK %3.52 / ebayi %3.41
 - Şanlıurfa 3. koşu: ebayi'de eşleşmeyen at: LARALİVA KG K DB
+- Şanlıurfa 5. koşu (2. altılı; TJK görüntüsü 19:02, ebayi 19:02): 1 SON OF SAINT DB SKG SK TJK %1.74 / ebayi %1.71, 2 KING ANCESTOR DB SKG SK TJK %9.19 / ebayi %9.25, 3 AŞAN GOLD DB SKG SK TJK %8.01 / ebayi %8.0, 4 ROYALGUARD SK TJK %28.71 / ebayi %28.65, 5 BERMEDEE KG K DB TJK %13.99 / ebayi %14.0, 6 BAKTAGÖR DB SK TJK %7.96 / ebayi %7.95, 7 UNSEEN POWER KG DB SK TJK %3.68 / ebayi %3.65, 8 NOBLE STORM KG SK TJK %1.4 / ebayi %1.41, 9 ZAEDNO KG K DB TJK %3.48 / ebayi %3.5, 10 RÜZGARIN SESİ KG DB SK TJK %3.67 / ebayi %3.61, 11 KING BOREAS DB SKG SK TJK %6.07 / ebayi %6.08, 12 DARK REIGN KG DB SK TJK %1.91 / ebayi %1.9, 13 DEEP WOODS DB SKG SK TJK %9.11 / ebayi %9.21, 14 AEMOND DB SK TJK %1.09 / ebayi %1.08
