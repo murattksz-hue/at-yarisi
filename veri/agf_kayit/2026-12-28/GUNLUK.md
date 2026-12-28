@@ -26,6 +26,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Bursa | 8 | 15:31 | 2. | 8 | 8 | ✓ | ✓ | 0.0 | 7→8 | 7→8 |
 | Bursa | 9 | 16:02 | 2. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 10→10 |
 | Şanlıurfa | 2 | 17:31 | 1. | 5 | 5 | ✓ | ✓ | 0.65 | 5→5 | 5→5 |
+| Şanlıurfa | 3 | 18:05 | 1. | 4 | 4 | ✓ | ✗ | 8.88 | 4→4 | 4→4 |
+| Şanlıurfa | 3 | 18:05 | 2. | 4 | 4 | ✓ | ✓ | 1.86 | 4→4 | 4→4 |
 
 ### Farklı çıkan atlar
 
@@ -34,3 +36,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Bursa 3. koşu (1. altılı; TJK görüntüsü 13:01, ebayi 13:01): 1 BIG AVALANCHE DB SK TJK %4.43 / ebayi %4.45, 2 LADY CLASSMAN KG DB SK TJK %22.22 / ebayi %22.17, 3 ANGEL QUEST K DB TJK %2.91 / ebayi %2.93, 4 TM BATAILE SK TJK %11.82 / ebayi %11.86, 5 MY DEAR DREAM KG DB SKG SK TJK %14.69 / ebayi %14.68, 6 HEAVEN LIGHT KG DB SK TJK %18.38 / ebayi %18.36, 7 KUMSALIM KG DB SK TJK %8.19 / ebayi %8.21, 8 FLOWING FLOOD KG DB SK TJK %14.59 / ebayi %14.6, 9 DRAGON OF SONG KG K DB TJK %1.06 / ebayi %1.04, 10 ERİKDALI KG DB SK TJK %1.71 / ebayi %1.69
 - Bursa 6. koşu (2. altılı; TJK görüntüsü 14:31, ebayi 14:31): 1 BELLO BOY KG DB SK TJK %6.12 / ebayi %6.1, 2 CAN EFE K DB TJK %32.57 / ebayi %32.56, 3 SELLY SON DB SK TJK %29.67 / ebayi %29.72, 5 MOMENT SAVER KG TJK %3.75 / ebayi %3.73, 6 SHAWSHANK K DB SK TJK %11.85 / ebayi %11.87, 7 THE KING SIAYER KG K DB TJK %7.74 / ebayi %7.75, 8 FEARLESS DRAGON KG DB SK TJK %2.43 / ebayi %2.42
 - Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:16, ebayi 17:30): 1 CEMO CAN KG K TJK %6.18 / ebayi %6.23, 2 DOĞAN AYŞE SK TJK %10.73 / ebayi %10.96, 3 HENAIRE KG DB SK TJK %9.32 / ebayi %9.44, 4 KIZIM ELAY KG SK TJK %15.55 / ebayi %15.69, 5 TEZGAHTAR NEBAHAT DB TJK %29.19 / ebayi %28.99, 6 TOWSON KG SK TJK %2.94 / ebayi %3.06, 7 LADY ATAŞ KG K DB TJK %1.92 / ebayi %2.01, 8 GÜLHA K TJK %23.1 / ebayi %22.45, 9 KIZIM RABİA KG DB SK TJK %0.67 / ebayi %0.75, 10 SENSHI AMAZON KG DB SK TJK %0.39 / ebayi %0.41
+- Şanlıurfa 3. koşu (1. altılı; TJK görüntüsü 17:16, ebayi 18:05): 1 ÇELİK STAR KG DB SK TJK %1.28 / ebayi %1.96, 2 LION OF THE NORTH DB SKG SK TJK %8.04 / ebayi %8.72, 3 POWER OF IRON KG K DB TJK %2.97 / ebayi %3.45, 4 KURTTEKİN OĞLU KG SK TJK %71.63 / ebayi %62.75, 5 GHOSHA KG DB SK TJK %1.39 / ebayi %7.0, 6 WIND CITY DB SKG SK TJK %6.08 / ebayi %6.67, 7 DOLAR SKG SK TJK %1.66 / ebayi %2.11, 8 DESERT MASTER KG SK TJK %2.45 / ebayi %2.88, 9 GARGARON KG K TJK %0.63 / ebayi %0.48, 10 DİREN KAPORTACI KG K DB TJK %0.37 / ebayi %0.26, 11 NORTHERN TOUCH KG K DB TJK %3.22 / ebayi %3.67
+- Şanlıurfa 3. koşu: ebayi'de eşleşmeyen at: LARALİVA KG K DB
+- Şanlıurfa 3. koşu (2. altılı; TJK görüntüsü 17:16, ebayi 18:05): 1 ÇELİK STAR KG DB SK TJK %1.8 / ebayi %1.78, 2 LION OF THE NORTH DB SKG SK TJK %8.33 / ebayi %8.35, 3 POWER OF IRON KG K DB TJK %2.93 / ebayi %3.1, 4 KURTTEKİN OĞLU KG SK TJK %68.62 / ebayi %67.24, 5 GHOSHA KG DB SK TJK %1.45 / ebayi %3.31, 6 WIND CITY DB SKG SK TJK %7.2 / ebayi %6.95, 7 DOLAR SKG SK TJK %1.87 / ebayi %1.73, 8 DESERT MASTER KG SK TJK %2.93 / ebayi %3.08, 9 GARGARON KG K TJK %0.7 / ebayi %0.63, 10 DİREN KAPORTACI KG K DB TJK %0.37 / ebayi %0.3, 11 NORTHERN TOUCH KG K DB TJK %3.52 / ebayi %3.41
+- Şanlıurfa 3. koşu: ebayi'de eşleşmeyen at: LARALİVA KG K DB
