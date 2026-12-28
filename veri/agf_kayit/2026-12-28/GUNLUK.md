@@ -15,8 +15,10 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bursa | 1 | 12:03 | 1. | 3 | 3 | ✓ | ✓ | 0.34 | 3→3 | 3→3 |
 | Bursa | 2 | 12:30 | 1. | 4 | 4 | ✓ | ✓ | 0.28 | 4→4 | 4→4 |
+| Bursa | 3 | 13:02 | 1. | 2 | 2 | ✓ | ✓ | 0.05 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
 - Bursa 1. koşu (1. altılı; TJK görüntüsü 12:02, ebayi 12:03): 1 BLUE WAVE KG SK TJK %1.57 / ebayi %1.55, 2 MY HAZEL EYES SK TJK %1.88 / ebayi %1.86, 3 SHYRKOS DB SKG SK TJK %65.65 / ebayi %65.31, 4 MEVLÜDE HATUN DB SK TJK %3.5 / ebayi %3.48, 5 DIL BAHAR TJK %1.36 / ebayi %1.33, 6 KHAN OF THE FOREST DB SK TJK %2.13 / ebayi %2.09, 7 TONYSTARK KG K DB TJK %15.88 / ebayi %16.18, 9 GIPSY THUNDER KG K DB TJK %6.36 / ebayi %6.53, 10 HEART OF TIZWAY  KG SK TJK %0.8 / ebayi %0.79
 - Bursa 2. koşu (1. altılı; TJK görüntüsü 12:30, ebayi 12:30): 1 AMO ALLER AMOS KG K TJK %11.3 / ebayi %11.32, 2 BABA PATRON SKG SK TJK %1.48 / ebayi %1.47, 3 BARLASKO DB SKG SK TJK %7.65 / ebayi %7.79, 4 EZ ÇEKVARIM SK TJK %41.27 / ebayi %40.99, 5 LORD OF LIGHT DB SKG SK TJK %5.68 / ebayi %5.85, 6 PERFECT PITCH KG DB SKG SK TJK %6.59 / ebayi %6.63, 7 SİRBARİ KG K DB TJK %0.7 / ebayi %0.65, 8 MAYS ARE OURS KG DB SK TJK %0.51 / ebayi %0.47, 9 SCARLET FLOWER KG DB SK TJK %0.69 / ebayi %0.68, 10 TOUCH THE LEONI K TJK %20.55 / ebayi %20.48, 11 WINDS SOUND KG DB GKR TJK %3.29 / ebayi %3.38, 12 WRITE TO TINAS KG K GKR TJK %0.3 / ebayi %0.29
+- Bursa 3. koşu (1. altılı; TJK görüntüsü 13:01, ebayi 13:01): 1 BIG AVALANCHE DB SK TJK %4.43 / ebayi %4.45, 2 LADY CLASSMAN KG DB SK TJK %22.22 / ebayi %22.17, 3 ANGEL QUEST K DB TJK %2.91 / ebayi %2.93, 4 TM BATAILE SK TJK %11.82 / ebayi %11.86, 5 MY DEAR DREAM KG DB SKG SK TJK %14.69 / ebayi %14.68, 6 HEAVEN LIGHT KG DB SK TJK %18.38 / ebayi %18.36, 7 KUMSALIM KG DB SK TJK %8.19 / ebayi %8.21, 8 FLOWING FLOOD KG DB SK TJK %14.59 / ebayi %14.6, 9 DRAGON OF SONG KG K DB TJK %1.06 / ebayi %1.04, 10 ERİKDALI KG DB SK TJK %1.71 / ebayi %1.69
