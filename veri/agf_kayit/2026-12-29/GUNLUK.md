@@ -30,6 +30,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 3 | 17:30 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | Antalya | 4 | 18:01 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 1→10 |
 | Antalya | 4 | 18:01 | 2. | 10 | 10 | ✓ | ✓ | 0.36 | 10→10 | 10→10 |
+| Antalya | 5 | 18:30 | 1. | 8 | 8 | ✓ | ✓ | 0.0 | 5→8 | 5→8 |
+| Antalya | 5 | 18:30 | 2. | 8 | 8 | ✓ | ✓ | 0.09 | 1→8 | 1→8 |
 
 ### Farklı çıkan atlar
 
@@ -42,3 +44,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Antalya 1. koşu (1. altılı; TJK görüntüsü 16:17, ebayi 16:18): 1 MUKATOVİÇ KG K DB GKR TJK %42.04 / ebayi %41.93, 2 ALTIN MÜHÜR KG DB SK TJK %0.7 / ebayi %0.77, 3 ÇAKIR AĞAM SKG SK TJK %1.81 / ebayi %1.75, 4 KRAL KARAKAŞ KG K TJK %13.05 / ebayi %13.13, 6 SÜLEYMAN AĞA DB SKG SK TJK %4.26 / ebayi %4.2, 7 YEŞİL BEY KG GKR TJK %0.52 / ebayi %0.53, 8 ATAKÖY GÜZELİ KG SK TJK %18.67 / ebayi %18.83, 9 GÜLENYAR KG DB TJK %1.44 / ebayi %1.42, 10 LADY HELLA KG DB SK GKR TJK %0.32 / ebayi %0.31, 11 MISRADA KG DB SK TJK %2.18 / ebayi %2.12
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 16:48, ebayi 16:48): 1 EFE METE BEY DB SK TJK %3.95 / ebayi %4.15, 2 KASAP ENDER KG K DB TJK %20.19 / ebayi %20.03, 3 ASİL MİR KG SK TJK %27.9 / ebayi %27.63, 4 KÖKŞUBAR KG DB TJK %6.11 / ebayi %6.3, 5 HAYATIMINCANI KG DB SK TJK %13.18 / ebayi %13.23, 6 SUFLE KG DB SK TJK %16.53 / ebayi %16.42, 7 AKÇAOVA DB TJK %9.46 / ebayi %9.5, 8 YEDİKARDEŞLER KG TJK %1.28 / ebayi %1.33
 - Antalya 4. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 ZOR AĞA KG K DB TJK %20.46 / ebayi %20.61, 2 ACAR ÇOCUK KG DB SK TJK %5.27 / ebayi %5.29, 3 KANDIRALI DB TJK %15.52 / ebayi %15.54, 4 MERDÜMGİRİZ SKG SK TJK %5.3 / ebayi %5.31, 5 PLOMARİ KG K TJK %1.81 / ebayi %1.82, 6 YIRTIL REHA KG DB SK TJK %3.27 / ebayi %3.4, 7 ÇİLDUTAY KG DB SK TJK %8.55 / ebayi %8.51, 8 BUZLUBADEM KG SK TJK %4.49 / ebayi %4.53, 9 CENNET GÜZELİ KG K GKR TJK %0.45 / ebayi %0.43, 10 EDEPLİ KG DB SK TJK %26.35 / ebayi %25.99, 11 SAADIN CEVHERİ TJK %0.9 / ebayi %0.88, 12 YAĞMUR ECE KG SK TJK %7.64 / ebayi %7.68
+- Antalya 5. koşu (2. altılı; TJK görüntüsü 18:30, ebayi 18:30): 1 ÇAPGUR KG DB SK TJK %13.12 / ebayi %13.03, 3 TAŞDEMİR HAN K DB TJK %12.6 / ebayi %12.64, 4 LORD SENTINEL DB SK TJK %3.34 / ebayi %3.38, 5 JOYOUS GIRL SKG SK TJK %14.97 / ebayi %15.02, 6 KAFKAS CEYLANI KG DB SK TJK %3.17 / ebayi %3.16, 7 SERREŞ DB SKG SK TJK %3.62 / ebayi %3.61, 8 RHYTHMOFTHESTARS SK TJK %20.68 / ebayi %20.63, 9 YOU AND ME DB SKG SK TJK %2.53 / ebayi %2.61, 11 NATIONAL HERO KG DB SK TJK %7.11 / ebayi %7.09, 12 SENSEİ BAHA KG SK TJK %1.06 / ebayi %1.04, 13 SOSAN KG DB SK TJK %1.46 / ebayi %1.47, 14 HUAYRA SKG SK TJK %0.39 / ebayi %0.38
