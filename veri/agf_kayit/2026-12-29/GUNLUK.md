@@ -18,6 +18,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 3 | 14:03 | 1. | 4 | 4 | ✓ | ✓ | 0.52 | 2→4 | 2→4 |
 | Adana | 4 | 14:35 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 5→10 | 5→10 |
 | Adana | 4 | 14:35 | 2. | 6 | 6 | ✓ | ✓ | 0.14 | 5→6 | 5→6 |
+| Adana | 5 | 15:02 | 1. | 13 | 13 | ✓ | ✓ | 0.0 | 2→13 | 2→13 |
+| Adana | 5 | 15:02 | 2. | 13 | 13 | ✓ | ✓ | 0.13 | 6→13 | 13→13 |
 
 ### Farklı çıkan atlar
 
@@ -25,3 +27,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 2. koşu (1. altılı; TJK görüntüsü 13:33, ebayi 13:33): 1 FLAWLESS BEAUTY SKG SK TJK %26.29 / ebayi %26.19, 2 QUEEN SHERY SK TJK %25.81 / ebayi %25.88, 3 TOALA KG DB SK TJK %5.39 / ebayi %5.45, 4 KALİKİ TJK %4.04 / ebayi %3.99, 5 PEARL OF GOD KG DB SK TJK %1.15 / ebayi %1.14, 6 AMORES KG SK TJK %3.0 / ebayi %2.94, 7 BOMBOLONI DB SK TJK %2.56 / ebayi %2.52, 8 LADY ŞAMPİRA KG K DB TJK %4.36 / ebayi %4.28, 9 BELİNAY TAY K TJK %19.57 / ebayi %19.75, 10 ZÜMRA ATEŞİ DB SKG SK TJK %3.72 / ebayi %3.77, 11 MI OJOS OLIVA KG SK TJK %4.12 / ebayi %4.08
 - Adana 3. koşu (1. altılı; TJK görüntüsü 14:03, ebayi 14:03): 1 SARPER KG SK TJK %12.67 / ebayi %12.74, 2 AKMERİÇ KG SK TJK %8.55 / ebayi %8.46, 3 KADER GÜCÜ KG SK TJK %8.95 / ebayi %9.05, 4 KILIÇASLI DB SK TJK %28.38 / ebayi %27.86, 5 BOĞAZİÇİ BEYİ KG SK TJK %7.65 / ebayi %7.81, 6 İSKİT ALP KG K TJK %3.47 / ebayi %3.51, 7 ŞAFAK BEY KG DB SK TJK %17.02 / ebayi %17.29, 8 YENERSULTAN KG SK TJK %8.84 / ebayi %8.81, 9 FOTOROMAN KG DB SK TJK %4.45 / ebayi %4.46
 - Adana 4. koşu (2. altılı; TJK görüntüsü 14:35, ebayi 14:35): 2 EXPRESS DB SK TJK %11.09 / ebayi %11.08, 3 SELANİK PRENSİ DB SK TJK %3.96 / ebayi %4.02, 4 HULEGU KHAN DB SK TJK %1.14 / ebayi %1.13, 5 EL INTOCABLE SKG SK TJK %15.9 / ebayi %15.95, 6 BLUE RANSOM K TJK %18.86 / ebayi %18.72, 7 HAWORTH KG SK TJK %2.78 / ebayi %2.79, 8 SEQUOIA KG SK TJK %11.24 / ebayi %11.32, 9 SECRET MAN DB SKG SK TJK %4.6 / ebayi %4.64, 10 SECRET STORM KG DB SK TJK %18.29 / ebayi %18.23, 11 SHINING FORCE DB SK TJK %2.87 / ebayi %2.86, 12 BLACKFYRE K DB TJK %3.0 / ebayi %3.09, 13 ASLAN SAİM DB SK TJK %5.7 / ebayi %5.69
+- Adana 5. koşu (2. altılı; TJK görüntüsü 15:02, ebayi 15:02): 1 KING SERGEN KG K TJK %2.14 / ebayi %2.11, 2 MAN OF VICTORY SKG SK TJK %15.52 / ebayi %15.49, 3 ÇETİNAYAZ KG SK TJK %1.48 / ebayi %1.46, 5 LIFE INSURANCE KG DB SK TJK %18.58 / ebayi %18.66, 7 SAGENDOR KG DB SK TJK %10.43 / ebayi %10.45, 9 VICTORMAN DB SKG SK TJK %9.95 / ebayi %10.08, 10 YUSUFKAN KG K GKR TJK %0.45 / ebayi %0.44, 11 BITTERSWEET KG K DB TJK %9.04 / ebayi %8.99, 12 DAPPER GIRL KG K DB TJK %0.77 / ebayi %0.76, 13 NO EXIT SK TJK %20.76 / ebayi %20.7, 14 NORTH SHINE DB SK TJK %1.49 / ebayi %1.47
