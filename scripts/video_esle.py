@@ -16,6 +16,10 @@ def match(key,video,sound):
         lo,hi=e.get('anons_baslangic'),e.get('anons_bitis')
         if not all(isinstance(t,(int,float)) and math.isfinite(t) for t in (lo,hi)) or not 0<=lo<=hi:continue
         exact=e.get('isim_benzerligi')==1 and e.get('iki_cozumde')
+        paired=e.get('ortak_isim_puani')
+        if paired is not None:
+            exact=bool(e.get('iki_cozumde') and .90<=paired<=1)
+            if exact and paired<1:counts['phonetic']+=1
         if rank:
             times={int(t) for b in runners for t in b.get('saniye_sira',{}) if int(lo)<=int(t)<=int(hi)}
             support=set()
@@ -29,7 +33,7 @@ def match(key,video,sound):
                 counts['conflict']+=1
                 continue
             if support and exact:counts['both']+=1
-            if not exact and any(t+1 in support for t in support) and (e.get('iki_cozumde') or e.get('isim_benzerligi')==1):
+            if not exact and (paired is None or paired>=.79) and any(t+1 in support for t in support) and (e.get('iki_cozumde') or e.get('isim_benzerligi')==1):
                 counts['recovered']+=1
                 exact=True
         if not exact:continue

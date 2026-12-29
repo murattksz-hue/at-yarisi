@@ -27,3 +27,43 @@ with patch('subprocess.check_output',return_value=bytes(64000)) as run:
     assert '-t' not in run.call_args.args[0]
     assert not d['olaylar'] and len(d['anlatim'])==2
     assert all(x[0]['metin']=='Bilinmeyen anons' for x in d['anlatim'].values())
+from video_ses import identify, mentions, transcript, annotate
+r={3:{'AD':'BACK TO GLORY'},4:{'AD':'CALL ME FREE'},1:{'AD':'NEJDET BAŞKAN'}}
+def check(s):
+    w=[(x,i*.3,i*.3+.25) for i,x in enumerate(norm(s).split())]
+    return combine(events(w,r),[],r)
+assert check('3 numaralı Bektu Glori atak yapıyor')[0]['isim_benzerligi']>.9
+assert not check('4 numaralı Back to Glory atak yapıyor')
+assert not check('3 numaralı tanınmayan at atak yapıyor')
+for s,no in [('Bektu Glori',3),('Becto Glorio',3),('Bektiglori',3),('Kolmey Free',4),('Necdet Başkan',1)]:
+    assert identify(norm(s).split(),r,no)[0]==no,s
+assert identify(['bektu','glori'],r)[0]==3
+assert identify(['bektu','glori'],{**r,5:{'AD':'BEKTU GLORY'}},3) is None
+assert identify(['call','me','free'],r,3) is None
+parts=[dict(metin='Üç numaralı',baslangic=75,bitis=76),dict(metin='Becto Glorio',baslangic=77,bitis=78)]
+assert mentions(parts,r)[0]['no']==3
+assert not mentions([parts[0],dict(parts[1],baslangic=80,bitis=81)],r)
+try:transcript('20260917_ANKARA_7','20260917_ANKARA_8\nSerbest çözüm\n[1.00–2.00 sn] Bektu Glori')
+except ValueError:pass
+else:raise AssertionError('race mismatch')
+assert not identify(['gul'],{1:dict(AD='GÜL'),2:dict(AD='GUL')},1)
+assert identify(['bektiglori'],r,3)[0]==3
+print('Fonetik, çelişki ve zaman aralığı testleri geçti')
+from video_esle import match
+key='20260917_ANKARA_7'
+video={'atlar':[dict(NO='3',KOD='123',AD='BACK TO GLORY',saniye_sira={'3':1})]}
+def flags(sa,sb):
+    def run(s):return events([(x,i/2,(i+1)/2) for i,x in enumerate(norm(s+' atak yapıyor').split())],r)
+    return match(key,video,dict(kosu=key,olaylar=combine(run(sa),run(sb),r)))[0]
+first='3 numaralı Bektu Glori'
+second='3 numaralı Becto Glorio'
+assert flags(first,second)=={'123':2}
+assert flags(first,'3 numaralı Call Me Free')=={}
+assert flags(first,'4 numaralı Bektu Glori')=={}
+print('Mobil ses işaretleri testi geçti')
+old=dict(olaylar=[dict(no=3,at_adayi='BACK TO GLORY',olay='atak',iki_cozumde=True,anons_baslangic=75.4,anons_bitis=78)])
+annotate(old,{'serbest':parts,'isim_listeli':parts},r)
+assert match(key,video,old)[0]=={'123':2}
+old['olaylar'][0]['olay']='lider'
+video['atlar'][0]['saniye_sira']={'76':2}
+assert not match(key,video,old)[0]

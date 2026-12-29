@@ -22,6 +22,65 @@ rules=[
  ('ic_kulvar',r'ic kulvar|iceride'),('dis_kulvar',r'dis kulvar|distan'),
  ('trafik',r'onu kapandi|yol bulam|sikisti'),
  ('fark_acti',r'farki .{0,45}boy.{0,15}cikar')]
+@lru_cache(maxsize=8192)
+def sound_key(text):
+    # Compare Turkish ASR spellings and common English letter groups.
+    text=text.replace('sh','s').replace('ch','c').replace('ck','k').replace('ph','f')
+    text=re.sub('c(?=[aout])','k',text)
+    text=re.sub('io$','i',text)
+    text=text.replace('ee','i').replace('ey','e').replace('all','ol')
+    text=text.translate(str.maketrans('aqwdgy','ekvtki'))
+    return re.sub(r'(.)\1+',r'\1',re.sub('[ou]','u',text))
+
+def identify(tokens,roster,number=None):
+    if not tokens:return None
+    spans=[''.join(tokens[:i]) for i in range(1,min(5,len(tokens))+1)]
+    candidates=[]
+    for no,row in roster.items():
+        name=norm(row['AD']).replace(' ','')
+        if not name:continue
+        best=(0,0)
+        for i,t in enumerate(spans,1):
+            if not t:continue
+            if name==t:best=(1,i);break
+            if min(len(name),len(t))<4:continue
+            raw=SequenceMatcher(None,name,t).ratio()
+            phon=SequenceMatcher(None,sound_key(name),sound_key(t)).ratio()
+            score=max(raw,min(.98,.8*phon+.2*raw))
+            best=max(best,(score,i))
+        candidates.append((*best,no))
+    if not candidates:return None
+    candidates.sort(reverse=True)
+    score,width,no=candidates[0]
+    if number is not None and no!=number:return None
+    if score<(.79 if number is not None else .91):return None
+    if number is None and len(spans[width-1])<6:return None
+    if len(candidates)>1 and score-candidates[1][0]<(.08 if number is not None else .12):return None
+    return no,width,score
+
+def mentions(parts,roster):
+    # Keep segment times; never infer a result from an announcement.
+    tokens=[]
+    for p in parts:
+        for word in norm(p['metin']).split():
+            tokens.append((word,p['baslangic'],p['bitis']))
+    out=[]
+    for i,(word,start,end) in enumerate(tokens):
+        if word!='numarali' or i==0:continue
+        prev=tokens[i-1][0]
+        pair=' '.join(t[0] for t in tokens[max(0,i-2):i])
+        no=numbers.get(pair,numbers.get(prev,int(prev) if prev.isdigit() else -1))
+        tail=[]
+        for t in tokens[i+1:i+6]:
+            if t[1]-end>1.5 or t[0]=='numarali':break
+            tail.append(t)
+        match=identify([t[0] for t in tail],roster,no)
+        if match:
+            _,n,score=match
+            out.append(dict(no=no,ad=roster[no]['AD'],duyulan=' '.join(t[0] for t in tail[:n]),
+                            benzerlik=round(score,3),baslangic=start,bitis=tail[n-1][2]))
+    return out
+
 def events(words,roster):
     hits=[]
     for i,(w,_,end) in enumerate(words):
@@ -36,10 +95,8 @@ def events(words,roster):
         stop=hits[j+1][0]-1 if j+1<len(hits) else len(words)
         chunk=[x for x in words[i+1:stop] ]
         if not chunk:continue
-        name=norm(roster[n]['AD']).replace(' ','')
-        scores=[(SequenceMatcher(None,name,''.join(x[0] for x in chunk[:k])).ratio(),k)
-                for k in range(1,min(5,len(chunk))+1)]
-        score,k=max(scores)
+        match=identify([x[0] for x in chunk],roster,n)
+        score=match[2] if match else 0
         phrase=' '.join(x[0] for x in chunk)
         for kind,pattern in rules:
             match=re.search(pattern,phrase)
@@ -54,7 +111,10 @@ def combine(first,second,roster):
     for index,items in enumerate((first,second)):
         other=(second,first)[index]
         for n,kind,a,b,score in items:
-            agreed=any(x[:2]==(n,kind) and max(a,x[2])<=min(b,x[3]) for x in other)
+            if not score:continue
+            partner=max((x[4] for x in other if x[:2]==(n,kind)
+                         and max(a,x[2])<min(b,x[3])),default=0)
+            agreed=partner>0
             trace=roster[n].get('saniye_sira',{})
             positions=sorted({int(p) for t,p in trace.items() if int(a)<=int(t)<=int(b) and p})
             expected={'lider':1,'liderligi_aldi':1,'ikinci':2}.get(kind)
@@ -65,8 +125,8 @@ def combine(first,second,roster):
             else: state='uyumlu'
             result.append(dict(no=n,at_adayi=roster[n]['AD'],olay=kind,anons_baslangic=a,anons_bitis=b,
                 cozum=['serbest','isim_listeli'][index],isim_benzerligi=round(score,3),
-                guven='iki çözüm ve tam ad eşleşti' if agreed and score==1 else 'belirsiz',
-                iki_cozumde=agreed,goruntu_sirasi_yok=not positions,goruntu_siralari=positions,
+                guven='iki çözüm ve tam ad eşleşti' if partner==score==1 else 'belirsiz',
+                iki_cozumde=agreed,ortak_isim_puani=round(min(score,partner),3),goruntu_sirasi_yok=not positions,goruntu_siralari=positions,
                 goruntu_karsilastirma=state))
     return sorted(result,key=lambda x:x['anons_baslangic'])
 
@@ -124,6 +184,64 @@ def save_text(ro,rw,folder,item,body):
         raise ValueError('conflict')
     print('TXT_SHA256_OK',name,flush=True)
 
+def transcript(key,text):
+    lines=text.splitlines()
+    if not lines or lines[0]!=key:raise ValueError('transcript race')
+    sections={}
+    target=None
+    for line in lines[1:]:
+        if line in ('Serbest çözüm','At adlarıyla çözüm'):
+            label='serbest' if line.startswith('Serbest') else 'isim_listeli'
+            target=sections.setdefault(label,[])
+            continue
+        m=re.fullmatch(r'\[([0-9.]+)–([0-9.]+) sn\] (.+)',line)
+        if m and target is not None:
+            a,b=map(float,m.groups()[:2])
+            if not 0<=a<=b:raise ValueError('segment time')
+            target.append(dict(baslangic=a,bitis=b,metin=m[3]))
+    if not any(sections.values()):raise ValueError('empty transcript')
+    return sections
+
+def annotate(report,sections,roster):
+    if not roster:return
+    report['isim_eslesmeleri']={label:mentions(parts,roster) for label,parts in sections.items()}
+    # Old transcripts have segment timestamps only. Keep the original event
+    # times and require a matching number in both surrounding segments.
+    for event in report.get('olaylar',[]):
+        if 'ortak_isim_puani' in event or not event.get('iki_cozumde'):continue
+        start=event['anons_baslangic']
+        scores=[]
+        for label in ('serbest','isim_listeli'):
+            same=[x for x in report['isim_eslesmeleri'].get(label,[])
+                  if x['no']==event['no'] and x['ad']==event.get('at_adayi')
+                  and x['baslangic']<=start<=x['bitis']]
+            scores.append(same[0]['benzerlik'] if len(same)==1 else 0)
+        event['ortak_isim_puani']=min(scores)
+    report['isim_surum']=1
+
+def replay(ro,files,out,queue,tmp):
+    from video_drive import download
+    import tempfile
+    for key,data in queue:
+        try:
+            path=out/(key+'.json')
+            record=json.loads(path.read_text())
+            if record.get('kosu')!=key:raise ValueError('record race')
+            item,=files[key+'_01.txt']
+            if not 0<int(item['size'])<2000000:raise ValueError('text size')
+            with tempfile.TemporaryDirectory(dir=tmp) as stage:
+                txt=Path(stage)/'source.txt'
+                download(ro,item,txt)
+                sections=transcript(key,txt.read_text(encoding='utf-8-sig'))
+            roster={int(x['NO']):x for x in data['atlar']}
+            annotate(record,sections,roster)
+            record['metin_sha256']=item['sha256Checksum']
+            temp=path.with_suffix('.tmp')
+            temp.write_text(json.dumps(record,ensure_ascii=False))
+            temp.replace(path)
+        except Exception as exc:
+            print('::warning::',key,type(exc).__name__,flush=True)
+
 def restore_adana(ro,rw,folder,tmp):
     import hashlib
     from video_yaz import unique,save
@@ -162,6 +280,7 @@ def main():
         except Exception as exc:print('::warning::Adana',type(exc).__name__,flush=True)
         files=index(ro,folder)
         queue=[]
+        history=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
             path=out/(key+'.json')
@@ -170,10 +289,16 @@ def main():
                 print('::warning::duplicate transcript',key)
                 continue
             existing=json.loads(path.read_text()) if path.exists() else {}
-            if existing.get('ses_surum')==3 and texts and int(texts[0]['size'])>0:continue
             video=Path('veri/video_analiz')/path.name
             data=json.loads(video.read_text()) if video.exists() else {}
+            if existing.get('ses_surum')==3 and texts and int(texts[0]['size'])>0:
+                if not existing.get('isim_surum') and data.get('atlar'):
+                    history.append((key,data))
+                continue
             queue.append(((key!='20260315_ADANA_2',not bool(existing or texts),key[:8]!=today,key not in {'20260917_IZMIR_2','20260917_IZMIR_4','20260917_IZMIR_5','20260917_ANKARA_7','20260917_ANKARA_8'},bool(data.get('okunan_saniye'))),key,item,data))
+        # Interleave old transcripts with new audio without rerunning Whisper.
+        history.sort(key=lambda x:x[0]!='20260917_ANKARA_7')
+        replay(ro,files,out,history[:40] if queue else history,tmp)
         if not queue:return
         model=WhisperModel(os.environ['SES_MODEL'],device='cpu',compute_type='int8',cpu_threads=3)
         start=time.monotonic()
@@ -196,6 +321,7 @@ def main():
                     report=listen(model,source,roster)
                 if not any(report['anlatim'].values()):raise ValueError('no transcript')
                 save_text(ro,rw,folder,item,render(key,report))
+                annotate(report,report['anlatim'],roster)
                 del report['anlatim']
                 report['kosu']=key
                 path=out/(key+'.json')
