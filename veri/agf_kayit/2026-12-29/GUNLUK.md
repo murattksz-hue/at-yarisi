@@ -22,6 +22,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 5 | 15:02 | 2. | 13 | 13 | ✓ | ✓ | 0.13 | 6→13 | 13→13 |
 | Adana | 6 | 15:35 | 1. | 6 | 6 | ✓ | ✓ | 0.0 | 6→6 | 6→6 |
 | Adana | 6 | 15:35 | 2. | 6 | 6 | ✓ | ✓ | 0.06 | 6→6 | 6→6 |
+| Adana | 7 | 16:01 | 2. | 5 | 5 | ✓ | ✓ | 0.0 | 10→5 | 10→5 |
 
 ### Farklı çıkan atlar
 
