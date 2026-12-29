@@ -124,6 +124,27 @@ def save_text(ro,rw,folder,item,body):
         raise ValueError('conflict')
     print('TXT_SHA256_OK',name,flush=True)
 
+def restore_adana(ro,rw,folder,tmp):
+    import hashlib
+    from video_yaz import unique,save
+    key='20260315_ADANA_2'
+    name=key+'.mp4'
+    if unique(ro,folder,name):return
+    hashes=['f1fa401cd477943a03b6069e13d26074e156e56dc32672973be8e2482094b8a2',
+            '8a05d49948a5ef8766c226cc26114e8d0eaa4472e953ff0bf09b5c6684e3e72b']
+    for i,h in enumerate(hashes,1):
+        part=unique(ro,folder,key+f'_parca_{i:02}.mp4')
+        if not part or part['sha256Checksum']!=h:return
+    # Restore the exact pre-split container so the local archive receipt still matches.
+    p=Path(tmp)/name
+    subprocess.run(['curl','-fsS','--max-time','120','--retry','1','--max-filesize','108943458',
+                    '-o',str(p),'https://video-cdn.tjk.org/videoftp/2026/3/26031512.mp4'],check=True)
+    with p.open('rb') as f:
+        if hashlib.file_digest(f,'sha256').hexdigest()!='3cad211ba24ebe51ca5db9b9b9089e21b6310b9d8ba2abe5c961571b81d3ba3f':
+            raise ValueError('Adana source mismatch')
+    save(ro,rw,folder,p,name)
+
+
 def main():
     from faster_whisper import WhisperModel
     from video_drive import select,download
@@ -136,20 +157,29 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         import datetime as dt
         today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y%m%d')
+        from video_ses22 import index
+        try:restore_adana(ro,rw,folder,tmp)
+        except Exception as exc:print('::warning::Adana',type(exc).__name__,flush=True)
+        files=index(ro,folder)
         queue=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
             path=out/(key+'.json')
-            if path.exists() and json.loads(path.read_text()).get('ses_surum')==3:continue
+            texts=files.get(key+'_01.txt',[])
+            if len(texts)>1:
+                print('::warning::duplicate transcript',key)
+                continue
+            existing=json.loads(path.read_text()) if path.exists() else {}
+            if existing.get('ses_surum')==3 and texts and int(texts[0]['size'])>0:continue
             video=Path('veri/video_analiz')/path.name
             data=json.loads(video.read_text()) if video.exists() else {}
-            queue.append(((key[:8]!=today,bool(data.get('okunan_saniye'))),key,item,data))
+            queue.append(((key!='20260315_ADANA_2',not bool(existing or texts),key[:8]!=today,key not in {'20260917_IZMIR_2','20260917_IZMIR_4','20260917_IZMIR_5','20260917_ANKARA_7','20260917_ANKARA_8'},bool(data.get('okunan_saniye'))),key,item,data))
         if not queue:return
         model=WhisperModel(os.environ['SES_MODEL'],device='cpu',compute_type='int8',cpu_threads=3)
         start=time.monotonic()
         done=0
         for _,key,item,data in sorted(queue):
-            if done>=int(os.getenv('SES_LIMIT','8')) or time.monotonic()-start>1350:break
+            if time.monotonic()-start>1350:break
             try:
                 day,city,num=key.split('_')
                 runners=data.get('atlar',[])
