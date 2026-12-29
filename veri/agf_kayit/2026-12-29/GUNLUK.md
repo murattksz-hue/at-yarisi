@@ -28,6 +28,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 1 | 16:18 | 1. | 1 | 1 | ✓ | ✓ | 0.16 | 1→1 | 1→1 |
 | Antalya | 2 | 16:49 | 1. | 3 | 3 | ✓ | ✓ | 0.27 | 3→3 | 3→3 |
 | Antalya | 3 | 17:30 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| Antalya | 4 | 18:01 | 1. | 10 | 10 | ✓ | ✓ | 0.0 | 10→10 | 1→10 |
+| Antalya | 4 | 18:01 | 2. | 10 | 10 | ✓ | ✓ | 0.36 | 10→10 | 10→10 |
 
 ### Farklı çıkan atlar
 
@@ -39,3 +41,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 6. koşu (2. altılı; TJK görüntüsü 15:34, ebayi 15:34): 1 BÜYÜK YÜREKLİ KG TJK %3.62 / ebayi %3.61, 3 SER DAĞYUDAN KG DB SK TJK %9.73 / ebayi %9.75, 4 SALAHİYET KG K DB TJK %7.28 / ebayi %7.3, 5 ALİMENDER KG K DB TJK %10.81 / ebayi %10.83, 6 BAY ARAZ TJK %36.28 / ebayi %36.22, 8 SEVDA MEVSİMİ K DB SKG TJK %1.94 / ebayi %1.93, 10 EFRUZKIZI KG DB SK TJK %3.17 / ebayi %3.16, 11 PUSAT BEYİ KG DB TJK %8.4 / ebayi %8.41, 12 ODABAŞI DB TJK %5.88 / ebayi %5.89
 - Antalya 1. koşu (1. altılı; TJK görüntüsü 16:17, ebayi 16:18): 1 MUKATOVİÇ KG K DB GKR TJK %42.04 / ebayi %41.93, 2 ALTIN MÜHÜR KG DB SK TJK %0.7 / ebayi %0.77, 3 ÇAKIR AĞAM SKG SK TJK %1.81 / ebayi %1.75, 4 KRAL KARAKAŞ KG K TJK %13.05 / ebayi %13.13, 6 SÜLEYMAN AĞA DB SKG SK TJK %4.26 / ebayi %4.2, 7 YEŞİL BEY KG GKR TJK %0.52 / ebayi %0.53, 8 ATAKÖY GÜZELİ KG SK TJK %18.67 / ebayi %18.83, 9 GÜLENYAR KG DB TJK %1.44 / ebayi %1.42, 10 LADY HELLA KG DB SK GKR TJK %0.32 / ebayi %0.31, 11 MISRADA KG DB SK TJK %2.18 / ebayi %2.12
 - Antalya 2. koşu (1. altılı; TJK görüntüsü 16:48, ebayi 16:48): 1 EFE METE BEY DB SK TJK %3.95 / ebayi %4.15, 2 KASAP ENDER KG K DB TJK %20.19 / ebayi %20.03, 3 ASİL MİR KG SK TJK %27.9 / ebayi %27.63, 4 KÖKŞUBAR KG DB TJK %6.11 / ebayi %6.3, 5 HAYATIMINCANI KG DB SK TJK %13.18 / ebayi %13.23, 6 SUFLE KG DB SK TJK %16.53 / ebayi %16.42, 7 AKÇAOVA DB TJK %9.46 / ebayi %9.5, 8 YEDİKARDEŞLER KG TJK %1.28 / ebayi %1.33
+- Antalya 4. koşu (2. altılı; TJK görüntüsü 18:00, ebayi 18:00): 1 ZOR AĞA KG K DB TJK %20.46 / ebayi %20.61, 2 ACAR ÇOCUK KG DB SK TJK %5.27 / ebayi %5.29, 3 KANDIRALI DB TJK %15.52 / ebayi %15.54, 4 MERDÜMGİRİZ SKG SK TJK %5.3 / ebayi %5.31, 5 PLOMARİ KG K TJK %1.81 / ebayi %1.82, 6 YIRTIL REHA KG DB SK TJK %3.27 / ebayi %3.4, 7 ÇİLDUTAY KG DB SK TJK %8.55 / ebayi %8.51, 8 BUZLUBADEM KG SK TJK %4.49 / ebayi %4.53, 9 CENNET GÜZELİ KG K GKR TJK %0.45 / ebayi %0.43, 10 EDEPLİ KG DB SK TJK %26.35 / ebayi %25.99, 11 SAADIN CEVHERİ TJK %0.9 / ebayi %0.88, 12 YAĞMUR ECE KG SK TJK %7.64 / ebayi %7.68
