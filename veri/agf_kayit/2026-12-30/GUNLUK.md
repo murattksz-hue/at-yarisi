@@ -24,6 +24,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 6 | 16:01 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | İstanbul | 6 | 16:01 | 2. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
 | İstanbul | 7 | 16:32 | 2. | 8 | 8 | ✓ | ✓ | 0.0 | 8→8 | 8→8 |
+| Şanlıurfa | 1 | 16:49 | 1. | 1 | 1 | ✓ | ✓ | 0.2 | 1→1 | 1→1 |
 
 ### Farklı çıkan atlar
 
@@ -33,3 +34,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 LORD PROTECTOR DB SKG SK TJK %2.49 / ebayi %2.48, 2 BELLICOSO K DB TJK %4.16 / ebayi %4.17, 3 ROCK FOR EVER SK TJK %4.11 / ebayi %4.07, 4 RICO PASHA KG SK TJK %6.69 / ebayi %6.66, 5 LIVE YOUR FREEDOM DB SK TJK %21.89 / ebayi %21.91, 6 CALEDONIE K DB TJK %12.07 / ebayi %12.06, 7 YARGIÇ KG DB SK TJK %12.16 / ebayi %12.09, 8 NOX ATRA KG DB SK TJK %23.0 / ebayi %23.15, 9 VALTROX KG SK TJK %13.42 / ebayi %13.41
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 14:58, ebayi 15:00): 1 ERGÜNEŞ KG DB SK TJK %6.6 / ebayi %6.61, 2 ERHANHAN KG DB SK TJK %23.75 / ebayi %23.84, 3 SERTUĞ KG DB SK TJK %2.38 / ebayi %2.43, 4 BALBEYİM KG K TJK %11.27 / ebayi %11.25, 5 ERYÜREKLİ SKG SK TJK %1.09 / ebayi %1.13, 6 HÜRKAL KG SK TJK %34.46 / ebayi %34.37, 7 KOCA KAPTAN KG DB SK TJK %16.94 / ebayi %16.89, 8 IRMAĞIN GÜLÜ KG DB SK TJK %0.94 / ebayi %0.95, 9 ROSSİMAN KG DB SK TJK %2.57 / ebayi %2.53
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 15:32, ebayi 15:33): 1 KORMAN ŞAH KG GKR TJK %26.03 / ebayi %25.9, 2 ASLAN ARAS KG K TJK %24.15 / ebayi %24.11, 3 SERT KOŞU DB SK TJK %8.11 / ebayi %8.15, 4 AHİADAM KG DB SK TJK %2.95 / ebayi %2.97, 5 CESUR KRAL KG K DB TJK %0.84 / ebayi %0.82, 6 MESUT REİS KG DB SK TJK %21.15 / ebayi %21.18, 7 SERT GÖZ KG SK TJK %8.24 / ebayi %8.33, 8 VANADYUM KG SK TJK %6.44 / ebayi %6.48, 9 BAYANGÜÇLÜ KG TJK %1.81 / ebayi %1.79, 10 MÜŞKÜLPESENT KG K DB GKR TJK %0.28 / ebayi %0.27
+- Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 16:48, ebayi 16:48): 1 IRRITABLE GIRL KG K TJK %31.78 / ebayi %31.98, 2 AMALASUNTA KG SK TJK %18.67 / ebayi %18.85, 4 MY MIRAGE KG DB SK TJK %13.46 / ebayi %13.38, 5 ARES GOLD KG DB SK TJK %2.05 / ebayi %2.22, 6 PRINCESS AZRA KG SK TJK %2.0 / ebayi %1.95, 7 QOUNTM CAT KG K DB TJK %8.33 / ebayi %8.19, 8 SEN PINARSIN SKG SK TJK %2.07 / ebayi %1.98, 10 WALLEY OF DAWN K DB TJK %3.87 / ebayi %3.75, 11 WIT FOCAL K TJK %0.73 / ebayi %0.68, 12 ZİANADA KG K TJK %0.57 / ebayi %0.56
