@@ -15,8 +15,12 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | İstanbul | 1 | 13:35 | 1. | 5 | 5 | ✓ | ✓ | 0.07 | 5→5 | 5→5 |
 | İstanbul | 2 | 14:01 | 1. | 1 | 1 | ✓ | ✓ | 0.35 | 1→1 | 1→1 |
+| İstanbul | 3 | 14:31 | 1. | 8 | 8 | ✓ | ✓ | 0.07 | 7→8 | 7→8 |
+| İstanbul | 3 | 14:31 | 2. | 8 | 8 | ✓ | ✓ | 0.15 | 5→8 | 5→8 |
 
 ### Farklı çıkan atlar
 
 - İstanbul 1. koşu (1. altılı; TJK görüntüsü 13:35, ebayi 13:35): 1 MAYBACK K DB TJK %8.96 / ebayi %8.91, 2 ADA EFSANESİ KG SK TJK %11.31 / ebayi %11.34, 3 SECRET OF DRAGON K DB TJK %15.1 / ebayi %15.15, 4 MANIAC SK TJK %1.53 / ebayi %1.49, 5 TOUCH THE MAGIC SK TJK %28.7 / ebayi %28.77, 6 NATIVE RUNNER K TJK %19.85 / ebayi %19.81, 7 SHALLOW DB SK TJK %1.18 / ebayi %1.13, 8 QUEEN ISLAND DB SK TJK %13.37 / ebayi %13.4
 - İstanbul 2. koşu (1. altılı; TJK görüntüsü 14:00, ebayi 14:01): 1 AKÇAALİ KG DB SK TJK %29.93 / ebayi %29.58, 2 BARLABEY KG K DB TJK %3.23 / ebayi %3.27, 4 BİLGETUNA KG K DB TJK %6.2 / ebayi %6.23, 5 BURUKHAN K TJK %20.48 / ebayi %20.66, 6 GÜNDOĞAR KG DB SK TJK %7.58 / ebayi %7.57, 8 YARIKKAYA FIRTINASI KG K DB GKR TJK %13.69 / ebayi %13.89, 9 HAMZA KIZI KG K DB TJK %16.92 / ebayi %16.83
+- İstanbul 3. koşu (1. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 LORD PROTECTOR DB SKG SK TJK %2.63 / ebayi %2.58, 2 BELLICOSO K DB TJK %4.17 / ebayi %4.16, 3 ROCK FOR EVER SK TJK %3.77 / ebayi %3.79, 5 LIVE YOUR FREEDOM DB SK TJK %20.53 / ebayi %20.49, 6 CALEDONIE K DB TJK %11.23 / ebayi %11.3, 7 YARGIÇ KG DB SK TJK %12.07 / ebayi %12.09, 8 NOX ATRA KG DB SK TJK %24.49 / ebayi %24.46, 9 VALTROX KG SK TJK %13.69 / ebayi %13.71
+- İstanbul 3. koşu (2. altılı; TJK görüntüsü 14:30, ebayi 14:30): 1 LORD PROTECTOR DB SKG SK TJK %2.49 / ebayi %2.48, 2 BELLICOSO K DB TJK %4.16 / ebayi %4.17, 3 ROCK FOR EVER SK TJK %4.11 / ebayi %4.07, 4 RICO PASHA KG SK TJK %6.69 / ebayi %6.66, 5 LIVE YOUR FREEDOM DB SK TJK %21.89 / ebayi %21.91, 6 CALEDONIE K DB TJK %12.07 / ebayi %12.06, 7 YARGIÇ KG DB SK TJK %12.16 / ebayi %12.09, 8 NOX ATRA KG DB SK TJK %23.0 / ebayi %23.15, 9 VALTROX KG SK TJK %13.42 / ebayi %13.41
