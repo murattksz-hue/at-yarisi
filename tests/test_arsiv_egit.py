@@ -56,3 +56,30 @@ class ArchiveTest(unittest.TestCase):
                 return ae.build()[0]
 
         np.testing.assert_array_equal(data(True), data(False))
+
+class PartialHistoryTest(unittest.TestCase):
+    def test_partial_and_cutoff(self):
+        import json, tempfile
+        from pathlib import Path
+        from scripts.kismi22 import History, COLUMNS
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            folder = root / 'video_analiz/analiz22'
+            folder.mkdir(parents=True)
+            for day, score in [('20260205', 0), ('20260206', 8)]:
+                race = {'atlar': {'123': {'5': {'son_kazanc': score}}}}
+                data = {'tam_analiz': False, 'kosular': {day+'_ADANA_1': race}}
+                (folder / (day+'.json')).write_text(json.dumps(data))
+            h = History(root)
+            h.advance('2026-02-06')
+            rows = [{'kod': '123'}, {'kod': '124'}]
+            x = h.block(rows, date(2026, 2, 6).toordinal())
+            self.assertEqual(list(x[:, 0]), [1, 0])
+            self.assertTrue(np.isnan(x[1, 1:]).all())
+            col = COLUMNS.index(('5', 'son_kazanc')) + 1
+            self.assertEqual(x[0, col], 0)
+            h.advance('2026-02-07')
+            self.assertEqual(h.block(rows, date(2026, 2, 7).toordinal())[0, col], 4)
+            with self.assertRaises(ValueError):
+                h.block(rows, date(2026, 2, 6).toordinal())

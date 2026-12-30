@@ -46,7 +46,7 @@ def history():
             yield path.name[:10], list(csv.DictReader(f))
 
 
-def feature_block(rs, hip, now, stats, form, updates=None):
+def feature_block(rs, hip, now, stats, form, updates=None, partial=None):
     n = len(rs)
     r = rs[0]
     f = family(r["tur"])
@@ -128,10 +128,18 @@ def feature_block(rs, hip, now, stats, form, updates=None):
         )
     x = np.array(features, dtype="f")
     z = x[:, [0, 1, 12, 13, 28, 32, 36, 40, 63, 64, 66, 67, 68, 69, 70]]
-    return np.column_stack([x, z - z.mean(0), z - z.max(0)])
+    base = np.column_stack([x, z - z.mean(0), z - z.max(0)])
+    if partial is None:
+        return base
+    return np.column_stack([base, partial.block(rs, now)])
 
 
 def build(state=None):
+    if __package__:
+        from .kismi22 import History
+    else:
+        from kismi22 import History
+    partial = History(V)
     stats = defaultdict(lambda: [0, 0, 0, 0.0])
     form = defaultdict(list)
     races = []
@@ -144,6 +152,8 @@ def build(state=None):
         assert day > last
         last = day
         now = date.fromisoformat(day).toordinal()
+        partial.advance(day)
+        partial.remember(rows)
         updates = []
         groups = defaultdict(list)
         for r in rows:
@@ -162,7 +172,7 @@ def build(state=None):
             odds = [number(a["ganyan"]) for a in rs]
             win = next(i for i, a in enumerate(rs) if a["sonuc"] == "1")
             races.append([day, hip, no, f, win, odds[win], [a["at"] for a in rs]])
-            blocks.append(feature_block(rs, hip, now, stats, form, updates))
+            blocks.append(feature_block(rs, hip, now, stats, form, updates, partial))
         for h, keys, rank, item in updates:
             form[h].append(item)
             for i, key in enumerate(keys):
@@ -172,7 +182,7 @@ def build(state=None):
                 v[2] += rank <= 3
                 v[3] += item[4]
     if state is not None:
-        state.update(stats=stats, form=form)
+        state.update(stats=stats, form=form, partial=partial)
     print(
         "coverage",
         len(races),
@@ -277,7 +287,14 @@ def main(out):
     s = np.r_[0, np.cumsum(lens)]
     y = np.zeros(len(x), dtype="i")
     y[s[:-1] + [r[4] for r in races]] = 1
-    assert s[-1] == len(x) and np.isfinite(x).all()
+    assert s[-1] == len(x) and not np.isinf(x).any()
+    if __package__:
+        from .kismi22 import WIDTH
+    else:
+        from kismi22 import WIDTH
+    base = x[:, :-(WIDTH+1)]
+    assert np.isfinite(base).all()
+    print("Kısmi veri bulunan start", int((x[:, -(WIDTH+1)] > 0).sum()))
     trials = search(x, y, s, a, b)
     loss, leaves, it, scale = trials[0]
     rare = y * np.repeat([r[5] >= 10 for r in races], lens)
@@ -290,6 +307,8 @@ def main(out):
 
     raw = test_scores(y, leaves, it)
     p = probability(raw, lens[b:], scale)
+    old = fit(base, y, s[b], leaves, it).predict(base[s[b]:], raw_score=True, num_threads=2)
+    previous = probability(old, lens[b:], scale)
     surprise = test_scores(rare, 15, 90)
     groups = defaultdict(list)
     files = {}
@@ -298,6 +317,7 @@ def main(out):
         day, hip, no, f, w, odd, names = r
         sl = slice(s[i] - s[b], s[i + 1] - s[b])
         ph = p[sl]
+        groups["Aynı ayarlar · kısmi girdiler hariç"].append((r, previous[sl]))
         groups["Arşiv"].append((r, ph))
         groups["Grup · " + families[f]].append((r, ph))
         if day not in files:
@@ -358,7 +378,7 @@ def main(out):
         )
     lines += [
         "",
-        "Son ağırlıklar testten sonra tüm verilerle yeniden eğitildi. Canlı model değişmedi.",
+        "Son ağırlıklar testten sonra tüm verilerle yeniden eğitildi. Kısmi ölçümler yalnız sonraki günlerde kullanılır.",
     ]
     for label, target, l, t in [("arsiv", y, leaves, it), ("surpriz", rare, 15, 90)]:
         final = fit(x, target, len(x), l, t)

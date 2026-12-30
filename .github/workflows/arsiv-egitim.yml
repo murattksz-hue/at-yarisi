@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/arsiv-egitim.yml'
       - 'scripts/arsiv_egit.py'
+      - 'scripts/kismi22.py'
       - 'scripts/mobil_tahmin.py'
 permissions:
   contents: write
@@ -33,10 +34,12 @@ jobs:
             veri/mobil
             veri/at_gecmisi
             veri/tahminler_10dk
+            veri/video_analiz/analiz22
+            veri/video_ses
       - id: veri
         run: |
           set -eo pipefail
-          git ls-tree HEAD veri/at_gecmisi veri/tahminler_10dk scripts/arsiv_egit.py scripts/mobil_tahmin.py .github/workflows/arsiv-egitim.yml > "$RUNNER_TEMP/girdi"
+          git ls-tree HEAD veri/video_analiz veri/video_ses scripts/kismi22.py veri/at_gecmisi veri/tahminler_10dk scripts/arsiv_egit.py scripts/mobil_tahmin.py .github/workflows/arsiv-egitim.yml > "$RUNNER_TEMP/girdi"
           echo "key=arsiv-$(sha256sum "$RUNNER_TEMP/girdi" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@v4
         id: kontrol

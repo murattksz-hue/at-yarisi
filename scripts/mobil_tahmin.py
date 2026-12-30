@@ -66,6 +66,7 @@ def forecast(r, hip, now, state, model, surprise, scale):
     rows = runners(r)
     if len(rows) < 2 or len({a["at"] for a in rows}) != len(rows):
         return None
+    state["partial"].advance(now.date().isoformat())
     x = feature_block(rows, hip, now.date().toordinal(), **state)
     raw = model.predict(x, raw_score=True, num_threads=2)
     p = probability(raw, np.array([len(rows)]), scale)
@@ -74,6 +75,7 @@ def forecast(r, hip, now, state, model, surprise, scale):
         "at": now.isoformat(),
         "start": r["SAAT"],
         "p": {a["at"]: round(float(q), 7) for a, q in zip(rows, p)},
+        "kismi22": {a["at"]: state["partial"].stats.get(a["kod"], [0])[0] for a in rows},
         "special": [rows[i]["at"] for i in np.argsort(-special)],
         "riders": {a["at"]: a["jokey"] for a in rows},
     }
