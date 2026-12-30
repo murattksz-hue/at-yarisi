@@ -296,19 +296,26 @@ def main():
         try:restore_adana(ro,rw,folder,tmp)
         except Exception as exc:print('::warning::Adana',type(exc).__name__,flush=True)
         files=index(ro,folder)
+        # Numaralı arşiv metni varsa videoyu tekrar dinleme.
+        numbered={m[1] for n in files if (m:=re.fullmatch(r'(20[0-9]{6}_[A-Z]+_[0-9]+)_[0-9]+[.]txt',n))}
         queue=[]
         history=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
             path=out/(key+'.json')
             texts=files.get(key+'_01.txt',[])
+            if not texts and key in numbered:
+                continue
             if len(texts)>1:
                 print('::warning::duplicate transcript',key)
                 continue
             existing=json.loads(path.read_text()) if path.exists() else {}
             video=Path('veri/video_analiz')/path.name
             data=json.loads(video.read_text()) if video.exists() else {}
-            if existing.get('ses_surum')==3 and texts and int(texts[0]['size'])>0:
+            if existing.get('ses_surum') and not texts:
+                print('::warning::Mevcut spiker kaydı korundu',key)
+                continue
+            if existing.get('ses_surum') and texts and int(texts[0]['size'])>0:
                 if not existing.get('isim_surum') and data.get('atlar'):
                     history.append((key,data))
                 continue
@@ -342,6 +349,8 @@ def main():
                         sections=transcript(key,txt.read_text(encoding='utf-8-sig'))
                         report=from_archive(key,sections,roster,saved['sha256Checksum'])
                     else:
+                        from video_yaz import unique
+                        if unique(ro,folder,key+'_01.txt'):continue
                         source=Path(stage)/'race.mp4'
                         download(ro,item,source)
                         report=listen(model,source,roster)
