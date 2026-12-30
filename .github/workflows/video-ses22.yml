@@ -6,7 +6,7 @@ on:
     branches: ['ccr-3087f440-aokn7a']
     types: [completed]
   push:
-    paths: ['scripts/video_ses22.py','scripts/video_ses22_test.py','.github/workflows/video-ses22.yml']
+    paths: ['scripts/video_olcum22.py','scripts/video_ses22.py','scripts/video_ses22_test.py','.github/workflows/video-ses22.yml']
 permissions:
   contents: read
 concurrency:
@@ -26,6 +26,7 @@ jobs:
             veri/video_analiz
             veri/sonuc
             veri/video_ses
+            veri/tahminler_10dk
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

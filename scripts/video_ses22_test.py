@@ -18,3 +18,21 @@ assert test(video,sound)['ozet']['sıra eksik, ses adayı']==2
 horse['AD']='B'
 assert test(video,sound)['ozet']['at adı uyuşmuyor']==2
 print('22 grup, sıra, eksik veri, kimlik ve çelişki kontrolleri geçti')
+
+from video_olcum22 import effort,cadence,score
+import math
+field=[dict(AD=a,NO=i+1,SONUC=i+1,saniye_sira={str(t):i+1 for t in range(40)}) for i,a in enumerate('ABC')]
+assert effort(field)['at_no']['1']['toplam_kazanc']==0
+assert not effort(field[:2])
+pred=dict(olusturma_tr='2026-01-01T11:50:00+03:00',saat='12:00',secim_1='B',secim_ilk3=['B','A','C'],
+          atlar=[dict(ad=a,p_birlesik10=p) for a,p in zip('ABC',[.3,.6,.1])])
+assert score(pred,'2026-01-01',field)['brier']==.86
+assert not score(dict(pred,saat='11:50'),'2026-01-01',field)
+assert not score(pred,'2026-01-01',field[:-1])
+motion=dict(izler={'1':[[i/4,0,0,80,70,.9] for i in range(12)]},
+            ritim_aday_hz=[[1,0,2,[.5+.1*math.sin(i*math.pi/3) for i in range(36)]]],
+            adaylar=dict(ritim_aday=[[1,0,2]]))
+assert cadence(motion)['adaylar'][0]['ritim_hz']==2
+assert not cadence(dict(motion,adaylar={}))
+assert not cadence(dict(motion,ortusme=[[1,1,2,.8]]))
+assert not cadence(dict(motion,izler={}))

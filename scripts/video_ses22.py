@@ -118,6 +118,10 @@ def main():
                 daily=read(root/'analiz22'/(key[:8]+'.json')).get('kosular',{})
                 day=key[:8]
             data=report(key,video,sound,daily.get(key,{}))
+            if video:
+                from video_olcum22 import measure
+                for group,values in measure(key,video).items():
+                    data['gruplar'][group]['kosu_sonrasi']=values
             if len(data['gruplar'])!=22 or data['tam_analiz'] is not False:
                 raise ValueError('coverage')
             if video:
