@@ -26,6 +26,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | İstanbul | 7 | 16:32 | 2. | 8 | 8 | ✓ | ✓ | 0.0 | 8→8 | 8→8 |
 | İstanbul | 8 | 17:01 | 2. | 5 | 5 | ✓ | ✓ | 0.0 | 5→5 | 5→5 |
 | Şanlıurfa | 1 | 16:49 | 1. | 1 | 1 | ✓ | ✓ | 0.2 | 1→1 | 1→1 |
+| Şanlıurfa | 2 | 17:31 | 1. | 7 | 7 | ✓ | ✓ | 0.44 | 8→7 | 8→7 |
 
 ### Farklı çıkan atlar
 
@@ -36,3 +37,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - İstanbul 4. koşu (2. altılı; TJK görüntüsü 14:58, ebayi 15:00): 1 ERGÜNEŞ KG DB SK TJK %6.6 / ebayi %6.61, 2 ERHANHAN KG DB SK TJK %23.75 / ebayi %23.84, 3 SERTUĞ KG DB SK TJK %2.38 / ebayi %2.43, 4 BALBEYİM KG K TJK %11.27 / ebayi %11.25, 5 ERYÜREKLİ SKG SK TJK %1.09 / ebayi %1.13, 6 HÜRKAL KG SK TJK %34.46 / ebayi %34.37, 7 KOCA KAPTAN KG DB SK TJK %16.94 / ebayi %16.89, 8 IRMAĞIN GÜLÜ KG DB SK TJK %0.94 / ebayi %0.95, 9 ROSSİMAN KG DB SK TJK %2.57 / ebayi %2.53
 - İstanbul 5. koşu (2. altılı; TJK görüntüsü 15:32, ebayi 15:33): 1 KORMAN ŞAH KG GKR TJK %26.03 / ebayi %25.9, 2 ASLAN ARAS KG K TJK %24.15 / ebayi %24.11, 3 SERT KOŞU DB SK TJK %8.11 / ebayi %8.15, 4 AHİADAM KG DB SK TJK %2.95 / ebayi %2.97, 5 CESUR KRAL KG K DB TJK %0.84 / ebayi %0.82, 6 MESUT REİS KG DB SK TJK %21.15 / ebayi %21.18, 7 SERT GÖZ KG SK TJK %8.24 / ebayi %8.33, 8 VANADYUM KG SK TJK %6.44 / ebayi %6.48, 9 BAYANGÜÇLÜ KG TJK %1.81 / ebayi %1.79, 10 MÜŞKÜLPESENT KG K DB GKR TJK %0.28 / ebayi %0.27
 - Şanlıurfa 1. koşu (1. altılı; TJK görüntüsü 16:48, ebayi 16:48): 1 IRRITABLE GIRL KG K TJK %31.78 / ebayi %31.98, 2 AMALASUNTA KG SK TJK %18.67 / ebayi %18.85, 4 MY MIRAGE KG DB SK TJK %13.46 / ebayi %13.38, 5 ARES GOLD KG DB SK TJK %2.05 / ebayi %2.22, 6 PRINCESS AZRA KG SK TJK %2.0 / ebayi %1.95, 7 QOUNTM CAT KG K DB TJK %8.33 / ebayi %8.19, 8 SEN PINARSIN SKG SK TJK %2.07 / ebayi %1.98, 10 WALLEY OF DAWN K DB TJK %3.87 / ebayi %3.75, 11 WIT FOCAL K TJK %0.73 / ebayi %0.68, 12 ZİANADA KG K TJK %0.57 / ebayi %0.56
+- Şanlıurfa 2. koşu (1. altılı; TJK görüntüsü 17:27, ebayi 17:31): 1 MY ORPHAN K DB TJK %8.4 / ebayi %8.32, 2 BABA BATTAL KG DB SK TJK %0.98 / ebayi %0.97, 3 BLACK BREEZE DB SK TJK %5.79 / ebayi %5.72, 4 EL LEON KG DB SK TJK %1.15 / ebayi %1.11, 5 PANCHO SKG SK TJK %1.71 / ebayi %1.75, 6 ÇELİ BEZA DB SK TJK %9.92 / ebayi %9.78, 7 AZMİN ZAFERİ KG SK TJK %31.88 / ebayi %31.82, 8 BEYAZITHAN KG DB SK TJK %30.44 / ebayi %30.88, 9 EAGLE KHAN KG SK TJK %5.15 / ebayi %5.09, 10 EVERYTHING ALRIGHT DB SKG SK TJK %2.63 / ebayi %2.64, 11 SEVİNÇLİ K DB TJK %1.95 / ebayi %1.91
