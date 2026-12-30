@@ -67,3 +67,10 @@ assert match(key,video,old)[0]=={'123':2}
 old['olaylar'][0]['olay']='lider'
 video['atlar'][0]['saniye_sira']={'76':2}
 assert not match(key,video,old)[0]
+
+from video_ses import from_archive
+assert events([('bir',0,1),('numaralı',1,2),('Kaplan Ateşi',2,3),('liderliğini sürdürüyor',3,4)],{1:{'AD':'Kaplan Ateşi'}})[0][3]==4
+for txt in ('[1.00-3.00] üç numaralı Back to Glory atak yapıyor',key+'\nSerbest çözüm\n[1.00–3.00 sn] üç numaralı Back to Glory atak yapıyor'):
+    restored=from_archive(key,transcript(key,txt),r,'test')
+    assert not restored['tam_analiz'] and restored['olaylar'][0]['no']==3
+    assert not restored['olaylar'][0]['iki_cozumde']

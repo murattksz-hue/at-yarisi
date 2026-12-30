@@ -104,7 +104,11 @@ def main():
         if not re.fullmatch(r'20[0-9]{6}_[A-Z]{3,16}_[1-9][0-9]?[.]mp4',name):continue
         key=name[:-4]
         try:
-            if len(files[name])!=1 or files[name][0]['mimeType']!='video/mp4':raise ValueError('duplicate')
+            if len(files[name])!=1:
+                counts['çakışma_bekliyor']+=1
+                print('::warning::Tekil olmayan MP4 korundu',key,flush=True)
+                continue
+            if files[name][0]['mimeType']!='video/mp4':raise ValueError('mime')
             video=read(root/(key+'.json'))
             sound=read(Path('veri/video_ses')/(key+'.json'))
             if not video and not sound:
@@ -114,6 +118,8 @@ def main():
                 daily=read(root/'analiz22'/(key[:8]+'.json')).get('kosular',{})
                 day=key[:8]
             data=report(key,video,sound,daily.get(key,{}))
+            if len(data['gruplar'])!=22 or data['tam_analiz'] is not False:
+                raise ValueError('coverage')
             if video:
                 from video_sonuc import winner
                 result=winner(key,video,root.parent)

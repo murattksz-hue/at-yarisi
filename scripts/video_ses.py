@@ -82,6 +82,8 @@ def mentions(parts,roster):
     return out
 
 def events(words,roster):
+    # A Whisper word can include spaces or punctuation. Keep the time span.
+    words=[(tok,a,b) for w,a,b in words for tok in norm(w).split()]
     hits=[]
     for i,(w,_,end) in enumerate(words):
         if w!='numarali' or not i:continue
@@ -186,6 +188,8 @@ def save_text(ro,rw,folder,item,body):
 
 def transcript(key,text):
     lines=text.splitlines()
+    if lines and re.fullmatch(r'\[[0-9.]+-[0-9.]+\] .+',lines[0]):
+        lines=[key,'Serbest çözüm',*lines]
     if not lines or lines[0]!=key:raise ValueError('transcript race')
     sections={}
     target=None
@@ -194,13 +198,26 @@ def transcript(key,text):
             label='serbest' if line.startswith('Serbest') else 'isim_listeli'
             target=sections.setdefault(label,[])
             continue
-        m=re.fullmatch(r'\[([0-9.]+)–([0-9.]+) sn\] (.+)',line)
+        m=re.fullmatch(r'\[([0-9.]+)[-–—]([0-9.]+)(?: sn)?\] (.+)',line)
         if m and target is not None:
             a,b=map(float,m.groups()[:2])
             if not 0<=a<=b:raise ValueError('segment time')
             target.append(dict(baslangic=a,bitis=b,metin=m[3]))
     if not any(sections.values()):raise ValueError('empty transcript')
     return sections
+
+def from_archive(key,sections,roster,sha):
+    passes=[]
+    for label in ('serbest','isim_listeli'):
+        words=[(word,p['baslangic'],p['bitis']) for p in sections.get(label,[])
+               for word in norm(p['metin']).split()]
+        passes.append(events(words,roster))
+    observations=combine(*passes,roster)
+    for e in observations:
+        e['guven']='arşiv metni, yaklaşık zaman'
+    return dict(kosu=key,ses_surum=3,metin_sha256=sha,kaynak='arşiv spiker metni',
+                durum='segment zamanları, anonslar adaydır',tam_analiz=False,
+                olaylar=observations,anlatim=sections)
 
 def annotate(report,sections,roster):
     if not roster:return
@@ -240,7 +257,7 @@ def replay(ro,files,out,queue,tmp):
             temp.write_text(json.dumps(record,ensure_ascii=False))
             temp.replace(path)
         except Exception as exc:
-            print('::warning::',key,type(exc).__name__,flush=True)
+            print('::warning::',key,type(exc).__name__,'satır',exc.__traceback__.tb_lineno,flush=True)
 
 def restore_adana(ro,rw,folder,tmp):
     import hashlib
@@ -316,11 +333,20 @@ def main():
                         print('::warning::Kadro yok, serbest çözüm',key)
                 roster={int(x['NO']):x for x in runners}
                 with tempfile.TemporaryDirectory(dir=tmp) as stage:
-                    source=Path(stage)/'race.mp4'
-                    download(ro,item,source)
-                    report=listen(model,source,roster)
-                if not any(report['anlatim'].values()):raise ValueError('no transcript')
-                save_text(ro,rw,folder,item,render(key,report))
+                    texts=files.get(key+'_01.txt',[])
+                    if texts:
+                        saved,=texts
+                        if not 0<int(saved['size'])<2000000:raise ValueError('text size')
+                        txt=Path(stage)/'source.txt'
+                        download(ro,saved,txt)
+                        sections=transcript(key,txt.read_text(encoding='utf-8-sig'))
+                        report=from_archive(key,sections,roster,saved['sha256Checksum'])
+                    else:
+                        source=Path(stage)/'race.mp4'
+                        download(ro,item,source)
+                        report=listen(model,source,roster)
+                        if not any(report['anlatim'].values()):raise ValueError('no transcript')
+                        save_text(ro,rw,folder,item,render(key,report))
                 annotate(report,report['anlatim'],roster)
                 del report['anlatim']
                 report['kosu']=key
@@ -331,8 +357,9 @@ def main():
                 temp.replace(path)
                 print(key,len(report['olaylar']),flush=True)
                 done+=1
+                if done>=max(1,int(os.getenv("SES_LIMIT","8"))):break
             except Exception as exc:
-                print('::warning::',key,type(exc).__name__,flush=True)
+                print('::warning::',key,type(exc).__name__,'satır',exc.__traceback__.tb_lineno,flush=True)
                 if type(exc).__name__ in ('RefreshError','HttpError','HTTPError'):break
         if not done:raise SystemExit('Ses kaydı işlenemedi')
 if __name__=='__main__':main()
