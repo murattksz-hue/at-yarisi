@@ -1,52 +1,52 @@
 # Geçmişten öğrenilen koşu riski (segment bazında)
 
-Kaynak at_gecmisi 2022–2026-12-30, ganyan ve tek kazanan tam koşular. Risk ölçüsü: **kazananın piyasa ilk 3 dışından gelmesi** ve **gözden kaçan kazanan (ganyan >=10)**. Genel ortalama bu iki ölçüde yaklaşık %31 ve %14.
+Kaynak at_gecmisi 2022–2026-12-31, ganyan ve tek kazanan tam koşular. Risk ölçüsü: **kazananın piyasa ilk 3 dışından gelmesi** ve **gözden kaçan kazanan (ganyan >=10)**. Genel ortalama bu iki ölçüde yaklaşık %31 ve %14.
 
 ## Tek boyutlu segmentler
 
 | Segment | Koşu | Favori kazandı | Ganyan>=10 kazanan | İlk 3 dışı kazanan |
 |---|---|---|---|---|
-| at:15+ at | 1,849 | %26 | %29 | %49 |
-| cesit:Arap Handikap | 4,277 | %28 | %20 | %43 |
-| hip:Şanlıurfa | 2,226 | %29 | %20 | %41 |
-| at:12-14 at | 5,726 | %30 | %22 | %40 |
+| at:15+ at | 1,850 | %26 | %29 | %49 |
+| cesit:Arap Handikap | 4,279 | %28 | %20 | %43 |
+| hip:Şanlıurfa | 2,234 | %29 | %20 | %41 |
+| at:12-14 at | 5,729 | %30 | %22 | %40 |
 | yas:5+ | 206 | %24 | %15 | %40 |
 | hip:Diyarbakır | 540 | %26 | %16 | %40 |
 | hip:Elazığ | 1,978 | %33 | %15 | %35 |
-| yas:4+ | 7,957 | %34 | %16 | %35 |
-| cesit:İngiliz Handikap | 4,911 | %32 | %15 | %34 |
+| yas:4+ | 7,960 | %34 | %16 | %35 |
+| cesit:İngiliz Handikap | 4,915 | %32 | %15 | %34 |
 | cesit:Arap Satış | 375 | %31 | %17 | %34 |
-| at:9-11 at | 10,911 | %34 | %14 | %33 |
-| mesafe:1700-1999 | 5,178 | %33 | %15 | %33 |
+| at:9-11 at | 10,921 | %34 | %14 | %33 |
+| mesafe:1700-1999 | 5,183 | %33 | %15 | %33 |
 | hip:Bursa | 3,825 | %35 | %14 | %32 |
-| yas:3+ | 4,145 | %34 | %14 | %32 |
+| yas:3+ | 4,148 | %34 | %14 | %32 |
 | yas:4 | 3,952 | %34 | %14 | %32 |
-| cesit:Arap Maiden (kazanmamışlar) | 3,250 | %35 | %16 | %32 |
+| cesit:Arap Maiden (kazanmamışlar) | 3,252 | %35 | %16 | %32 |
 | zemin:Çim | 8,293 | %35 | %15 | %32 |
-| mesafe:1200-1399 | 8,446 | %35 | %14 | %32 |
-| zemin:Kum | 18,074 | %35 | %14 | %31 |
+| mesafe:1200-1399 | 8,449 | %35 | %14 | %32 |
+| zemin:Kum | 18,086 | %35 | %14 | %31 |
 | hip:Kocaeli | 2,172 | %35 | %13 | %30 |
-| cesit:Arap Şartlı | 4,651 | %36 | %14 | %30 |
-| mesafe:1400-1699 | 10,831 | %37 | %14 | %30 |
+| cesit:Arap Şartlı | 4,655 | %36 | %14 | %30 |
+| mesafe:1400-1699 | 10,837 | %37 | %14 | %30 |
 | mesafe:<1200 | 785 | %38 | %15 | %30 |
-| hip:İstanbul | 5,768 | %37 | %14 | %30 |
-| yas:3 | 10,978 | %36 | %14 | %29 |
+| hip:İstanbul | 5,776 | %37 | %14 | %30 |
+| yas:3 | 10,984 | %36 | %14 | %29 |
 | cesit:İngiliz Grup | 440 | %41 | %16 | %29 |
-| cesit:İngiliz Satış | 613 | %39 | %14 | %29 |
+| cesit:İngiliz Satış | 614 | %39 | %14 | %29 |
+| mesafe:2000+ | 5,705 | %36 | %12 | %29 |
 | cesit:Arap Grup | 274 | %43 | %16 | %29 |
-| mesafe:2000+ | 5,703 | %36 | %12 | %29 |
 | hip:Adana | 3,891 | %37 | %14 | %29 |
 | hip:Ankara | 3,706 | %36 | %13 | %29 |
 | hip:İzmir | 4,872 | %36 | %13 | %29 |
-| zemin:Sentetik | 4,576 | %38 | %13 | %28 |
-| cesit:İngiliz Maiden (kazanmamışlar) | 3,388 | %38 | %14 | %28 |
+| zemin:Sentetik | 4,580 | %38 | %13 | %28 |
+| cesit:İngiliz Maiden (kazanmamışlar) | 3,390 | %38 | %14 | %28 |
 | cesit:Arap KV | 1,313 | %38 | %12 | %27 |
 | hip:Antalya | 1,965 | %40 | %12 | %26 |
 | cesit:İngiliz Diğer | 109 | %40 | %5 | %26 |
-| yas:2 | 3,695 | %40 | %11 | %25 |
-| cesit:İngiliz Şartlı | 5,312 | %40 | %10 | %24 |
+| yas:2 | 3,699 | %40 | %10 | %25 |
+| cesit:İngiliz Şartlı | 5,313 | %40 | %10 | %24 |
 | cesit:İngiliz KV | 1,989 | %40 | %9 | %23 |
-| at:5-8 at | 12,457 | %41 | %8 | %22 |
+| at:5-8 at | 12,459 | %41 | %8 | %22 |
 
 ## En riskli kombinasyonlar (hipodrom | ırk çeşit | at sayısı, >=150 koşu)
 
@@ -62,7 +62,7 @@ Kaynak at_gecmisi 2022–2026-12-30, ganyan ve tek kazanan tam koşular. Risk ö
 | kombo:İstanbul|Arap Handikap|9-11 at | 308 | %30 | %19 | %42 |
 | kombo:Ankara|Arap Handikap|9-11 at | 224 | %31 | %16 | %42 |
 | kombo:İzmir|Arap Şartlı|12-14 at | 161 | %32 | %21 | %39 |
-| kombo:İstanbul|İngiliz Handikap|9-11 at | 317 | %33 | %16 | %38 |
+| kombo:İstanbul|İngiliz Handikap|9-11 at | 319 | %33 | %17 | %39 |
 | kombo:Bursa|Arap Şartlı|9-11 at | 218 | %32 | %14 | %37 |
 | kombo:Bursa|Arap Maiden (kazanmamışlar)|12-14 at | 165 | %35 | %20 | %37 |
 | kombo:Elazığ|Arap Şartlı|9-11 at | 152 | %34 | %14 | %37 |
