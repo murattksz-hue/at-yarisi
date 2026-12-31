@@ -71,31 +71,106 @@ def index(ro,folder):
         if not page.get('nextPageToken'):return files
         params['pageToken']=page['nextPageToken']
 
+def transient(exc):
+    if isinstance(exc,ValueError):return False
+    if isinstance(exc,(ConnectionError,TimeoutError)):return True
+    import requests
+    from google.auth.exceptions import TransportError
+    if isinstance(exc,(ConnectionError,TimeoutError,requests.ConnectionError,
+                       requests.Timeout,requests.exceptions.ChunkedEncodingError,TransportError)):
+        return True
+    status=getattr(getattr(exc,'response',None),'status_code',None)
+    return getattr(getattr(exc,'resp',None),'status',status) in (408,500,502,503,504)
+
+
+def retry(operation,reset):
+    import time
+    try:
+        return operation()
+    except Exception as exc:
+        if not transient(exc):
+            raise
+        print('Drive bağlantısı yenileniyor',type(exc).__name__,flush=True)
+        reset()
+        time.sleep(2)
+        return operation()
+
+
+class Writer:
+    def __init__(self,rw):
+        self.rw=rw
+        self.client=None
+
+    def reset(self):
+        if self.client is not None:
+            self.client.close()
+            self.client=None
+
+    def files(self):
+        if self.client is None:
+            from googleapiclient.discovery import build
+            from google_auth_httplib2 import AuthorizedHttp
+            import httplib2
+            http=AuthorizedHttp(self.rw.credentials,http=httplib2.Http(timeout=55))
+            self.client=build('drive','v3',http=http,cache_discovery=False)
+        return self.client.files()
+
+    def reserve(self):
+        return self.files().generateIds(count=1,space='drive').execute(num_retries=0)['ids'][0]
+
+    def create(self,file_id,folder,name,body):
+        from googleapiclient.http import MediaIoBaseUpload
+        return self.files().create(body={'id':file_id,'name':name,'parents':[folder]},
+            media_body=MediaIoBaseUpload(io.BytesIO(body),mimetype='application/json'),
+            fields='id').execute(num_retries=0)['id']
+
+
 def archive(ro,drive,folder,files,key,body):
-    from googleapiclient.http import MediaIoBaseUpload
     digest=hashlib.sha256(body).hexdigest()
     name=f'{key}_analiz22_{digest[:16]}.json'
-    items=files.get(name,[])
     def valid(x):
-        return x and x['parents']==[folder] and x['name']==name and not x['trashed'] and int(x['size'])==len(body) and x['sha256Checksum']==digest
+        return (x and x['parents']==[folder] and x['name']==name and not x['trashed']
+                and int(x['size'])==len(body) and x['sha256Checksum']==digest)
+    items=files.get(name,[])
     if items:
         if len(items)!=1 or not valid(items[0]):raise ValueError('conflict')
         return False
-    if unique(ro,folder,name):raise ValueError('concurrent')
-    res=drive.files().create(body={'name':name,'parents':[folder]},
-        media_body=MediaIoBaseUpload(io.BytesIO(body),mimetype='application/json'),fields='id').execute(num_retries=0)
-    saved=unique(ro,folder,name)
-    if not valid(saved) or saved['id']!=res['id']:raise ValueError('readback')
+
+    def lookup():
+        return retry(lambda: unique(ro,folder,name),ro.close)
+
+    existing=lookup()
+    if existing:
+        if not valid(existing):raise ValueError('conflict')
+        return False
+    # Both attempts use the same Drive ID, even if the first response was lost.
+    file_id=retry(drive.reserve,drive.reset)
+    def upload():
+        try:
+            if drive.create(file_id,folder,name,body)!=file_id:
+                raise ValueError('unexpected id')
+        except Exception as exc:
+            if not transient(exc) and getattr(getattr(exc,'resp',None),'status',None)!=409:
+                raise
+            drive.reset()
+            saved=lookup()
+            if saved is None:
+                raise
+            if not valid(saved) or saved['id']!=file_id:
+                raise ValueError('conflict') from exc
+    retry(upload,drive.reset)
+    saved=lookup()
+    if not valid(saved) or saved['id']!=file_id:raise ValueError('readback')
     return True
 
+
 def main():
-    from googleapiclient.discovery import build
-    from google_auth_httplib2 import AuthorizedHttp
-    import httplib2
+    from video_bugun import check_owner
     os.environ['AT_DRIVE_WRITER']=json.dumps({k:os.environ.pop('AT_'+k.upper()).strip() for k in ('client_id','client_secret','refresh_token')})
     ro,rw,folder=get_sessions()
-    drive=build('drive','v3',http=AuthorizedHttp(rw.credentials,http=httplib2.Http(timeout=55)),cache_discovery=False)
-    files=index(ro,folder)
+    retry(lambda: check_owner(rw,folder),rw.close)
+    drive=Writer(rw)
+    files=retry(lambda: index(ro,folder),ro.close)
     root=Path('veri/video_analiz')
     counts=Counter()
     states=Counter()
@@ -147,3 +222,4 @@ def main():
     if counts['hata']:raise SystemExit(1)
 
 if __name__=='__main__':main()
+

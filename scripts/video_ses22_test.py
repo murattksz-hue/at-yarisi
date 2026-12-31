@@ -36,3 +36,47 @@ assert cadence(motion)['adaylar'][0]['ritim_hz']==2
 assert not cadence(dict(motion,adaylar={}))
 assert not cadence(dict(motion,ortusme=[[1,1,2,.8]]))
 assert not cadence(dict(motion,izler={}))
+
+# Drive failures before and after a successful write must never create duplicates.
+from unittest.mock import patch
+import video_ses22 as module
+import hashlib
+
+def check_transfer(failure,conflict=False):
+    body=b'{"test":true}'
+    rows={}
+    attempts=[]
+    class Fake:
+        def close(self):pass
+        def reset(self):pass
+        def reserve(self):return 'reserved'
+        def create(self,file_id,folder,name,data):
+            attempts.append(file_id)
+            if failure=='before' and len(attempts)==1:raise BrokenPipeError()
+            if failure=='always':raise ConnectionError()
+            assert file_id not in rows
+            rows[file_id]=dict(id=file_id,name=name,parents=[folder],trashed=False,
+                size=str(len(data)),sha256Checksum='wrong' if conflict else hashlib.sha256(data).hexdigest())
+            if failure=='after':raise ConnectionError()
+            return file_id
+    client=Fake()
+    def lookup(*args):return rows.get('reserved')
+    with patch.object(module,'unique',lookup),patch('time.sleep'):
+        def transfer():return module.archive(client,client,'folder',{},'run',body)
+        try:
+            assert transfer()
+            assert not transfer()
+        except ValueError:
+            assert conflict
+        except ConnectionError:
+            assert failure=='always' and len(attempts)==2
+            return
+        else:
+            assert not conflict and failure!='always'
+        assert len(rows)==1 and attempts==['reserved']*(2 if failure=='before' else 1)
+
+for failure in ('before','after','always','normal'):
+    check_transfer(failure)
+check_transfer('after',True)
+print('Drive kesintisi, kayıp yanıt, tekil kayıt ve çakışma kontrolleri geçti')
+
