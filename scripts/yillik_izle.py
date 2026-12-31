@@ -76,6 +76,10 @@ def sources(day,city):
 def sync(sessions,files):
     ro,rw,folder = sessions
     items = calendar()
+    archived = {name[:-4] for name in files if re.fullmatch(KEY+r'[.]mp4',name)
+                and name[:8]<TODAY.strftime('%Y%m%d')}
+    note('Sonuç CSV dışında arşivde bulunan',len(archived-items))
+    items.update(archived)
     urls = {}
     for n in range(21,32):
         if dt.date(2026,12,n) >= TODAY:
@@ -89,7 +93,10 @@ def sync(sessions,files):
                 note('Ek takvim doğrulanamadı',day)
     items.update(urls)
     missing = sorted(k for k in items if k+'.mp4' not in files)
-    note('Takvim',len(items),'gün',len({k[:8] for k in items}),'eksik MP4',len(missing))
+    extra = {k for k in items if '_DIYARBAKIR_' in k}
+    note('Takvim ve arşiv',len(items-extra),'gün',len({k[:8] for k in items}),
+         'eksik MP4',len(set(missing)-extra),'ayrıca Diyarbakır',len(extra),'eksik',len(extra & set(missing)))
+    attempted = set()
     sent = 0
     # Two empty link fields in the original 2026 calendar. Recheck on each pass.
     absent = {'20260820_KOCAELI_9','20260709_ANKARA_7','20260403_IZMIR_9'}
@@ -98,6 +105,9 @@ def sync(sessions,files):
             break
         day,city,_ = k.split('_')
         if k not in urls:
+            if (day,city) in attempted:
+                continue
+            attempted.add((day,city))
             try:
                 urls.update(sources(day,city))
             except Exception:
@@ -124,8 +134,11 @@ def sync(sessions,files):
                         raise ValueError('video')
                     sp.run(['ffmpeg','-v','error','-xerror','-threads','1','-i',str(path),
                         '-map','0:v:0','-map','0:a:0?','-f','null','-'],check=True,timeout=150)
-                except (sp.SubprocessError,ValueError,KeyError):
-                    note('İndirme hatası veya bozuk kayıt',k)
+                except (sp.SubprocessError,ValueError,KeyError) as exc:
+                    if isinstance(exc,sp.CalledProcessError) and exc.cmd[0]=='curl':
+                        note('İndirme hatası',k,exc.returncode)
+                    else:
+                        note('Bozuk veya okunamayan kayıt',k)
                     continue
                 if 'audio' not in types:
                     note('Ses akışı yok',k)
