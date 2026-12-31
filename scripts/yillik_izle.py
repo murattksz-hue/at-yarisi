@@ -91,6 +91,8 @@ def sync(sessions,files):
     missing = sorted(k for k in items if k+'.mp4' not in files)
     note('Takvim',len(items),'gün',len({k[:8] for k in items}),'eksik MP4',len(missing))
     sent = 0
+    # Two empty link fields in the original 2026 calendar. Recheck on each pass.
+    absent = {'20260820_KOCAELI_9','20260709_ANKARA_7','20260403_IZMIR_9'}
     for k in missing:
         if sent >= 40 or shutil.disk_usage(tempfile.gettempdir()).free < 630000000:
             break
@@ -99,7 +101,7 @@ def sync(sessions,files):
             try:
                 urls.update(sources(day,city))
             except Exception:
-                note('Kaynağa erişilemedi',k)
+                note('Kaynak yok (ilk takvim)' if k in absent else 'Kaynağa erişilemedi',k)
                 continue
         candidates = [(u or '').replace('http:', 'https:',1) for u in urls.get(k,[])]
         links = [u for u in candidates if re.fullmatch(URL,u)]
@@ -141,6 +143,44 @@ def sync(sessions,files):
     note('Yeni doğrulanmış video',sent)
 
 
+def resume():
+    # Successful producers already chain the next job. Do not compete with them.
+    def api(path,*args):
+        return sp.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+
+                                '/actions/'+path,*args],stderr=sp.DEVNULL)
+    for wf in ('video-analiz','video-ses','video-ses22'):
+        if not Path(os.environ['RUNNER_TEMP'],wf+'.missing').exists():
+            continue
+        history = runs(wf)
+        if len(history)<2 or any(r['status']!='completed' for r in history):
+            continue
+        last,previous = history[:2]
+        if (last['conclusion']!='failure' or previous['conclusion']!='success'
+                or last['run_attempt']!=1 or last['head_branch']!=os.environ['GITHUB_REF_NAME']):
+            continue
+        if wf=='video-ses22' and any(any(r['status']!='completed' for r in runs(p))
+                                     for p in ('video-analiz','video-ses')):
+            continue
+        jobs = json.loads(api(f"runs/{last['id']}/jobs"))['jobs']
+        failed = [j for j in jobs if j['conclusion']=='failure']
+        if len(failed)!=1:
+            continue
+        job = failed[0]['id']
+        log = api(f'jobs/{job}/logs').decode(errors='replace').lower()
+        if re.search('quota|permission denied|forbidden|rate limit|billing|access denied|unauthorized|insufficient|storage full',log):
+            continue
+        if not re.search('connection reset by peer|readtimedout|readtimeout|temporary failure in name resolution|502 bad gateway|503 service unavailable|504 gateway timeout',log):
+            continue
+        if any(json.loads(api(f'workflows/{wf}.yml/runs?status={state}&per_page=1'))['total_count']
+               for state in ('in_progress','queued','waiting','pending','requested')):
+            continue
+        fresh = runs(wf)[0]
+        if fresh['id']==last['id'] and fresh['conclusion']=='failure' and fresh['run_attempt']==1:
+            api(f'jobs/{job}/rerun','--method','POST')
+            note(wf,'geçici hata için tek tekrar',job)
+            break
+
+
 def coverage(ro,files):
     from video_drive import download
     videos, texts, latest = set(), set(), {}
@@ -160,6 +200,12 @@ def coverage(ro,files):
             if row.get('sha256Checksum','').startswith(m[2]):
                 latest.setdefault(m[1],row)  # createdTime desc
     common = videos & latest.keys()
+    sound,visual = [{p.stem for p in (ROOT/name).glob('2026*.json')} for name in ('video_ses','video_analiz')]
+    for wf,missing in [('video-ses',videos-sound),('video-analiz',videos-visual),
+                       ('video-ses22',(videos & (sound | visual))-latest.keys())]:
+        if missing:
+            Path(os.environ['RUNNER_TEMP'],wf+'.missing').touch()
+            note(wf,'eksik dosya',len(missing))
     note('Drive 2026 tekil MP4',len(videos),'çakışan veya hatalı',conflicts,
          'numaralı metin',len(texts),'analiz22',len(latest),'üçü ortak',len(common & texts))
     # Rotate through the latest immutable versions without caching private files publicly.
@@ -211,6 +257,9 @@ def index(ro,folder):
 
 
 def main():
+    if sys.argv[1:] == ['devam']:
+        resume()
+        return
     if sys.argv[1:] == ['durum']:
         status()
         return

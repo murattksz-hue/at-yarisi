@@ -1,11 +1,11 @@
 name: Yıllık arşiv ve analiz takibi
 on:
   schedule:
-    - cron: '43 * * * *'
+    - cron: '6,21,36,51 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
+  actions: write
 concurrency:
   group: yillik-izle
   cancel-in-progress: false
@@ -18,11 +18,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            veri/sonuc
-            veri/video_ses
-            veri/video_analiz
+            /scripts/
+            /veri/sonuc/2026-*.csv
+            /veri/video_ses/2026*.json
+            /veri/video_analiz/2026*.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -41,3 +42,7 @@ jobs:
           AT_DRIVE_READER: ${{ secrets.AT_DRIVE_READER }}
           AT_DRIVE_FOLDER: ${{ secrets.AT_DRIVE_FOLDER }}
 
+      - name: Yalnız geçici hatada eksik işi bir kez dene
+        run: python scripts/yillik_izle.py devam
+        env:
+          GH_TOKEN: ${{ github.token }}
