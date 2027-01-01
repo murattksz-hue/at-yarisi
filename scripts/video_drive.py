@@ -5,6 +5,8 @@ from pathlib import Path
 # Geçici çalışma kapsamı. Eski arşivi ve tarama konumunu koru.
 from datetime import date
 
+# Yalnız arşivdeki videoları işle. Yeni TJK videoları elle açılana kadar bekler.
+ARCHIVE_ONLY = True
 VIDEO_START = date(2025,12,21)
 VIDEO_END = date(2026,12,31)
 

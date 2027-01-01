@@ -165,6 +165,11 @@ def program_history(today,out,sessions):
     return count
 
 def main():
+    from video_drive import ARCHIVE_ONLY
+    if ARCHIVE_ONLY:
+        # İş akışındaki video_drive.py adımı mevcut MP4 eksiklerini işler.
+        print('Yalnız Drive arşivi etkin. TJK video taraması duraklatıldı.')
+        return
     from video_yaz import get_sessions
     try:
         sessions=get_sessions()
