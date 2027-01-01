@@ -19,11 +19,9 @@ for path in sorted(Path('veri/tahminler_10dk').glob('20??-??-??.json')):
         w=winner(key,read(p))
         if not w or w['kaynak']!='TJK':continue
         h=a['atlar']
-        if 'optuna_eski' in a:
-            h=[dict(x,p_birlesik10=x['p_birlesik10_eski']) for x in h]
         names=[norm(x['ad']) for x in h]
         if len(set(names))!=len(names) or norm(w['ad']) not in names:continue
-        picks=list(map(norm,a.get('optuna_eski',a)['secim_ilk3']))
+        picks=list(map(norm,a['secim_ilk3']))
         if len(picks)!=3 or not set(picks)<=set(names):continue
         if not all(x.get('p_birlesik10') for x in h):continue
         rows.append((day,city,names,h,names.index(norm(w['ad'])),[names.index(n) for n in picks],key))
@@ -49,8 +47,7 @@ def score(z,picks=None):
 old=score(P,np.array([r[5] for r in rows]))
 
 # Frozen using pre-15 December 2026 data, never refit during reporting.
-from model_optuna import WEIGHTS
-weights=np.array(WEIGHTS)
+weights=np.array([.41693783840939647,-.10655925996575794,-.040656914557939426,-.2150272570230127])
 candidate=score(P+X@weights)
 periods={'test_20261215_31':te,'forward_20270102':D>=20270102}
 
@@ -68,7 +65,7 @@ if task=='metrics':
         size=int(mask.sum())
         note(f'### {period} · {size} koşu')
         if not size:continue
-        for label,pred in [('Eski model',old),('Optuna',candidate)]:
+        for label,pred in [('Mevcut',old),('Optuna',candidate)]:
             a,b,c=pred[mask].mean(0)
             metrics=dict(first=float(a),top3=float(b),loss=float(c),count=size)
             with mlflow.start_run(run_name=label) as run:

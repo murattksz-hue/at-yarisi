@@ -3,11 +3,9 @@ Girdiler (yalnızca okur): veri/tahminler/<tarih>_<hip>[_agfsiz].json (dondurulm
 veri/plan/<tarih>.json (koşu saatleri), veri/at_gecmisi (baş-başa geçmişi, <tarih>'ten ÖNCE).
 Çıktı: veri/tahminler_birlesik/<tarih>.json ve .md (yeni dosyalar; dondurulmuş tahminlere ve Actions CSV'lerine yazmaz).
 Kollar (hepsi kaydedilir, akşam hepsi puanlanır): v9 AGF'li, v9 AGF'siz, piyasa (AGF; AGF yoksa ganyan^1,05), BİRLEŞİK = piyasa + b*baş-başa skoru (b=0,5).
-Genel modelin ortak Optuna katsayılarını kullanır."""
+BİRLEŞİK yalnızca TEST EDİLMİŞ bileşenleri kullanır (AGF kapanışta kalibre, A/E ~1,0; baş-başa lideri A/E 1,13 z +7,3, logit kazancı +0,0017). Ağırlıkları bu çalışmada ayarlanmadı."""
 import os,sys,json,glob,gzip,csv,io,re,math,datetime,collections
 import numpy as np
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from model_optuna import olasilik
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TR=datetime.timezone(datetime.timedelta(hours=3))
 gun=sys.argv[1] if len(sys.argv)>1 else datetime.datetime.now(TR).date().isoformat()
@@ -81,10 +79,9 @@ for yol in sorted(glob.glob(os.path.join(K,'veri','tahminler',f'{gun}_*.json')))
         pc=softmax(np.log(pm)+B_H2H*sk)
         def kol(src):
             if not src: return None
-            d={anahtar(a['ad']):a.get('p_eski',a['p']) for a in src['atlar']}; v=np.array([d.get(anahtar(x),0.0) for x in adlar],float)
+            d={anahtar(a['ad']):a['p'] for a in src['atlar']}; v=np.array([d.get(anahtar(x),0.0) for x in adlar],float)
             return v/v.sum() if v.sum()>0 else None
         p9=kol(k); p9s=kol(S.get(k['kosu']))
-        pc=np.asarray(olasilik(pc,pm,p9,p9s,sk))
         arms={'birlesik':pc,'v9_agfli':p9,'v9_agfsiz':p9s,'piyasa':pm}
         top=lambda p:int(np.argmax(p)) if p is not None else None
         tops={n:top(p) for n,p in arms.items()}

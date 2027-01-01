@@ -1,7 +1,7 @@
 """Koşudan ~10 dk önce TAHMİN (tüm koşular için). Kullanım: tahmin_10dk.py <YYYY-AA-GG> <hipodrom> <koşu_no>   (agf_plan.py, −10 dk görüntüsünden sonra çağırır)
 Kol: BİRLEŞİK_10 = −10 dk piyasa (AGF; yoksa ganyan^1,05) + b*baş-başa skoru (b=0,5), koşmaz atlar çıkarılır. Aynı kayıtta karşılaştırma kolları: piyasa_10 (yalnızca piyasa), v9 AGF'li, v9 AGF'siz (dondurulmuş sabah tahminleri).
 Girdiler (yalnızca okur): son eBayi görüntüsü, veri/tahminler/<tarih>_<hip>[_agfsiz].json, veri/at_gecmisi (baş-başa, <tarih>'ten önce), veri/plan/<tarih>.json.
-Çıktı: veri/tahminler_10dk/<tarih>.json içine bu koşu EKLENİR (bir koşu bir kez; üzerine yazılmaz) ve veri/tahminler_10dk/<tarih>.md. Puanlama: puan_10dk.py. Tüm seçimlerde sabit Optuna ağırlıkları kullanılır."""
+Çıktı: veri/tahminler_10dk/<tarih>.json içine bu koşu EKLENİR (bir koşu bir kez; üzerine yazılmaz) ve veri/tahminler_10dk/<tarih>.md. Puanlama: puan_10dk.py. Ağırlıklar ayarlanmadı (BİRLEŞİK testindeki gibi)."""
 import os,sys,json,glob,gzip,csv,io,re,math,datetime,collections
 import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import kosu_tipi   # -I ile script dizini sys.path'te olmaz
@@ -245,7 +245,7 @@ def kol(p):
     if not A: return None
     for k in A:
         if str(k['kosu'])==kno:
-            d={ak(a['ad']):a.get('p_eski',a['p']) for a in k['atlar']}; v=np.array([d.get(x,0.0) for x in ks],float); return v/v.sum() if v.sum()>0 else None
+            d={ak(a['ad']):a['p'] for a in k['atlar']}; v=np.array([d.get(x,0.0) for x in ks],float); return v/v.sum() if v.sum()>0 else None
     return None
 p9=kol(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')); p9s=kol(os.path.join(K,'veri','tahminler',f'{gun}_{hip}_agfsiz.json'))
 sira=np.argsort(-pc)
@@ -266,10 +266,6 @@ for _k in (yukle(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')) or []):
 D['kosular'][anah]={'tip':kosu_tipi.sinif(_b) if _b else None,'hip':hip,'kosu':int(kno),'saat':saat,'olusturma_tr':datetime.datetime.now(TR).isoformat(timespec='seconds'),'goruntu_utc':b,'goruntu_koşuya_dk':once,'piyasa_kaynak':kaynak,
   'secim_1':atlar[sira[0]],'secim_ilk3':[atlar[i] for i in sira[:3]],'surpriz_riski':risk,'risk_piyasa':risk_ps,'risk_v2':_v2,'surpriz_p':round(p_sur,3),'liste_uzunlugu':KL,'secim_liste':[atlar[i] for i in sira[:KL]],'guven':'net' if pc.max()>=0.40 else 'orta' if pc.max()>=0.28 else 'düşük',
   'atlar':[{'ad':atlar[i],'p_birlesik10':round(float(pc[i]),4),'p_piyasa10':round(float(pm[i]),4),'p_v9_agfli':None if p9 is None else round(float(p9[i]),4),'p_v9_agfsiz':None if p9s is None else round(float(p9s[i]),4),'h2h':round(float(sk[i]),3),'tercih':tercih(atlar[i]),'sicil':list(_sic(atlar[i])[:3]),'sicil_carpan':round(float(_SC[i]),3),'mesafe_sicil':_MJ.get(atlar[i]),'mesafe_carpan':round(float(_MS[i]),3),'apranti_carpan':round(float(_AP[i]),3),'jokey_carpan':round(float(_JK[i]),3),'antrenor_carpan':round(float(_ANT[i]),3),'sahip_carpan':round(float(_SAH[i]),3),'at_carpan':round(float(_AT[i]),3)} for i in range(len(atlar))]}
-from model_optuna import uygula
-if uygula(D['kosular'][anah]):
-    pc=np.array([a['p_birlesik10'] for a in D['kosular'][anah]['atlar']])
-    sira=np.argsort(-pc,kind='stable')
 if stage:
     if datetime.datetime.now(TR)>=kos: sys.exit('Koşu başladı')
     D['kosular'][anah]={'created':D['kosular'][anah]['olusturma_tr'],'clock':gor.astimezone(TR).strftime('%H:%M'),
@@ -283,6 +279,4 @@ L=[f'# −10 dk tahminleri — {gun}','','| Koşu | Saat | Liste (BİRLEŞİK_10
 for k,v in sorted(D['kosular'].items(),key=lambda kv:(kv[1]['saat'],kv[1]['hip'])):
     pf=max(v['atlar'],key=lambda a:a['p_piyasa10'])['ad']
     L.append(f"| {v['hip']} {v['kosu']} | {v['saat']} | {' · '.join(x[:14] for x in v['secim_liste'])} | {v['surpriz_riski']} (%{100*v['surpriz_p']:.0f}) | {v['guven']} | {pf[:14]} | {v['goruntu_koşuya_dk']} |")
-open(os.path.join(od,f'{gun}.md'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
-v=D['kosular'][anah]
-print(anah,'→',v['secim_1'],f"%{100*max(a['p_birlesik10'] for a in v['atlar']):.0f}",kaynak,f'(görüntü koşuya {once} dk)')
+open(os.path.join(od,f'{gun}.md'),'w',encoding='utf-8').write('\n'.join(L)+'\n'); print(anah,'→',atlar[sira[0]],f'%{100*pc[sira[0]]:.0f}',kaynak,f'(görüntü koşuya {once} dk)')
