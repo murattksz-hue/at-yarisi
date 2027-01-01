@@ -17,8 +17,16 @@ jobs:
   ses:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1]
+    outputs:
+      saved0: ${{ steps.save.outputs.saved0 }}
+      saved1: ${{ steps.save.outputs.saved1 }}
     timeout-minutes: 38
     env:
+      SES_WORKER: ${{ matrix.worker }}
       SES_MODEL: /tmp/at-whisper
       # Süre sınırı korunur.
       SES_LIMIT: '16'
@@ -57,6 +65,7 @@ jobs:
           AT_CLIENT_SECRET: ${{ secrets.AT_CLIENT_SECRET }}
           AT_REFRESH_TOKEN: ${{ secrets.AT_REFRESH_TOKEN }}
       - name: Yalnız spiker gözlemlerini kaydet
+        id: save
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -70,8 +79,19 @@ jobs:
             if (( attempt > 1 )); then sleep $((RANDOM % 5 + attempt)); fi
             git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
             if git push origin HEAD:"$GITHUB_REF_NAME"; then
-              gh workflow run video-ses.yml --ref "$GITHUB_REF_NAME"
+              echo "saved${SES_WORKER}=yes" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           done
           exit 1
+  devam:
+    needs: ses
+    if: needs.ses.outputs.saved0 == 'yes' || needs.ses.outputs.saved1 == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Sonraki partiyi bir kez başlat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run video-ses.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

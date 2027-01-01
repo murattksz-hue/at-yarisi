@@ -82,3 +82,12 @@ assert priority('20260110_IZMIR_1') < priority('20250101_BURSA_1', True)
 assert priority('20260110_IZMIR_1') < priority('20270101_IZMIR_1')
 assert priority('20260110_IZMIR_1', True) < priority('20260110_IZMIR_1')
 assert priority('20260110_IZMIR_1') < priority('20260110_IZMIR_1', False, False)
+
+from video_ses import owns_race
+keys=['20251221_ADANA_1','20260315_ADANA_2','20261231_IZMIR_10']
+parts=[{k for k in keys if owns_race(k,w)} for w in ('0','1')]
+assert parts[0].isdisjoint(parts[1]) and set.union(*parts)==set(keys)
+assert all(owns_race(k,None) for k in keys)
+try:owns_race(keys[0],'2')
+except ValueError:pass
+else:raise AssertionError('Geçersiz işçi')

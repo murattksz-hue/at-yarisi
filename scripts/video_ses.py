@@ -306,6 +306,13 @@ def restore_adana(ro,rw,folder,tmp):
     save(ro,rw,folder,p,name)
 
 
+def owns_race(key,worker):
+    # Aynı yarış her turda aynı işçiye düşer. Klasör sırası değişebilir.
+    from zlib import crc32
+    if worker is None:return True
+    if worker not in ('0','1'):raise ValueError('SES_WORKER')
+    return crc32(key.encode('utf-8')) % 2 == int(worker)
+
 def queue_priority(key, today, archived, measured):
     # 2026'nın eksiklerini önce tamamla. Aynı yıl içinde hazır metni kullan.
     return (not key.startswith('2026'), not archived, key[:8] != today,
@@ -326,8 +333,10 @@ def main():
         import datetime as dt
         today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y%m%d')
         from video_ses22 import index
-        try:restore_adana(ro,rw,folder,tmp)
-        except Exception as exc:print('::warning::Adana',type(exc).__name__,flush=True)
+        worker=os.getenv('SES_WORKER')
+        if owns_race('20260315_ADANA_2',worker):
+            try:restore_adana(ro,rw,folder,tmp)
+            except Exception as exc:print('::warning::Adana',type(exc).__name__,flush=True)
         files=index(ro,folder)
         # Numaralı arşiv metni varsa videoyu tekrar dinleme.
         numbered={m[1] for n in files if (m:=re.fullmatch(r'(20[0-9]{6}_[A-Z]+_[0-9]+)_[0-9]+[.]txt',n))}
@@ -335,7 +344,7 @@ def main():
         history=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
-            if not in_scope(key):continue
+            if not in_scope(key) or not owns_race(key,worker):continue
             path=out/(key+'.json')
             texts=files.get(key+'_01.txt',[])
             if not texts and key in numbered:
