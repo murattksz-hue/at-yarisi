@@ -1,0 +1,39 @@
+name: model_uyum
+on:
+  push:
+    branches: ['deneme/model-9f9d2485']
+    paths: ['.github/workflows/model_uyum.yml','model_uyum.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [pymc, mlflow]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ölç
+        env:
+          TASK: ${{ matrix.task }}
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          case "$TASK" in
+            pymc) pip install -q pymc==5.25.1 cachetools==5.5.2 ;;
+            mlflow) pip install -q mlflow==3.3.2 sqlalchemy==2.0.43 ;;
+          esac
+          python -u model_kiyas.py
