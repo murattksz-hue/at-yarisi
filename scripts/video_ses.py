@@ -33,6 +33,32 @@ def sound_key(text):
     return re.sub(r'(.)\1+',r'\1',re.sub('[ou]','u',text))
 
 def identify(tokens,roster,number=None):
+    hit=_identify(tokens,roster,number)
+    if hit or number not in roster or not tokens:
+        return hit
+    # Tek yazım hatasına yalnız numara ve benzersiz ad birlikte uyarsa izin ver.
+    spans=[''.join(tokens[:i]) for i in range(1,min(5,len(tokens))+1)]
+    names={n:norm(row['AD']).replace(' ','') for n,row in roster.items()}
+    name=names[number]
+    if len(name)<4:
+        return None
+    for width,t in enumerate(spans,1):
+        if len(t)<3 or abs(len(name)-len(t))>1 or name==t:
+            continue
+        if len(name)==len(t):
+            diff=[i for i,(a,b) in enumerate(zip(name,t)) if a!=b]
+            if len(diff)!=2 or diff[1]!=diff[0]+1 or name[diff[0]:diff[1]+1]!=t[diff[0]:diff[1]+1][::-1]:
+                continue
+        else:
+            short,long=sorted((name,t),key=len)
+            if not any(long[:i]+long[i+1:]==short for i in range(len(long))):
+                continue
+        if any(SequenceMatcher(None,other,s).ratio()>=.7 for n,other in names.items() if n!=number for s in spans):
+            return None
+        return number,width,.8
+    return None
+
+def _identify(tokens,roster,number=None):
     if not tokens:return None
     spans=[''.join(tokens[:i]) for i in range(1,min(5,len(tokens))+1)]
     candidates=[]
