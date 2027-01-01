@@ -15,8 +15,11 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 |---|---|---|---|---|---|---|---|---|---|---|
 | Antalya | 3 | 14:33 | 1. | 1 | 1 | ✓ | ✓ | 0.26 | 1→1 | 1→1 |
 | Antalya | 3 | 14:33 | 2. | 1 | 1 | ✓ | ✓ | 0.15 | 1→1 | 1→1 |
+| Antalya | 4 | 15:03 | 1. | 7 | 7 | ✓ | ✓ | 0.0 | 5→7 | 5→7 |
+| Antalya | 4 | 15:03 | 2. | 7 | 7 | ✓ | ✓ | 0.21 | 7→7 | 7→7 |
 
 ### Farklı çıkan atlar
 
 - Antalya 3. koşu (1. altılı; TJK görüntüsü 14:33, ebayi 14:33): 1 MONIQUE DB SKG SK TJK %28.47 / ebayi %28.21, 2 EVENSTAR SK TJK %21.93 / ebayi %22.05, 3 KEJE DB SK TJK %4.94 / ebayi %4.92, 4 QUEEN Z K DB SKG TJK %12.98 / ebayi %13.18, 5 YÜKSEL BAŞKAN KG K TJK %9.48 / ebayi %9.56, 6 MI GULIETTA K TJK %16.72 / ebayi %16.64, 7 MAYBE FOR US DB SKG SK TJK %1.42 / ebayi %1.43, 8 LEYDİ TOPÇU SKG SK ÖG TJK %2.99 / ebayi %2.97, 9 ALPERİN KIZI KG K TJK %1.09 / ebayi %1.05
 - Antalya 3. koşu (2. altılı; TJK görüntüsü 14:33, ebayi 14:33): 1 MONIQUE DB SKG SK TJK %28.85 / ebayi %28.77, 2 EVENSTAR SK TJK %21.87 / ebayi %22.02, 3 KEJE DB SK TJK %4.87 / ebayi %4.89, 4 QUEEN Z K DB SKG TJK %12.74 / ebayi %12.73, 5 YÜKSEL BAŞKAN KG K TJK %8.84 / ebayi %8.88, 6 MI GULIETTA K TJK %17.78 / ebayi %17.72, 7 MAYBE FOR US DB SKG SK TJK %1.39 / ebayi %1.37, 8 LEYDİ TOPÇU SKG SK ÖG TJK %2.86 / ebayi %2.82, 9 ALPERİN KIZI KG K TJK %0.81 / ebayi %0.8
+- Antalya 4. koşu (2. altılı; TJK görüntüsü 15:02, ebayi 15:02): 1 KİNG VOLKAN KG TJK %2.05 / ebayi %1.97, 2 MİRZA BEY KG DB SK TJK %5.88 / ebayi %5.83, 3 TRAKTÖR KG TJK %11.6 / ebayi %11.59, 4 KRAL YAZICI KG K DB TJK %7.98 / ebayi %8.0, 5 AÇANAY KG K GKR TJK %14.82 / ebayi %14.74, 6 GÜNEŞMİLA KG K TJK %6.28 / ebayi %6.25, 7 AYDIN DAYI SK TJK %37.21 / ebayi %37.42, 8 ALŞUBATHAN KG DB SK TJK %2.77 / ebayi %2.78, 9 ULUBOYLU KG K TJK %7.62 / ebayi %7.71, 10 SÜPEROĞLAN KG TJK %3.79 / ebayi %3.72
