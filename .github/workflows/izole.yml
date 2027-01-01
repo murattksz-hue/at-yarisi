@@ -1,0 +1,47 @@
+name: İzole yarış ölçümü
+on:
+  push:
+    branches: ['deneme/olcum-20270101-f43786']
+    paths: ['.github/workflows/izole.yml','deneme.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [ocr, ses, takip, zaman]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ölç
+        env:
+          TASK: ${{ matrix.task }}
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          if [[ "$TASK" == takip ]]; then
+            pip install -q trackflow-python
+            python -c "import trackflow, pkgutil;print(trackflow.__file__,[x.name for x in pkgutil.iter_modules(trackflow.__path__)])"
+          elif [[ "$TASK" == ses || "$TASK" == ocr ]]; then
+            command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            pip install -q torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+            if [[ "$TASK" == ses ]]; then
+              pip install -q whisperx==3.7.4 faster-whisper==1.2.1 'transformers<5' 'torch==2.8.0' 'torchaudio==2.8.0'
+            else
+              pip install -q easyocr==1.7.2
+            fi
+          fi
+          python -u deneme.py
