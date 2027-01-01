@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [evidence,media,fo]
+        job: [evidence]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -38,16 +38,7 @@ jobs:
       - working-directory: main
         run: |
           cp ../test/scripts/exp_*.py scripts/
-          case "${{ matrix.job }}" in
-            evidence)
-              pip install -q numpy scipy lightgbm google-auth requests opencv-python-headless
-              python -u scripts/exp_counts.py
-              python -u scripts/exp_ablation.py ;;
-            media)
-              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-              pip install -q librosa scipy rapidocr_onnxruntime
-              python -u scripts/exp_media.py ;;
-            fo)
-              pip install -q fiftyone
-              python -u scripts/exp_fo.py ;;
-          esac
+          pip install -q numpy google-auth requests opencv-python-headless scipy
+          cp scripts/exp_update.py scripts/video_ses22.py
+          python scripts/exp_tests.py
+          python scripts/exp_verify.py
