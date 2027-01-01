@@ -1,0 +1,93 @@
+name: izole4
+on:
+  push:
+    branches: ['deneme/olcum-20270101-f43786']
+    paths: ['.github/workflows/izole4.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - env:
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+        run: |
+          pip install -q trackflow-python
+          cat > "$RUNNER_TEMP/test.py" <<'PY'
+          import os,sys,json,re,subprocess,hashlib,statistics as st
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          task=os.environ['TASK']
+          base=Path('veri/video_analiz')
+          read=lambda p:json.loads(p.read_bytes())
+          def adaylar(once, sonra):
+              """Anonim çeyrek saniyelik boşluk. Yalnız iki yönde de tekil aday."""
+              def tahmin(a,b):
+                  return tuple(3*y-2*x for x,y in zip(a,b))
+              def tek(d,k,b):
+                  return iou(d[k],b)>=.65 and all(iou(v,b)<.2 for j,v in d.items() if j!=k)
+              sol={k:v[1] for k,v in once.items()}
+              sag={k:v[0] for k,v in sonra.items()}
+              for j,(a,b) in once.items():
+                  f=tahmin(a,b)
+                  for k,(c,d) in sonra.items():
+                      if iou(b,c)<.3:continue
+                      if tek(sag,k,f) and tek(sol,j,tahmin(d,c)):
+                          yield j,k
+          if task=='takip':
+           from trackflow.tracker import ByteTracker
+           from trackflow.types import Detection
+           def iou(a,b):
+            x,y,r,d=a;u,v,s,t=b
+            z=max(0,min(r,s)-max(x,u))*max(0,min(d,t)-max(y,v))
+            return z/max(1,(r-x)*(d-y)+(s-u)*(t-v)-z)
+           def test(frames):
+            tr=ByteTracker(track_buffer=4)
+            last={};stats=Counter();previous={}
+            for i,fr in enumerate(frames):
+             lost=i%11==6
+             batch={k:b for k,b in fr.items() if not lost or int(k)%2}
+             out=tr.update([Detection(tuple(b),.9,17,'horse') for b in batch.values()])
+             links={};used=set()
+             for ov,k,j in sorted(((iou(b,o.bbox),k,o.track_id) for k,b in batch.items() for o in out),reverse=True):
+              if ov>=.5 and k not in links and j not in used:links[k]=j;used.add(j)
+             for k,b in batch.items():
+              if i%11==7 and not int(k)%2 and k in previous and k in frames[i-1]:
+               stats['gaps']+=1
+               if k in links and links[k]==previous[k]:stats['recovered']+=1
+               elif k in links and links[k] in previous.values():stats['wrong']+=1
+             if i%11==7 and i+1<len(frames):
+              left={k:(frames[i-3][k],b) for k,b in frames[i-2].items() if k in frames[i-3] and not int(k)%2}
+              right={k:(b,frames[i+1][k]) for k,b in batch.items() if k in frames[i+1]}
+              for j,k in adaylar(left,right):
+               stats['strict_ok' if j==k else 'strict_bad']+=1
+               if j in previous and links.get(k)==previous[j]: stats['joint_ok' if j==k else 'joint_bad']+=1
+             if i%11==5:previous=links
+            return stats
+           for label in ['synthetic','archived']:
+            total=Counter()
+            if label=='synthetic':
+             for speed in range(2,12):
+              total+=test([{k:(x,50+3*k,x+60,100+3*k) for k,x in enumerate([i*speed,360-i*speed,2*i+100])} for i in range(60)])
+            else:
+             for path in sorted(base.glob('2026*_*.json'))[1::10]:
+              frames=defaultdict(dict)
+              for k,log in read(path).get('hareket',{}).get('izler',{}).items():
+               for t,x,y,r,d,*_ in log:frames[round(4*t)][k]=(x,y,r,d)
+              if frames:total+=test([frames[i] for i in range(max(frames)+1)])
+            print('TRACK',label,total)
+          PY
+          for TASK in takip; do TASK=$TASK python -u "$RUNNER_TEMP/test.py"; done
