@@ -1,0 +1,38 @@
+name: Tahmin karşılaştırması ve veri kontrolü
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [metrics, drift]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Eşleşen koşuları ölç
+        env:
+          TASK: ${{ matrix.task }}
+          OPENBLAS_NUM_THREADS: '1'
+          MLFLOW_DISABLE_TELEMETRY: 'true'
+          EVIDENTLY_TELEMETRY: '0'
+        run: |
+          if [[ "$TASK" == metrics ]]; then
+            pip install -q mlflow==3.3.2 sqlalchemy==2.0.43
+          else
+            pip install -q evidently==0.7.15 pandas==2.2.3 numpy==1.26.4
+          fi
+          python -u scripts/tahmin_golge.py
