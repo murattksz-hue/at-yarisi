@@ -1,0 +1,37 @@
+name: ses_kiyas
+on:
+  push:
+    branches: ['deneme/model-9f9d2485']
+    paths: ['.github/workflows/ses_kiyas.yml','ses_kiyas.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [ses]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ölç
+        env:
+          TASK: ${{ matrix.task }}
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q faster-whisper==1.2.1
+          python -u ses_kiyas.py
