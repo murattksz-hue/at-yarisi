@@ -26,5 +26,5 @@ jobs:
           pip install -q numpy scikit-learn trueskill==0.4.5 opencv-python-headless
           python -m py_compile scripts/analiz3.py scripts/tahmin_10dk.py
           python scripts/video_ses_test.py
-          python scripts/try_video.py
           OPENBLAS_NUM_THREADS=1 python -u scripts/replay_check.py
+          python scripts/try_video.py

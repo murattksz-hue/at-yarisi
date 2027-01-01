@@ -40,10 +40,10 @@ def identify(tokens,roster,number=None):
     spans=[''.join(tokens[:i]) for i in range(1,min(5,len(tokens))+1)]
     names={n:norm(row['AD']).replace(' ','') for n,row in roster.items()}
     name=names[number]
-    if len(name)<5:
+    if len(name)<4:
         return None
     for width,t in enumerate(spans,1):
-        if len(t)<4 or abs(len(name)-len(t))>1 or name==t:
+        if len(t)<3 or abs(len(name)-len(t))>1 or name==t:
             continue
         if len(name)==len(t):
             diff=[i for i,(a,b) in enumerate(zip(name,t)) if a!=b]

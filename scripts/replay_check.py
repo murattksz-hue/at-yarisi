@@ -68,6 +68,11 @@ for day,groups in history():
                 if len(vals)<3:continue
                 a=np.log(np.array(vals))
                 change=a[-1]-np.mean(a[:-1],0)
+                splits=np.arange(1,len(a))[:,None]
+                delta=a.mean(0)*splits-np.cumsum(a,axis=0)[:-1]
+                change_at=1+np.argmax(np.abs(delta),axis=0)
+                step=np.clip([a[t:,i].mean()-a[:t,i].mean() for i,t in enumerate(change_at)],-1,1)
+                ds['cusum'].append((p,[unit(p*np.exp(step))],names.index(win[0])))
                 features=np.stack([change,a[-1]-a[-2],a.std(0)],axis=1)
                 paths=[s for s in sorted((V/'agf_kayit'/day).glob(hip+'_????UTC_ebayi.json')) if s.name[len(hip)+1:len(hip)+5]<=r['goruntu_utc']]
                 adj=piyasa_hareketi(p,paths,no,names)
@@ -76,7 +81,7 @@ for day,groups in history():
                 ds['market'].append((p,features,names.index(win[0])))
     update(day,groups,R,G)
 for i in range(3):print('RESULT combined',i,scores(test['combo'],lambda p,x:x[i]))
-for k in ['rating','market']:
+for k in ['rating','market','cusum']:
     tr,te=train[k],test[k]
     print('RESULT',k,len(tr),scores(te,lambda p,x:p))
     if not tr or not te:continue
