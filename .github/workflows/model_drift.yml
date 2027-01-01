@@ -1,0 +1,36 @@
+name: model_drift
+on:
+  push:
+    branches: ['deneme/model-9f9d2485']
+    paths: ['.github/workflows/model_drift.yml','model_drift.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [monitor]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ölç
+        env:
+          TASK: ${{ matrix.task }}
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          pip install -q evidently==0.7.15 pandas==2.2.3 numpy==1.26.4
+          python -u model_kiyas.py
