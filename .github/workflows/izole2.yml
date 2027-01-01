@@ -1,0 +1,113 @@
+name: izole2
+on:
+  push:
+    branches: ['deneme/olcum-20270101-f43786']
+    paths: ['.github/workflows/izole2.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - env:
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+        run: |
+          pip install -q trackflow-python
+          cat > "$RUNNER_TEMP/test.py" <<'PY'
+          import os,sys,json,re,subprocess,hashlib,statistics as st
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          task=os.environ['TASK']
+          base=Path('veri/video_analiz')
+          read=lambda p:json.loads(p.read_bytes())
+          if task=='zaman':
+           from video_sonuc import norm,winner
+           rows=[]
+           for p in sorted(Path('veri/tahminler_10dk').glob('2026*.json')):
+            day=p.stem.replace('-','')
+            for a in read(p)['kosular'].values():
+             k=day+'_'+norm(a['hip'])+'_'+str(a['kosu'])
+             v=base/(k+'.json')
+             if not v.exists() or not a.get('secim_ilk3'):continue
+             w=winner(k,read(v))
+             if not w or w['kaynak']!='TJK':continue
+             odds={norm(h['ad']):h.get('p_birlesik10') for h in a['atlar']}
+             if not all(odds.values()) or norm(w['ad']) not in odds:continue
+             picks=list(map(norm,a['secim_ilk3']))
+             rows.append((day,k,odds,norm(w['ad']),picks,a['olusturma_tr'],a['saat']))
+           print('AUDIT',len(rows),len(set(r[1] for r in rows)),sum(r[5][11:16]>=r[6].replace('.',':').zfill(5) for r in rows))
+           import math,datetime
+           for gap in (0,1,3,7):
+            scores=[]
+            for day,k,o,w,p,tm,start in rows:
+             if day<'20261215' or tm[11:16]>=start.replace('.',':').zfill(5):continue
+             cut=(datetime.datetime.strptime(day,'%Y%m%d')-datetime.timedelta(days=gap)).strftime('%Y%m%d')
+             train=[r for r in rows if r[0]<cut and r[5][11:16]<r[6].replace('.',':').zfill(5)]
+             def loss(d,y,b):return math.log(sum(x**b for x in d.values()))-b*math.log(d[y])
+             power=min([1,.8,.9,1.1,1.2],key=lambda b:sum(loss(r[2],r[3],b) for r in train))
+             scores.append((p[0]==w,w in p,loss(o,w,1),loss(o,w,power),power))
+            print('GAP',gap,len(scores),list(map(st.mean,zip(*scores))))
+             # Paired day-block bootstrap below.
+            import random
+            byday=defaultdict(list)
+            for row,val in zip((r for r in rows if r[0]>='20261215' and r[5][11:16]<r[6].replace('.',':').zfill(5)),scores):
+             byday[row[0]].append(val[2]-val[3])
+            rng=random.Random(2027)
+            blocks=[(sum(v),len(v)) for v in byday.values()]
+            gains=[]
+            for _ in range(5000):
+             vals=rng.choices(blocks,k=len(blocks))
+             gains.append(sum(s for s,n in vals)/sum(n for s,n in vals))
+            print('CI',gap,len(blocks),sorted(gains)[125],sorted(gains)[4874])
+           sys.exit()
+          if task=='takip':
+           from trackflow.tracker import ByteTracker
+           from trackflow.types import Detection
+           def iou(a,b):
+            x,y,r,d=a;u,v,s,t=b
+            z=max(0,min(r,s)-max(x,u))*max(0,min(d,t)-max(y,v))
+            return z/max(1,(r-x)*(d-y)+(s-u)*(t-v)-z)
+           def test(frames):
+            tr=ByteTracker(track_buffer=4)
+            last={};stats=Counter();previous={}
+            for i,fr in enumerate(frames):
+             lost=i%11==6
+             batch={k:b for k,b in fr.items() if not lost or int(k)%2}
+             out=tr.update([Detection(tuple(b),.9,17,'horse') for b in batch.values()])
+             links={};used=set()
+             for ov,k,j in sorted(((iou(b,o.bbox),k,o.track_id) for k,b in batch.items() for o in out),reverse=True):
+              if ov>=.5 and k not in links and j not in used:links[k]=j;used.add(j)
+             for k,b in batch.items():
+              if i%11==7 and not int(k)%2 and k in previous and k in frames[i-1]:
+               stats['gaps']+=1
+               if k in links and links[k]==previous[k]:stats['recovered']+=1
+               elif k in links and links[k] in previous.values():stats['wrong']+=1
+             if i%11==5:previous=links
+            return stats
+           for label in ['synthetic','archived']:
+            total=Counter()
+            if label=='synthetic':
+             for speed in range(2,12):
+              total+=test([{k:(x,50+3*k,x+60,100+3*k) for k,x in enumerate([i*speed,360-i*speed,2*i+100])} for i in range(60)])
+            else:
+             for path in sorted(base.glob('2026*_*.json'))[::50]:
+              frames=defaultdict(dict)
+              for k,log in read(path).get('hareket',{}).get('izler',{}).items():
+               for t,x,y,r,d,*_ in log:frames[round(4*t)][k]=(x,y,r,d)
+              if frames:total+=test([frames[i] for i in range(max(frames)+1)])
+            print('TRACK',label,total)
+          PY
+          for TASK in zaman takip; do TASK=$TASK python -u "$RUNNER_TEMP/test.py"; done
