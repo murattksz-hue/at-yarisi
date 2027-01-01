@@ -23,12 +23,47 @@ for fn in sorted(glob.glob(os.path.join(K,'veri','at_gecmisi','*','*.csv.gz'))):
             s=r['sonuc'].strip()
             H[ad].append((r['tarih'],r['hip'],r['mesafe'],(r['pist'] or '').strip(),int(s) if s.isdigit() else None,r['kosan'],(r['jokey'] or '').strip(),_fl(r['kilo']),_fl(r['hp']),(r['tur'] or '').strip()))
 # mesafe tipi (mesafe_tipi.py çıktısı; yoksa tip alanları boş kalır)
+def _json(relative):
+    try:
+        with open(os.path.join(K,'veri',relative),encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError,ValueError) as exc:
+        print(f"::warning::{relative}: {exc}")
+        return {}
+
+def _types(file,key):
+    try:
+        with open(os.path.join(K,'veri','mesafe_profil',file),encoding='utf-8-sig') as f:
+            return {row[key]:row['tip'] for row in csv.DictReader(f)}
+    except (OSError,ValueError,KeyError,csv.Error) as exc:
+        print(f"::warning::{file}: {exc}")
+        return {}
+
+_TT=_json('mesafe_profil/at_tipi.json')
+_BT=_types('baba_tipi.csv','baba')
+_AT=_types('annebaba_tipi.csv','anne_babasi')
+_NT=_types('anne_tipi.csv','anne')
+# Yılbaşında aktif at listesi boş olabilir. Aynı hesaplamanın tüm yıllar tablosunu kullan.
+_active=set(_TT)
 try:
-    _TT=json.load(open(os.path.join(K,'veri','mesafe_profil','at_tipi.json'),encoding='utf-8'))
-    _BT={r['baba']:r['tip'] for r in csv.DictReader(open(os.path.join(K,'veri','mesafe_profil','baba_tipi.csv'),encoding='utf-8'))}
-    _AT={r['anne_babasi']:r['tip'] for r in csv.DictReader(open(os.path.join(K,'veri','mesafe_profil','annebaba_tipi.csv'),encoding='utf-8'))}
-    _NT={r['anne']:r['tip'] for r in csv.DictReader(open(os.path.join(K,'veri','mesafe_profil','anne_tipi.csv'),encoding='utf-8'))}
-except Exception: _TT={}; _BT={}; _AT={}; _NT={}
+    with gzip.open(os.path.join(K,'veri','mesafe_profil','at_tipi.csv.gz'),'rt',encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f):
+            name=row['at'].strip()
+            if name in _active or name not in adlar or not row['son_start'] or row['son_start']>=GUN:
+                continue
+            current=_TT.setdefault(name,{})
+            if current.get('son_start','')<row['son_start']:
+                current.update({k:row[k] for k in ('tip','baba','annebaba','son_start') if row.get(k)})
+except (OSError,EOFError,ValueError,KeyError,csv.Error) as exc:
+    print(f"::warning::at_tipi.csv.gz: {exc}")
+_soy=_json('soy_kayit.json')
+for name in adlar:
+    family=_soy.get(name) or {}
+    if (family.get('ilk_gorulme') or '')<=GUN:
+        current=_TT.setdefault(name,{})
+        for key,field in [('baba','baba'),('anne','anne'),('annebaba','anne_babasi')]:
+            if not current.get(key) and family.get(field):
+                current[key]=family[field]
 JS={}; JM={}   # JM: hip -> ad -> {'bugun':[start,gal,ilk3] (bugünkü mesafe ±200 m, her hipodrom), 'uzun':[...] (>=1900 m), 'kisa':[...] (<=1500 m)}
 import re
 def _prog_mesafe(hip):   # v9 'baslik' adlı koşularda (ör. TULGA YÜZATLI KOŞUSU) mesafeden önce kesilebiliyor; program CSV'sinden yedek
@@ -94,7 +129,8 @@ for hip,J in hiplar.items():
         P=PR.get(str(r['kosu']),{'zemin':None,'mesafe':None,'atlar':{}})
         _hpl=[v['hp'] for v in P['atlar'].values() if v['hp']]; _kll=[v['kilo'] for v in P['atlar'].values() if v['kilo']]
         _ort=sum(_hpl)/len(_hpl) if _hpl else None; _std=(sum((x-_ort)**2 for x in _hpl)/len(_hpl))**0.5 if _hpl else None
-        grup={'ikramiye':P.get('ikramiye'),'tur':P.get('tur'),'hp_ort':round(_ort,1) if _ort else None,'hp_std':round(_std,1) if _std is not None else None,'hp_aralik':[min(_hpl),max(_hpl)] if _hpl else None,'kilo_aralik':[min(_kll),max(_kll)] if _kll else None,'zemin':P['zemin'],'mesafe':P['mesafe'],'at_sayisi':len(r['atlar'])}
+        irk=next((b for b in ('Arap','İngiliz') if b in (r.get('baslik') or '')),None)
+        grup={'irk':irk,'ikramiye':P.get('ikramiye'),'tur':P.get('tur'),'hp_ort':round(_ort,1) if _ort else None,'hp_std':round(_std,1) if _std is not None else None,'hp_aralik':[min(_hpl),max(_hpl)] if _hpl else None,'kilo_aralik':[min(_kll),max(_kll)] if _kll else None,'zemin':P['zemin'],'mesafe':P['mesafe'],'at_sayisi':len(r['atlar'])}
         for a in r['atlar']:
             ad=a['ad'].strip(); pg=P['atlar'].get(str(a.get('no')),{}); _all=sorted(H.get(ad,[]))
             zs={z:[sum(1 for x in _all if x[3]==z and x[4]),sum(1 for x in _all if x[3]==z and x[4]==1),sum(1 for x in _all if x[3]==z and x[4] and x[4]<=3)] for z in ('Kum','Çim','Sentetik')}
@@ -120,7 +156,7 @@ for hip,J in hiplar.items():
                 'son':({'tarih':son[0],'hip':son[1],'mesafe':sm,'zemin':son[3],'sira':son[4],'kosan':son[5],'jokey':onceki_jk,'kilo':son[7],'hp':son[8]} if son else None),
                 'mesafe_degisim':mdeg,'en_uzun_onceki':(max(int(x[2] or 0) for x in _all) if _all else None),'en_kisa_onceki':(min(int(x[2] or 0) for x in _all if x[2]) if _all else None),'onceki_start':len(_all),'jokey':jk,'onceki_jokey':onceki_jk,'jokey_degisti':(None if not jk or not onceki_jk else _jk_key(jk)!=_jk_key(onceki_jk)),
                 'apranti':bool(jk and re.search(r'\bAP\b',jk)),'kilo':kln,'kilo_sira':kl_sira,'kilo_fark_son':(round(kln-son[7],1) if kln and son and son[7] else None),
-                'yas':pg.get('yas'),'kulvar':pg.get('st'),'kgs':pg.get('kgs'),'son6':pg.get('son6'),'antrenor':pg.get('antrenor'),'sahip':pg.get('sahip'),'taki':(_temiz(pg['adham'][len(ad):]) if pg.get('adham','').upper().startswith(ad.upper()) else ''),'ekuri':bool(a.get('ekuri')),'ort_sira_8':(round(sum(x[4] for x in _all[-8:] if x[4])/max(1,sum(1 for x in _all[-8:] if x[4])),1) if any(x[4] for x in _all[-8:]) else None),'son_tur':(son[9] if son and len(son)>9 else None),'bugun_tur':P.get('tur'),'hp':hpn,'hp_sira':hp_sira,'hp_fark_ort':(round(hpn-_ort,1) if hpn and _ort else None),'hp_fark_son':(round(hpn-son[8],1) if hpn and son and son[8] else None)}
+                'irk':irk,'cinsiyet':{'a':'Aygır','k':'Kısrak','e':'Erkek tay','d':'Dişi tay','g':'İğdiş'}.get((pg.get('yas') or ' ').strip()[-1:].lower()),'yas':pg.get('yas'),'kulvar':pg.get('st'),'kgs':pg.get('kgs'),'son6':pg.get('son6'),'antrenor':pg.get('antrenor'),'sahip':pg.get('sahip'),'taki':(_temiz(pg['adham'][len(ad):]) if pg.get('adham','').upper().startswith(ad.upper()) else ''),'ekuri':bool(a.get('ekuri')),'ort_sira_8':(round(sum(x[4] for x in _all[-8:] if x[4])/max(1,sum(1 for x in _all[-8:] if x[4])),1) if any(x[4] for x in _all[-8:]) else None),'son_tur':(son[9] if son and len(son)>9 else None),'bugun_tur':P.get('tur'),'hp':hpn,'hp_sira':hp_sira,'hp_fark_ort':(round(hpn-_ort,1) if hpn and _ort else None),'hp_fark_son':(round(hpn-son[8],1) if hpn and son and son[8] else None)}
 os.makedirs(os.path.join(K,'veri','hipodrom_sicil'),exist_ok=True)
 json.dump(JS,open(os.path.join(K,'veri','hipodrom_sicil',f'{GUN}.json'),'w',encoding='utf-8'),ensure_ascii=False)
 json.dump(JM,open(os.path.join(K,'veri','hipodrom_sicil',f'{GUN}_mesafe.json'),'w',encoding='utf-8'),ensure_ascii=False)
