@@ -26,8 +26,8 @@ def check_owner(rw,folder):
         raise ValueError('folder permissions')
 
 def archive(sessions,date):
-    from video_drive import in_scope, ARCHIVE_ONLY
-    if ARCHIVE_ONLY or not in_scope(date):return 0
+    from video_drive import in_scope
+    if not in_scope(date):return 0
     ro,rw,folder=sessions
     check_owner(rw,folder)
     day=date.strftime('%Y%m%d')

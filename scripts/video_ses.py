@@ -286,8 +286,6 @@ def replay(ro,files,out,queue,tmp):
             print('::warning::',key,type(exc).__name__,'satır',exc.__traceback__.tb_lineno,flush=True)
 
 def restore_adana(ro,rw,folder,tmp):
-    from video_drive import ARCHIVE_ONLY
-    if ARCHIVE_ONLY:return
     import hashlib
     from video_yaz import unique,save
     key='20260315_ADANA_2'
