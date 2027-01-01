@@ -180,6 +180,9 @@ for ri,r in enumerate(races):
     if len(W)>=27:   # v9: karma koşuda dişi (halk sistematik fazla oynuyor; iki dönemde de piyasa A/E 0,78-0,84)
         dk=np.array([float(x.get('dis',False) and not r.get('disi_kosu',False)) for x in h]); u=u+W[26]*(dk-dk.mean())
     p=np.exp(u-u.max()); p/=p.sum(); q=np.array([x['agf'] for x in h]); q=q/q.sum()
+    from model_optuna import olasilik
+    p_eski=p
+    p=np.asarray(olasilik(p_eski, None if agf_yok else q))
     pro=PR['segment'].get(seg,{}); a_=pro.get('ae',{}); ic=a_.get('start 1-3',{}).get('piyasa_ae')
     print(f"\n=== {r['bas']}  [{seg}]"+("  (AGF henüz oluşmadı: AGF'siz model, değer işareti yok)" if agf_yok else ""))
     ek=EKURI[ri] if ri<len(EKURI) else []
@@ -256,7 +259,7 @@ for ri,r in enumerate(races):
         if _UY: print("    ► UYARI (rakipler daha güçlü, testte A/E 0,92): "+', '.join(f"#{h[i]['no']} {h[i]['ad']}" for i in _UY))
     else: _EK=[]
     JSONOUT.append(dict(kosu=r['bas'].split(' Kosu')[0].strip().rstrip('.'), baslik=r['bas'], coklu_ganyan_baslar=r.get('coklu',[]), agf_yok=bool(agf_gercek_yok),oneri_at=KA,ek_aday=[h[i]['no'] for i in _EK],model='agfsiz' if agf_yok else 'agfli',
-        atlar=[dict(no=x['no'],ad=x['ad'],p=round(float(p[i]),4),agf=round(float(q[i]),4),ekuri=x['ad'] in ek,ganyan=GNY.get(x['ad'])) for i,x in enumerate(h)]))
+        atlar=[dict(no=x['no'],ad=x['ad'],p=round(float(p[i]),4),p_eski=round(float(p_eski[i]),4),agf=round(float(q[i]),4),ekuri=x['ad'] in ek,ganyan=GNY.get(x['ad'])) for i,x in enumerate(h)]))
     kaz=[i for i,x in enumerate(h) if x['bitis']==1]
     if kaz: sk[2]+=1; sk[0]+=srt[0]==kaz[0]; sk[1]+=kaz[0] in srt[:3]
 if os.environ.get('ANALIZ_JSON'): json.dump(JSONOUT,open(os.environ['ANALIZ_JSON'],'w'),ensure_ascii=False,indent=0)
