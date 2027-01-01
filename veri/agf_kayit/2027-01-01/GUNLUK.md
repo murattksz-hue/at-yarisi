@@ -24,6 +24,7 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Antalya | 7 | 16:37 | 2. | 7 | 7 | ✓ | ✓ | 0.0 | 7→7 | 7→7 |
 | Antalya | 8 | 17:01 | 2. | 3 | 3 | ✓ | ✓ | 0.0 | 1→3 | 1→3 |
 | İzmir | 1 | 18:03 | 1. | 2 | 2 | ✓ | ✓ | 0.04 | 2→2 | 2→2 |
+| İzmir | 3 | 19:01 | 1. | 2 | 2 | ✓ | ✓ | 0.07 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -32,3 +33,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Antalya 4. koşu (2. altılı; TJK görüntüsü 15:02, ebayi 15:02): 1 KİNG VOLKAN KG TJK %2.05 / ebayi %1.97, 2 MİRZA BEY KG DB SK TJK %5.88 / ebayi %5.83, 3 TRAKTÖR KG TJK %11.6 / ebayi %11.59, 4 KRAL YAZICI KG K DB TJK %7.98 / ebayi %8.0, 5 AÇANAY KG K GKR TJK %14.82 / ebayi %14.74, 6 GÜNEŞMİLA KG K TJK %6.28 / ebayi %6.25, 7 AYDIN DAYI SK TJK %37.21 / ebayi %37.42, 8 ALŞUBATHAN KG DB SK TJK %2.77 / ebayi %2.78, 9 ULUBOYLU KG K TJK %7.62 / ebayi %7.71, 10 SÜPEROĞLAN KG TJK %3.79 / ebayi %3.72
 - Antalya 5. koşu (2. altılı; TJK görüntüsü 15:31, ebayi 15:31): 2 CHILO SK TJK %31.93 / ebayi %31.28, 3 TANGÜL HANIM DB SK TJK %8.77 / ebayi %8.86, 4 KİKİ FERRO KG DB SK TJK %21.58 / ebayi %22.26, 5 COMING RAIN DB SK ÖG TJK %17.48 / ebayi %17.17, 6 ARIZONA RIVER DB SKG SK TJK %6.06 / ebayi %6.02, 7 LIFE AND LIGHT KG K DB TJK %5.55 / ebayi %5.6, 8 NORTH DANCER K DB TJK %6.19 / ebayi %6.37
 - İzmir 1. koşu (1. altılı; TJK görüntüsü 18:03, ebayi 18:03): 3 FROST CAT DB SKG SK TJK %21.29 / ebayi %21.25, 4 BRAVE ORPHAN KG TJK %6.39 / ebayi %6.42, 5 ESRARENGİZ SK TJK %8.44 / ebayi %8.42, 6 ÇİFTE YÜREKLİ DB TJK %12.83 / ebayi %12.84, 7 MERCİA KG K DB TJK %16.29 / ebayi %16.3
+- İzmir 3. koşu (1. altılı; TJK görüntüsü 19:01, ebayi 19:01): 1 BER KEMAL KG GKR TJK %3.08 / ebayi %3.05, 2 BEYAZIŞIK KG SK TJK %65.44 / ebayi %65.41, 3 CANYAMAN KG DB GKR TJK %1.9 / ebayi %1.88, 4 KAPTANPAŞALI KG DB TJK %2.18 / ebayi %2.15, 5 TANTARIK KG DB TJK %11.67 / ebayi %11.71, 6 SALGUR KG DB TJK %15.73 / ebayi %15.8
