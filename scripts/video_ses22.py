@@ -32,6 +32,28 @@ def compare(event,runners):
     if event.get('guven')!='iki çözüm ve tam ad eşleşti':return 'sıra uyumlu, anons belirsiz',trace
     return 'sıra uyumlu',trace
 
+def distinct(observations):
+    """Aynı anonsun iki çözümünü tek say. Ham çözümler ses_analizi içinde kalır."""
+    seen={}
+    for obs in observations:
+        e=obs['anons']
+        mode=e.get('cozum')
+        if (mode not in ('serbest','isim_listeli') or not e.get('iki_cozumde')
+                or not e.get('at_adayi') or not str(e.get('no','')).isdigit()
+                or obs['karsilastirma']=='anons zamanı eksik'
+                or e['anons_baslangic']>=e['anons_bitis']):
+            continue
+        key=(str(e['no']),e['at_adayi'],e.get('olay'),e['anons_baslangic'],
+             e['anons_bitis'],obs['karsilastirma'])
+        seen.setdefault(key,[]).append(obs)
+    skip=set()
+    for pair in seen.values():
+        if len(pair)==2 and pair[0]['anons']['cozum']!=pair[1]['anons']['cozum']:
+            first,second=pair
+            first['ham_anons_idleri']=[first['id'],second['id']]
+            skip.add(second['id'])
+    return [o for o in observations if o['id'] not in skip]
+
 def report(key,video,sound,base):
     if sound.get('kosu',key)!=key:raise ValueError('race')
     runners=video.get('atlar',[])
@@ -45,19 +67,24 @@ def report(key,video,sound,base):
     for e in sound.get('olaylar',[]):
         state,trace=compare(e,runners)
         refs=topics.get(e.get('olay'),())
-        for i in refs:groups[str(i)]['ses_olaylari'].append(len(observations)+1)
         observations.append(dict(id=len(observations)+1,anons=e,gruplar=refs,
                                  karsilastirma=state,saniye_sira=trace))
+    evidence=distinct(observations)
+    for obs in evidence:
+        for i in obs['gruplar']:groups[str(i)]['ses_olaylari'].append(obs['id'])
     for i,g in groups.items():
         g['ses_durumu']=('ses bekleniyor' if not sound else
             'doğrudan ses ölçütü yok' if not any(int(i) in v for v in topics.values()) else
             'ilgili anons yok' if not g['ses_olaylari'] else
             'sıra karşılaştırması' if i=='3' else 'yardımcı anons, ölçüm doğrulanmadı')
-    return dict(kosu=key,tam_analiz=False,aciklama='Anons zamanı yaklaşık. İki çözüm aynı olayın tekrarı olabilir. Sıra uyumu yalnız anons aralığı içindir. Kısmi kontroller onay değildir.',
+    result=dict(kosu=key,tam_analiz=False,aciklama='Anons zamanı yaklaşık. İki çözüm aynı olayın tekrarı olabilir. Sıra uyumu yalnız anons aralığı içindir. Kısmi kontroller onay değildir.',
         goruntu_var=bool(runners),ses_var=bool(sound),ses_surum=sound.get('ses_surum'),
         kontrol=check,gruplar=groups,olaylar=observations,
-        ozet=dict(Counter(x['karsilastirma'] for x in observations)),
+        ozet=dict(Counter(x['karsilastirma'] for x in evidence)),
         goruntu_analizi=video,grup_olcumleri=base,ses_analizi=sound)
+    if len(evidence)<len(observations):
+        result['aciklama']+=' Aynı zaman, at, olay ve karşılaştırmaya sahip iki çözüm özette ve gruplarda tek sayıldı. Ham anonslar korundu.'
+    return result
 
 def index(ro,folder):
     files=defaultdict(list)

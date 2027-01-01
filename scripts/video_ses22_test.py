@@ -80,3 +80,22 @@ for failure in ('before','after','always','normal'):
 check_transfer('after',True)
 print('Drive kesintisi, kayıp yanıt, tekil kayıt ve çakışma kontrolleri geçti')
 
+
+# Ham anonslar kaybolmadan aynı saniyelerdeki iki çözüm tek kanıt sayılmalı.
+def paired_case():
+    a=dict(event,cozum='serbest',iki_cozumde=True)
+    b=dict(a,cozum='isim_listeli')
+    def check(*es):
+        result=test({},dict(olaylar=list(es)))
+        assert result['ses_analizi']['olaylar']==list(es)
+        assert len(result['gruplar'])==22 and not result['tam_analiz']
+        return result
+    r=check(a,b)
+    assert r['ozet']=={'görüntü bekleniyor':1}
+    assert r['gruplar']['3']['ses_olaylari']==[1]
+    assert r['olaylar'][0]['ham_anons_idleri']==[1,2]
+    for other in (a,dict(b,no=2),dict(b,at_adayi='B'),dict(b,iki_cozumde=False),
+                  dict(b,anons_bitis=3),dict(b,olay='ikinci')):
+        assert sum(check(a,other)['ozet'].values())==2
+    assert sum(check(a,b,b)['ozet'].values())==3
+paired_case()
