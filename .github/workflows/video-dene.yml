@@ -1,4 +1,4 @@
-name: Tahminlerin geriye dönük testi
+name: Video ve spiker doğrulaması
 on:
   push:
     branches: ['video-stil-test-cd7998d']
@@ -13,14 +13,12 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
-            veri/at_gecmisi/2026
-            veri/tahminler
-            veri/tahminler_10dk
-            veri/denetim/sonuc
-            veri/agf_kayit
+            veri/video_analiz
+            veri/video_ses
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          pip install -q numpy scikit-learn trueskill
-          OPENBLAS_NUM_THREADS=1 python -u scripts/replay_check.py
+          pip install -q numpy opencv-python-headless rapidfuzz
+          python scripts/video_ses_test.py
+          OPENBLAS_NUM_THREADS=1 python -u scripts/try_video.py
