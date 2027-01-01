@@ -18,13 +18,11 @@ jobs:
             veri/tahminler_10dk
             veri/denetim/sonuc
             veri/agf_kayit
-            veri/video_analiz
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          pip install -q numpy scikit-learn trueskill==0.4.5 opencv-python-headless
-          python -m py_compile scripts/analiz3.py scripts/tahmin_10dk.py
+          pip install -q numpy scikit-learn trueskill
+          python -m py_compile scripts/analiz3.py scripts/tahmin_10dk.py scripts/video_ses.py
           python scripts/video_ses_test.py
           OPENBLAS_NUM_THREADS=1 python -u scripts/replay_check.py
-          python scripts/try_video.py
