@@ -1,0 +1,25 @@
+name: Video ve spiker doğrulaması
+on:
+  push:
+    branches: ['video-stil-test-cd7998d']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            android/web
+            veri/at_gecmisi
+            veri/video_analiz/analiz22
+            veri/video_ses
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q numpy lightgbm optuna
+          OPENBLAS_NUM_THREADS=1 python -u scripts/video_karsilastir.py
