@@ -49,7 +49,7 @@ def score(z,picks=None):
 old=score(P,np.array([r[5] for r in rows]))
 
 # Frozen using pre-15 December 2026 data, never refit during reporting.
-from optuna_10dk import WEIGHTS
+from model_optuna import WEIGHTS
 weights=np.array(WEIGHTS)
 candidate=score(P+X@weights)
 periods={'test_20261215_31':te,'forward_20270102':D>=20270102}
