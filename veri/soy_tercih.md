@@ -1,13 +1,13 @@
 # Baba × koşul tercihleri (piyasa-düzeltmeli)
 
-Kaynak: at_gecmisi (2020-01-01 – 2026-12-30); n>=150 ve |z|>=2,5; 4648 hücreden 88 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
+Kaynak: at_gecmisi (2020-01-01 – 2026-12-31); n>=150 ve |z|>=2,5; 4649 hücreden 87 tanesi. A/E>1: yavrular o koşulda piyasadan iyi. Son sütun: yalnızca ikinci yarıdaki A/E (kalıcılık). Çok hücre bakıldığı için bir kısmı şans olabilir.
 
 | Baba | Boyut | Değer | n | Birinci | Beklenen | A/E | z | A/E (2. yarı) |
 |---|---|---|---|---|---|---|---|---|
 | FAST 'N' FAMOUS (AUS) | aile | Handikap | 221 | 49 | 26.2 | 1.87 | 5.0 | 1.52 |
 | KLUGER (JPN) | hip | İzmir | 152 | 42 | 25.2 | 1.66 | 4.2 | 1.66 |
 | KAYAYÜREKLİ | aile | Handikap | 640 | 91 | 61.5 | 1.48 | 4.1 | 1.56 |
-| KAYAYÜREKLİ | mesafe | 1500-1700 | 357 | 56 | 34.9 | 1.61 | 4.0 | 1.58 |
+| KAYAYÜREKLİ | mesafe | 1500-1700 | 358 | 56 | 34.9 | 1.6 | 4.0 | 1.58 |
 | GOOD CURRY | pist | Kum | 490 | 95 | 67.8 | 1.4 | 3.8 | 1.4 |
 | TOUGH GUY | pist | Kum | 202 | 55 | 36.3 | 1.52 | 3.8 | 1.52 |
 | ŞİMŞEĞİNOĞLU | hip | Şanlıurfa | 864 | 110 | 79.4 | 1.38 | 3.8 | 1.48 |
@@ -18,23 +18,23 @@ Kaynak: at_gecmisi (2020-01-01 – 2026-12-30); n>=150 ve |z|>=2,5; 4648 hücred
 | TAMERİNOĞLU | pist | Kum | 3107 | 306 | 362.9 | 0.84 | -3.4 | 0.88 |
 | DERVİŞ AĞA | pist | Kum | 280 | 38 | 23.3 | 1.63 | 3.3 | 0.0 |
 | FAST 'N' FAMOUS (AUS) | pist | Çim | 329 | 64 | 45.0 | 1.42 | 3.3 | 1.06 |
-| HİSARBEY | pist | Kum | 451 | 18 | 36.0 | 0.5 | -3.3 | 0.43 |
-| KINOWA | aile | Maiden (kazanmamışlar) | 185 | 4 | 16.1 | 0.25 | -3.3 | 0.25 |
+| HİSARBEY | pist | Kum | 452 | 18 | 36.0 | 0.5 | -3.3 | 0.43 |
+| KINOWA | aile | Maiden (kazanmamışlar) | 186 | 4 | 16.1 | 0.25 | -3.3 | 0.25 |
 | SON MARTI | aile | Handikap | 305 | 16 | 32.7 | 0.49 | -3.3 | 0.49 |
-| TÜMÖZ BEY | hip | Kocaeli | 280 | 49 | 32.3 | 1.51 | 3.3 | 1.32 |
+| TÜMÖZ BEY | hip | Kocaeli | 280 | 49 | 32.3 | 1.51 | 3.3 | 1.34 |
 | ÖZHABER | hip | Bursa | 672 | 99 | 74.3 | 1.33 | 3.3 | 1.1 |
 | ŞİMŞEĞİNOĞLU | pist | Kum | 2440 | 276 | 229.9 | 1.2 | 3.3 | 1.26 |
 | AUTHORIZED (IRE) | hip | İstanbul | 460 | 25 | 43.9 | 0.57 | -3.2 | 0.5 |
 | EXPANSION (USA) | pist | Kum | 279 | 48 | 32.6 | 1.47 | 3.1 | 1.65 |
-| HAKEEM (USA) | mesafe | 1300-1400 | 1348 | 200 | 164.8 | 1.21 | 3.1 | 1.09 |
+| HAKEEM (USA) | mesafe | 1300-1400 | 1348 | 200 | 164.8 | 1.21 | 3.1 | 1.08 |
 | KLUGER (JPN) | mesafe | ≤1200 | 161 | 27 | 16.0 | 1.68 | 3.1 | 1.68 |
-| POWERSCOURT (GB) | mesafe | 1300-1400 | 304 | 13 | 27.5 | 0.47 | -3.1 | 0.31 |
+| POWERSCOURT (GB) | mesafe | 1300-1400 | 304 | 13 | 27.5 | 0.47 | -3.1 | 0.32 |
 | TÜMÖZ BEY | mesafe | 1800-2100 | 806 | 125 | 98.4 | 1.27 | 3.1 | 1.19 |
 | ÖZDURAN | mesafe | ≤1200 | 404 | 55 | 37.8 | 1.45 | 3.1 | 1.46 |
 | JOKER | hip | Şanlıurfa | 283 | 35 | 22.0 | 1.59 | 3.0 | 1.82 |
 | KAYAYÜREKLİ | pist | Çim | 695 | 94 | 71.2 | 1.32 | 3.0 | 1.35 |
 | KLUGER (JPN) | mesafe | 1300-1400 | 295 | 46 | 31.7 | 1.45 | 3.0 | 1.45 |
-| ÖZDURAN | pist | Kum | 1189 | 141 | 112.5 | 1.25 | 3.0 | 1.26 |
+| ÖZDURAN | pist | Kum | 1190 | 141 | 112.6 | 1.25 | 3.0 | 1.26 |
 | GOOD CURRY | mesafe | 1800-2100 | 153 | 30 | 18.9 | 1.58 | 2.9 | 1.58 |
 | TÜMÖZ BEY | pist | Kum | 2320 | 296 | 254.4 | 1.16 | 2.9 | 1.13 |
 | VICTORY GALLOP (CAN) | mesafe | 1500-1700 | 1029 | 104 | 132.9 | 0.78 | -2.9 | 0.87 |
@@ -52,7 +52,7 @@ Kaynak: at_gecmisi (2020-01-01 – 2026-12-30); n>=150 ve |z|>=2,5; 4648 hücred
 | BİTİRİMKARINCA | aile | Handikap | 161 | 22 | 12.9 | 1.7 | 2.7 | 1.52 |
 | COŞARTAY | aile | Handikap | 170 | 3 | 11.7 | 0.26 | -2.7 | 0.19 |
 | GÜNTAY | hip | Elazığ | 187 | 7 | 17.2 | 0.41 | -2.7 | 0.48 |
-| HİSARBEY | mesafe | 1800-2100 | 240 | 11 | 22.5 | 0.49 | -2.7 | 0.54 |
+| HİSARBEY | mesafe | 1800-2100 | 241 | 11 | 22.6 | 0.49 | -2.7 | 0.54 |
 | JOKER | mesafe | 1500-1700 | 295 | 35 | 23.2 | 1.51 | 2.7 | 1.28 |
 | KARA YAĞIZ | hip | Elazığ | 183 | 33 | 21.7 | 1.52 | 2.7 | 1.82 |
 | LUXOR | hip | İstanbul | 1648 | 262 | 226.5 | 1.16 | 2.7 | 1.14 |
