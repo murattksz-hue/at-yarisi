@@ -74,3 +74,11 @@ for txt in ('[1.00-3.00] üç numaralı Back to Glory atak yapıyor',key+'\nSerb
     restored=from_archive(key,transcript(key,txt),r,'test')
     assert not restored['tam_analiz'] and restored['olaylar'][0]['no']==3
     assert not restored['olaylar'][0]['iki_cozumde']
+
+from video_ses import queue_priority
+def priority(key, archived=False, measured=True):
+    return queue_priority(key, '20270101', archived, measured)
+assert priority('20260110_IZMIR_1') < priority('20250101_BURSA_1', True)
+assert priority('20260110_IZMIR_1') < priority('20270101_IZMIR_1')
+assert priority('20260110_IZMIR_1', True) < priority('20260110_IZMIR_1')
+assert priority('20260110_IZMIR_1') < priority('20260110_IZMIR_1', False, False)

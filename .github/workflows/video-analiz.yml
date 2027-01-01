@@ -99,9 +99,10 @@ jobs:
             find veri/video_analiz -type f \( -name '*.json' -o -name 'profil.csv' -o -name 'geri_tarama.txt' \) -print0 | xargs -0 -r git add -f --
             if git diff --cached --quiet; then return 0; fi
             git commit -m 'Yarış görüntü ölçümlerini kaydet'
-            for attempt in 1 2 3; do
+            for attempt in {1..10}; do
+              if (( attempt > 1 )); then sleep $((RANDOM % 5 + attempt)); fi
+              git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
               if git push origin HEAD:"$GITHUB_REF_NAME"; then return 0; fi
-              git pull --rebase origin "$GITHUB_REF_NAME"
             done
             return 1
           }

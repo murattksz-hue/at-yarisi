@@ -20,8 +20,8 @@ jobs:
     timeout-minutes: 38
     env:
       SES_MODEL: /tmp/at-whisper
-      # Sekiz kayıt bir kaydetme aralığıdır. İlerleme varsa hemen devam edilir.
-      SES_LIMIT: '8'
+      # Süre sınırı korunur.
+      SES_LIMIT: '16'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,11 +66,12 @@ jobs:
           find veri/video_ses -name '20*.json' -type f -print0 | xargs -0 -r git add -f --
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Yarış spikeri gözlemlerini kaydet'
-          for i in 1 2 3; do
+          for attempt in {1..10}; do
+            if (( attempt > 1 )); then sleep $((RANDOM % 5 + attempt)); fi
+            git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
             if git push origin HEAD:"$GITHUB_REF_NAME"; then
               gh workflow run video-ses.yml --ref "$GITHUB_REF_NAME"
               exit 0
             fi
-            git pull --rebase origin "$GITHUB_REF_NAME"
           done
           exit 1

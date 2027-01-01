@@ -280,6 +280,13 @@ def restore_adana(ro,rw,folder,tmp):
     save(ro,rw,folder,p,name)
 
 
+def queue_priority(key, today, archived, measured):
+    # 2026'nın eksiklerini önce tamamla. Aynı yıl içinde hazır metni kullan.
+    return (not key.startswith('2026'), not archived, key[:8] != today,
+            key not in {'20260315_ADANA_2','20260917_IZMIR_2','20260917_IZMIR_4',
+                        '20260917_IZMIR_5','20260917_ANKARA_7','20260917_ANKARA_8'},
+            not measured)
+
 def main():
     from faster_whisper import WhisperModel
     from video_drive import select,download
@@ -319,10 +326,11 @@ def main():
                 if not existing.get('isim_surum') and data.get('atlar'):
                     history.append((key,data))
                 continue
-            queue.append(((key!='20260315_ADANA_2',not bool(existing or texts),key[:8]!=today,key not in {'20260917_IZMIR_2','20260917_IZMIR_4','20260917_IZMIR_5','20260917_ANKARA_7','20260917_ANKARA_8'},bool(data.get('okunan_saniye'))),key,item,data))
+            queue.append((queue_priority(key,today,bool(texts),bool(data)),key,item,data))
         # Interleave old transcripts with new audio without rerunning Whisper.
         history.sort(key=lambda x:x[0]!='20260917_ANKARA_7')
         replay(ro,files,out,history[:40] if queue else history,tmp)
+        print('Spiker kuyruğu',len(queue),'2026',sum(k.startswith('2026') for _,k,_,_ in queue),flush=True)
         if not queue:return
         model=WhisperModel(os.environ['SES_MODEL'],device='cpu',compute_type='int8',cpu_threads=3)
         start=time.monotonic()
