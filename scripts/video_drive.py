@@ -2,6 +2,19 @@
 import os,re,json,hashlib,tempfile
 from pathlib import Path
 
+# Geçici çalışma kapsamı. Eski arşivi ve tarama konumunu koru.
+from datetime import date
+
+VIDEO_START = date(2025,12,21)
+VIDEO_END = date(2026,12,31)
+
+def in_scope(key):
+    try:
+        day=key if isinstance(key,date) else date.fromisoformat(str(key)[:8])
+    except ValueError:
+        return False
+    return VIDEO_START<=day<=VIDEO_END
+
 API='https://www.googleapis.com/drive/v3/files'
 def select(session,folder,out):
     if not re.fullmatch('[A-Za-z0-9_-]+',folder):raise ValueError('folder')
@@ -14,6 +27,7 @@ def select(session,folder,out):
         page=resp.json()
         for item in page['files']:
             name=item['name']
+            if not in_scope(name):continue
             if not re.fullmatch(r'20[0-9]{6}_[A-Z]{3,16}_[1-9][0-9]?\.mp4',name):continue
             files[name]=item if name not in files else None
         if not page.get('nextPageToken'):break

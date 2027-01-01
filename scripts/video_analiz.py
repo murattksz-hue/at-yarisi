@@ -120,6 +120,8 @@ def read_video(race, url, key, sessions):
     return data
 
 
+from video_drive import VIDEO_END, in_scope
+
 def program_history(today,out,sessions):
     from video_program import roster,previous
     from itertools import islice
@@ -130,7 +132,7 @@ def program_history(today,out,sessions):
     seen=json.loads(failed.read_text()) if failed.exists() else {}
     seen={k:d for k,d in seen.items() if d==today.isoformat()}
     candidates=previous(today,out,roster(today))
-    for key,ids in islice((p for p in candidates if p[0] not in seen),4):
+    for key,ids in islice((p for p in candidates if in_scope(p[0]) and p[0] not in seen),4):
         seen[key]=today.isoformat()
         failed.write_text(json.dumps(seen))
         day,city,n=key.split('_')
@@ -174,22 +176,23 @@ def main():
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     errors=0
     done=0
-    if sessions:
+    if sessions and in_scope(today):
         try:done=program_history(today,out,sessions)
         except Exception as exc:print('::warning::Program geçmişi',type(exc).__name__)
     cursor=out/'geri_tarama.txt'
     archive=dt.date.fromisoformat(cursor.read_text().strip()) if cursor.exists() else today-dt.timedelta(days=4)
+    archive=min(archive,VIDEO_END)
     dates=[today-dt.timedelta(days=i) for i in range(1,4)]
     dates.extend(archive-dt.timedelta(days=i) for i in range(5))
     retry=out/'eksik_gunler.json'
     failed=json.loads(retry.read_text()) if retry.exists() else {}
-    due=sorted(d for d,t in failed.items() if t<today.isoformat())
+    due=sorted(d for d,t in failed.items() if in_scope(d) and t<today.isoformat())
     dates=list(dict.fromkeys(dates[:3]+[dt.date.fromisoformat(d) for d in due[:2]]+dates[3:]))
     # Today's uploader owns Drive writes. Only consume verified clips here.
     if sessions:dates.insert(0,today)
     for current in dates:
+        if not in_scope(current):continue
         previous_errors=errors
-        if current<dt.date(2021,1,1):break
         day=current.strftime('%Y%m%d')
         if current not in (today,archive) and failed.get(day)==today.isoformat():continue
         if current!=today:failed[day]=today.isoformat()
@@ -271,7 +274,7 @@ def main():
             cursor.write_text(archive.isoformat())
     retry.write_text(json.dumps(failed,sort_keys=True))
     print('Yeni kayıt',done,'Eksik',errors)
-    if done and archive>=dt.date(2021,1,1):
+    if done and (in_scope(archive) or any(in_scope(d) and t<today.isoformat() for d,t in failed.items())):
         Path('.video-devam').touch()
     if errors and not done:
         raise SystemExit(1)

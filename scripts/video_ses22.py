@@ -202,7 +202,9 @@ def main():
     counts=Counter()
     states=Counter()
     day=None
+    from video_drive import in_scope
     for name in sorted(files):
+        if not in_scope(name):continue
         if not re.fullmatch(r'20[0-9]{6}_[A-Z]{3,16}_[1-9][0-9]?[.]mp4',name):continue
         key=name[:-4]
         try:

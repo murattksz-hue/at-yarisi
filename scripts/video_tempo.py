@@ -62,7 +62,8 @@ if __name__=='__main__':
     from video_analiz import fetch
     out=Path('veri/video_analiz')
     dest=out/'tempo';dest.mkdir(exist_ok=True)
-    missing=sorted({p.stem.rsplit('_',1)[0] for p in out.glob('20*_*.json') if not (dest/(p.stem.rsplit('_',1)[0]+'.json')).exists()})
+    from video_drive import in_scope
+    missing=sorted({p.stem.rsplit('_',1)[0] for p in out.glob('20*_*.json') if in_scope(p.stem) and not (dest/(p.stem.rsplit('_',1)[0]+'.json')).exists()})
     for meeting in missing[:12]:
         day,city=meeting.split('_')
         try:

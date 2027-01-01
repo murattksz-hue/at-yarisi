@@ -100,6 +100,9 @@ def build(out,records,root=Path('veri')):
             c=r.get("resmi") or read(out/"tempo"/f"{day}_{city}.json").get(n,{})
             data[key]["tempo"]=history.add(key,r,c)
         result=dict(tam_analiz=False,aciklama='gecen dizisi 1–22 sırasıyla kısmi kontrolden geçen at sayısıdır. aday anonim görüntü örneklerini sayar. Tam doğrulama için ayrı inceleme gerekir. Eksik numara veri yok. 6 ve 19 için anonim inceleme kareleri temas veya adım kanıtı değildir. 4 için viraj işareti yok.',gruplar={i:[s.split(':')[0],l] for i,(s,l) in enumerate(zip(fields,limits),1)},kosular=data)
+        # Geçmişi referans olarak koru, kapsam dışı raporları yeniden yazma.
+        from video_drive import in_scope
+        if not in_scope(day):continue
         (dest/f'{day}.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
 if __name__=='__main__':
     out=Path('veri/video_analiz')

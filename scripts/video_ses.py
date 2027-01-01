@@ -315,7 +315,7 @@ def queue_priority(key, today, archived, measured):
 
 def main():
     from faster_whisper import WhisperModel
-    from video_drive import select,download
+    from video_drive import select,download,in_scope
     from video_yaz import get_sessions
     import tempfile
     os.environ['AT_DRIVE_WRITER']=json.dumps({k:os.environ.pop('AT_'+k.upper()).strip() for k in ('client_id','client_secret','refresh_token')})
@@ -335,6 +335,7 @@ def main():
         history=[]
         for item in select(ro,folder,Path(tmp)):
             key=item['name'][:-4]
+            if not in_scope(key):continue
             path=out/(key+'.json')
             texts=files.get(key+'_01.txt',[])
             if not texts and key in numbered:
