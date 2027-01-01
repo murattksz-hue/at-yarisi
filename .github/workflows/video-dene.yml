@@ -9,10 +9,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [evidence]
+        job: [fo]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
     env:
+      FIFTYONE_DATABASE_URI: mongodb://127.0.0.1:27017
+
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '2'
       FIFTYONE_DO_NOT_TRACK: 'true'
@@ -22,23 +29,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: scripts
           path: test
-      - uses: actions/checkout@v4
-        with:
-          ref: 3f3c51225ebbe5cdd4ee15c5dfa4e30b2f6136f1
-          persist-credentials: false
-          sparse-checkout: |
-            scripts
-            veri/video_analiz
-            veri/video_ses
-            veri/at_gecmisi
-          path: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - working-directory: main
-        run: |
-          cp ../test/scripts/exp_*.py scripts/
-          pip install -q numpy google-auth requests opencv-python-headless scipy
-          cp scripts/exp_update.py scripts/video_ses22.py
-          python scripts/exp_tests.py
-          python scripts/exp_verify.py
+      - run: |
+          pip install -q fiftyone ultralytics
+          curl -fsS --max-time 90 -o sample.mp4 https://video-cdn.tjk.org/videoftp/2026/12/26122021_m.mp4
+          python -u test/scripts/exp_fo.py

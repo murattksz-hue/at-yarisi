@@ -1,16 +1,17 @@
-import fiftyone as fo,fiftyone.brain as fob
-from PIL import Image
-import json,pathlib
+import cv2
+import fiftyone as fo, fiftyone.brain as fob
+cap=cv2.VideoCapture('sample.mp4')
 ds=fo.Dataset()
-for p in pathlib.Path('veri/video_analiz').glob('20*_*.json'):
- boxes=json.loads(p.read_bytes()).get('goruntu_at_kutulari') or {}
- for t,b in boxes.items():
-  if not b:continue
-  img=Image.new('RGB',(864,486))
-  for x,y,r,s,*_ in b:img.paste('white',(int(x),int(y),int(r),int(s)))
-  img.save('a.png');img.save('b.png')
-  ds.add_samples([fo.Sample(filepath=n) for n in ['a.png','b.png']])
-  print('RESULT duplicate control',len(fob.compute_exact_duplicates(ds)))
-  import fiftyone.zoo as foz
-  print('RESULT inference models',len(foz.list_zoo_models()))
-  raise SystemExit
+for t in [30,40,50]:
+ cap.set(cv2.CAP_PROP_POS_MSEC,t*1000+500)
+ ok,img=cap.read()
+ assert ok
+ cv2.imwrite(str(t)+'.png',img)
+ ds.add_sample(fo.Sample(filepath=str(t)+'.png'))
+cv2.imwrite('duplicate.png',img)
+ds.add_sample(fo.Sample(filepath='duplicate.png'))
+print('RESULT duplicates',len(fob.compute_exact_duplicates(ds)))
+import fiftyone.zoo as foz
+model=foz.load_zoo_model("yolov8n-coco-torch")
+ds.apply_model(model,label_field='detections')
+print('RESULT horse boxes',[sum(d.label=='horse' for d in x.detections.detections) for x in ds])
