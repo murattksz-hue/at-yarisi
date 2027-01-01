@@ -1,0 +1,42 @@
+name: model_kiyas
+on:
+  push:
+    branches: ['deneme/model-9f9d2485']
+    paths: ['.github/workflows/model_kiyas.yml','model_kiyas.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [aeon, pymc, optuna, monitor, mlflow]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            veri/video_analiz
+            veri/tahminler_10dk
+            veri/sonuc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ölç
+        env:
+          TASK: ${{ matrix.task }}
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          case "$TASK" in
+            aeon) pip install -q aeon==1.3.0 ;;
+            pymc) pip install -q pymc==5.25.1 ;;
+            optuna) pip install -q optuna==4.5.0 ;;
+            monitor) pip install -q evidently==0.7.15 ;;
+            mlflow) pip install -q mlflow==3.3.2 ;;
+          esac
+          python -u model_kiyas.py
