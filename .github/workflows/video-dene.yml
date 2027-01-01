@@ -1,28 +1,53 @@
-name: Tahminlerin geriye dönük testi
+name: Video ses test
 on:
   push:
     branches: ['video-stil-test-cd7998d']
 permissions:
   contents: read
 jobs:
-  check:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [evidence,media,fo]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      FIFTYONE_DO_NOT_TRACK: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: scripts
+          path: test
+      - uses: actions/checkout@v4
+        with:
+          ref: 3f3c51225ebbe5cdd4ee15c5dfa4e30b2f6136f1
+          persist-credentials: false
           sparse-checkout: |
             scripts
-            veri/at_gecmisi/2026
-            veri/tahminler
-            veri/tahminler_10dk
-            veri/denetim/sonuc
-            veri/agf_kayit
+            veri/video_analiz
+            veri/video_ses
+            veri/at_gecmisi
+          path: main
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: |
-          pip install -q numpy scikit-learn trueskill
-          python -m py_compile scripts/analiz3.py scripts/tahmin_10dk.py scripts/video_ses.py
-          python scripts/video_ses_test.py
-          OPENBLAS_NUM_THREADS=1 python -u scripts/replay_check.py
+          python-version: '3.11'
+      - working-directory: main
+        run: |
+          cp ../test/scripts/exp_*.py scripts/
+          case "${{ matrix.job }}" in
+            evidence)
+              pip install -q numpy scipy lightgbm google-auth requests opencv-python-headless
+              python -u scripts/exp_counts.py
+              python -u scripts/exp_ablation.py ;;
+            media)
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+              pip install -q librosa scipy rapidocr_onnxruntime
+              python -u scripts/exp_media.py ;;
+            fo)
+              pip install -q fiftyone
+              python -u scripts/exp_fo.py ;;
+          esac
