@@ -248,6 +248,29 @@ def kol(p):
             d={ak(a['ad']):a['p'] for a in k['atlar']}; v=np.array([d.get(x,0.0) for x in ks],float); return v/v.sum() if v.sum()>0 else None
     return None
 p9=kol(os.path.join(K,'veri','tahminler',f'{gun}_{hip}.json')); p9s=kol(os.path.join(K,'veri','tahminler',f'{gun}_{hip}_agfsiz.json'))
+def piyasa_hareketi(pc,paths,no,names):
+    values=[]
+    for path in paths:
+        data=(yukle(path) or {}).get(no) or {}
+        if not all(n in data for n in names):
+            continue
+        v=[]
+        for name in names:
+            odds=[f(x) for x in data[name][:2]]
+            valid=[x for x in odds if x is not None and x>0 and math.isfinite(x)]
+            if not valid:
+                break
+            v.append(sum(valid)/len(valid))
+        if len(v)==len(names):
+            values.append(np.log(np.array(v)/sum(v)))
+    if len(values)<3:
+        return pc
+    step=np.clip(values[-1]-np.mean(values[:-1],axis=0),-1,1)
+    moved=pc*np.exp(step)
+    return .5*pc+.5*moved/moved.sum()
+
+if kaynak=='AGF':
+    pc=piyasa_hareketi(pc,eb,kno,atlar)
 sira=np.argsort(-pc)
 # sürpriz riski: piyasada %10 altı atların toplam payı. Terzil eşikleri 17.873 geçmiş koşudan (2024+, kapanış ganyanı): <=0,198 düşük, <=0,31 orta, üstü yüksek.
 # Geçmişte kazananın ilk K piyasa atında olma oranı: düşük risk K3 %77, orta K4 %81, yüksek K5 %76 (K3 yalnızca %60) -> liste uzunluğu 3/4/5 (iki yarıda tutarlı: yüksek riskte K5 %76 / %76).

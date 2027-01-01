@@ -15,6 +15,14 @@ def scores(records,fn):
     return [len(s),*s.sum(0).round(4).tolist()]
 def best(rows,j):
     return max([i/20 for i in range(11)],key=lambda w: (lambda s:s[2]+.1*s[1]-.05*s[3])(scores(rows,lambda p,x:blend(p,x[j],w))))
+import ast,math,sys
+for file in ('analiz3','tahmin_10dk'):
+    src=Path('scripts/'+file+'.py').read_text()
+    nodes=[e for e in ast.parse(src).body if isinstance(e,ast.FunctionDef) and e.name in ['agfsiz_guc','piyasa_hareketi','yukle','f','gecmis_guc']]
+    from functools import lru_cache
+    __file__='scripts/analiz3.py'
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),'<test>','exec'))
+assert gecmis_guc('2026-01-01')=={}
 train,test=defaultdict(list),defaultdict(list)
 R={};G={}
 for day,groups in history():
@@ -34,6 +42,7 @@ for day,groups in history():
                 if path.stem.endswith('_agfsiz'):
                     t=unit(np.exp([(R[n].mu-25)/8 if n in R else 0 for n in names]))
                     g=unit(np.exp([(G[n][0]-1500)/180 if n in G else 0 for n in names]))
+                    assert np.allclose(agfsiz_guc(p,names,{n:(R[n].mu-25)/8 for n in names if n in R}),blend(p,t,.5)) or not any(n in R for n in names)
                     ds['rating'].append((p,[t,g],y))
                 elif r['model']=='agfli':
                     q=unit([a['agf'] for a in h])
@@ -60,9 +69,14 @@ for day,groups in history():
                 a=np.log(np.array(vals))
                 change=a[-1]-np.mean(a[:-1],0)
                 features=np.stack([change,a[-1]-a[-2],a.std(0)],axis=1)
+                paths=[s for s in sorted((V/'agf_kayit'/day).glob(hip+'_????UTC_ebayi.json')) if s.name[len(hip)+1:len(hip)+5]<=r['goruntu_utc']]
+                adj=piyasa_hareketi(p,paths,no,names)
+                assert np.allclose(adj,blend(p,unit(p*np.exp(np.clip(change,-1,1))),.5))
+                ds['combo'].append((p,[adj,blend(adj,cols[0],.1),blend(adj,cols[1],.1)],names.index(win[0])))
                 ds['market'].append((p,features,names.index(win[0])))
     update(day,groups,R,G)
-for k in ['rating','morning','hill','market']:
+for i in range(3):print('RESULT combined',i,scores(test['combo'],lambda p,x:x[i]))
+for k in ['rating','market']:
     tr,te=train[k],test[k]
     print('RESULT',k,len(tr),scores(te,lambda p,x:p))
     if not tr or not te:continue

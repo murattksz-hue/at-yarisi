@@ -113,6 +113,40 @@ def galop(ad):
         return t4,fk,metin,n30,ef
     return t4,fk,f"{d['tur']} {d['pist']} {fk}g"+(f" 400m {t4:.1f}" if t4 else ''),None,None
 not_=lambda x:'A' if x>=1.3 else 'B' if x>=1.05 else 'C' if x>=0.85 else 'D'
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def gecmis_guc(day):
+    import csv,gzip,trueskill
+    from collections import defaultdict
+    from pathlib import Path
+    ratings={}
+    root=Path(__file__).resolve().parents[1]/'veri'/'at_gecmisi'
+    for path in sorted(root.glob('*/*.csv.gz')):
+        stamp=path.name[:10]
+        if stamp<'2026-01-01' or stamp>=day:
+            continue
+        groups=defaultdict(dict)
+        with gzip.open(path,'rt') as src:
+            for row in csv.DictReader(src):
+                if row['tarih']==stamp and row['sonuc'].isdigit() and int(row['sonuc'])>0:
+                    groups[row['hip'],row['kosu']][row['at']]=int(row['sonuc'])
+        for race in groups.values():
+            if len(race)<2:
+                continue
+            names=sorted(race)
+            teams=[(ratings.get(n,trueskill.Rating()),) for n in names]
+            new=trueskill.rate(teams,ranks=[race[n] for n in names])
+            ratings.update({n:r[0] for n,r in zip(names,new)})
+    return {n:(r.mu-25)/8 for n,r in ratings.items()}
+
+
+def agfsiz_guc(p,names,ratings):
+    if not any(n in ratings for n in names):
+        return p
+    power=np.exp([ratings.get(n,0.) for n in names])
+    return .5*p+.5*power/power.sum()
+
 sk=[0,0,0]; JSONOUT=[]
 for ri,r in enumerate(races):
     h=r['h']
@@ -180,6 +214,12 @@ for ri,r in enumerate(races):
     if len(W)>=27:   # v9: karma koşuda dişi (halk sistematik fazla oynuyor; iki dönemde de piyasa A/E 0,78-0,84)
         dk=np.array([float(x.get('dis',False) and not r.get('disi_kosu',False)) for x in h]); u=u+W[26]*(dk-dk.mean())
     p=np.exp(u-u.max()); p/=p.sum(); q=np.array([x['agf'] for x in h]); q=q/q.sum()
+    if agf_yok and (_tm or gun):
+        try:
+            _ratings=gecmis_guc(_tm.group(1) if _tm else gun.isoformat())
+            p=agfsiz_guc(p,[x['ad'] for x in h],_ratings)
+        except (ImportError,OSError,ValueError,FloatingPointError) as error:
+            print('AGF’siz güç hesabı atlandı',error,file=sys.stderr)
     pro=PR['segment'].get(seg,{}); a_=pro.get('ae',{}); ic=a_.get('start 1-3',{}).get('piyasa_ae')
     print(f"\n=== {r['bas']}  [{seg}]"+("  (AGF henüz oluşmadı: AGF'siz model, değer işareti yok)" if agf_yok else ""))
     ek=EKURI[ri] if ri<len(EKURI) else []
