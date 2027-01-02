@@ -8,6 +8,8 @@ import statistics as st
 import subprocess as sp
 import urllib.request
 import urllib.error
+import time
+from http.client import IncompleteRead
 import numpy as np
 COLORS=np.array([[214,10,45],[10,14,182],[237,138,37],[46,169,62],[5,6,9],
  [114,10,164],[25,173,245],[89,32,30],[201,173,91],[142,126,228],[44,102,61],
@@ -91,8 +93,20 @@ def analyse(r,url):
 
 def fetch(day,path):
     req=urllib.request.Request(f'https://ebayi.org/s/d/sonuclar/{day}/{path}',headers={'User-Agent':'Mozilla/5.0'})
-    with urllib.request.urlopen(req,timeout=25) as res:
-        return json.load(res)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=25) as res:
+                return json.load(res)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408,429,500,502,503,504) or attempt==2:
+                raise
+            reason=str(exc.code)
+        except (TimeoutError,ConnectionError,urllib.error.URLError,IncompleteRead,json.JSONDecodeError) as exc:
+            if attempt==2:
+                raise
+            reason=type(exc).__name__
+        print(f'::warning::{day}/{path} {reason}, yeniden deneniyor',flush=True)
+        time.sleep(2**(attempt+1))
 
 def drive_warning(exc):
     reason = type(exc).__name__
@@ -222,7 +236,8 @@ def main():
         if not in_scope(current):continue
         previous_errors=errors
         day=current.strftime('%Y%m%d')
-        if current not in (today,archive) and failed.get(day)==today.isoformat():continue
+        # A failed recent calendar must remain eligible on the next scheduled run.
+        if current not in (today,archive) and (today-current).days>3 and failed.get(day)==today.isoformat():continue
         if current!=today:failed[day]=today.isoformat()
         try:
             cities=fetch(day,'yarislar.json')
