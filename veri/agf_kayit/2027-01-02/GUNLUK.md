@@ -19,6 +19,8 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 | Adana | 3 | 14:31 | 2. | 4 | 4 | ✓ | ✓ | 0.07 | 5→4 | 9→4 |
 | Adana | 4 | 15:04 | 1. | 1 | 1 | ✓ | ✓ | 0.0 | 1→1 | 1→1 |
 | Adana | 4 | 15:04 | 2. | 1 | 1 | ✓ | ✓ | 0.78 | 1→1 | 1→1 |
+| Adana | 5 | 15:31 | 1. | 2 | 2 | ✓ | ✓ | 0.0 | 2→2 | 2→2 |
+| Adana | 5 | 15:31 | 2. | 2 | 2 | ✓ | ✓ | 0.16 | 2→2 | 2→2 |
 
 ### Farklı çıkan atlar
 
@@ -27,3 +29,4 @@ Saatler İstanbul saatidir ve kontrol turunun saatidir (kontroller 5 dk arayla).
 - Adana 3. koşu (1. altılı; TJK görüntüsü 14:27, ebayi 14:31): 1 ÖZGÜNALP KG TJK %10.85 / ebayi %10.8, 2 SERPENÇE KG DB SK TJK %11.33 / ebayi %11.32, 3 PENÇSİR KG DB SK TJK %9.59 / ebayi %9.71, 4 TEPELİ KG DB SK TJK %21.17 / ebayi %21.01, 5 GÜLEYCANOĞLU KG DB SK TJK %19.17 / ebayi %19.1, 6 BAŞARAN TAY KG SK TJK %7.32 / ebayi %7.41, 7 SALAMCI HAYRETTİN SKG SK TJK %3.34 / ebayi %3.39, 8 SERVER BEYİM SKG SK TJK %2.8 / ebayi %2.83, 10 ZAFER YAĞMURU KG DB SK TJK %0.96 / ebayi %0.95
 - Adana 3. koşu (2. altılı; TJK görüntüsü 14:27, ebayi 14:31): 1 ÖZGÜNALP KG TJK %10.73 / ebayi %10.77, 2 SERPENÇE KG DB SK TJK %10.7 / ebayi %10.74, 3 PENÇSİR KG DB SK TJK %8.31 / ebayi %8.33, 4 TEPELİ KG DB SK TJK %23.64 / ebayi %23.57, 5 GÜLEYCANOĞLU KG DB SK TJK %20.89 / ebayi %20.87, 6 BAŞARAN TAY KG SK TJK %6.55 / ebayi %6.57, 7 SALAMCI HAYRETTİN SKG SK TJK %2.57 / ebayi %2.56, 9 ÇİĞDEMLİ KG DB SK TJK %13.73 / ebayi %13.72, 10 ZAFER YAĞMURU KG DB SK TJK %0.78 / ebayi %0.77
 - Adana 4. koşu (2. altılı; TJK görüntüsü 15:04, ebayi 15:04): 1 AUTHORION KG K TJK %58.12 / ebayi %58.9, 2 BORSACI BABA K DB SKG SK TJK %17.91 / ebayi %17.86, 4 FIRE OF ARES KG K DB TJK %1.89 / ebayi %1.88, 8 MR SHAHEN KG SKG SK TJK %7.48 / ebayi %7.45
+- Adana 5. koşu (2. altılı; TJK görüntüsü 15:28, ebayi 15:30): 1 BLACK PABLO SKG SK TJK %12.92 / ebayi %13.01, 2 GÖK BERK DB SKG SK TJK %19.8 / ebayi %19.91, 3 GÖRKEM KAPTAN DB SK TJK %3.09 / ebayi %3.13, 4 RİYAKAR SK TJK %15.97 / ebayi %15.93, 5 BACK TO GLORY KG SK TJK %3.29 / ebayi %3.31, 6 BAYIR EFE K TJK %16.34 / ebayi %16.24, 8 METAL HEART K DB TJK %3.63 / ebayi %3.67, 9 SILENT TREATMENT KG SK TJK %16.74 / ebayi %16.58
