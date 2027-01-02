@@ -7,6 +7,7 @@ import re
 import statistics as st
 import subprocess as sp
 import urllib.request
+import urllib.error
 import numpy as np
 COLORS=np.array([[214,10,45],[10,14,182],[237,138,37],[46,169,62],[5,6,9],
  [114,10,164],[25,173,245],[89,32,30],[201,173,91],[142,126,228],[44,102,61],
@@ -102,6 +103,22 @@ def drive_warning(exc):
     print('::warning::Drive aktarımı doğrulanamadı. TJK üzerinden analiz sürüyor.', reason, flush=True)
 
 
+class MissingVideo(FileNotFoundError):
+    """Only a confirmed HTTP 404 from the official clip URL."""
+
+
+def confirmed_missing(url):
+    request = urllib.request.Request(url, headers={'Range': 'bytes=0-0'})
+    try:
+        with urllib.request.urlopen(request, timeout=20):
+            return False
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        return exc.code == 404 and exc.geturl() == url
+    except (OSError, ValueError):
+        return False
+
+
 def read_video(race, url, key, sessions):
     if sessions:
         import tempfile
@@ -110,12 +127,22 @@ def read_video(race, url, key, sessions):
             try:
                 path, _ = prepare(sessions, key, url, stage)
             except Exception as exc:
+                # prepare runs curl only after confirming no Drive copy exists.
+                if (isinstance(exc, sp.CalledProcessError) and exc.returncode == 22
+                        and isinstance(exc.cmd, list) and exc.cmd[:1] == ['curl']
+                        and exc.cmd[-1] == url and confirmed_missing(url)):
+                    raise MissingVideo(url) from exc
                 drive_warning(exc)
             else:
                 data = analyse(race, path)
                 data['video_kaynak'] = 'Drive'
                 return data
-    data = analyse(race, url)
+    try:
+        data = analyse(race, url)
+    except ValueError as exc:
+        if not sessions and str(exc) == 'video decode' and confirmed_missing(url):
+            raise MissingVideo(url) from exc
+        raise
     data['video_kaynak'] = 'TJK'
     return data
 
@@ -175,6 +202,7 @@ def main():
     out.mkdir(exist_ok=True,parents=True)
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     errors=0
+    missing=[]
     done=0
     if sessions and in_scope(today):
         try:done=program_history(today,out,sessions)
@@ -230,10 +258,12 @@ def main():
                     except Exception as exc:
                         drive_warning(exc)
                         continue
+                attempted=not_found=0
                 for field in ['VIDEO','emiVideoUrl']:
                     url=(r.get(field) or '').replace('http:','https:')
                     if not re.fullmatch(r'https://(video-cdn[.]tjk[.]org|tjk-vod[.]ercdn[.]net)/videoftp/[a-zA-Z0-9/_-]+[.]mp4',url):
                         continue
+                    attempted+=1
                     try:
                         if current==today:
                             from video_drive import download
@@ -246,6 +276,9 @@ def main():
                         else:
                             data=read_video(r,url,target.stem,sessions)
                         data['resmi']=context(r,payload.get('hava'))
+                    except MissingVideo:
+                        not_found+=1
+                        continue
                     except Exception as exc:
                         print(target.name,type(exc).__name__,flush=True)
                         continue
@@ -260,6 +293,9 @@ def main():
                     break
                 else:
                     errors+=1
+                    if attempted and not_found==attempted:
+                        missing.append(target.stem)
+                        print(f'::warning::{target.stem} TJK kaynakları 404. Analiz yapılmadı, yeniden deneme listesinde.',flush=True)
                 if done>=8:
                     break
             if done>=8:
@@ -276,7 +312,9 @@ def main():
     print('Yeni kayıt',done,'Eksik',errors)
     if done and (in_scope(archive) or any(in_scope(d) and t<today.isoformat() for d,t in failed.items())):
         Path('.video-devam').touch()
-    if errors and not done:
+    if missing:
+        print('Kaynak 404:',len(missing),'Diğer hata:',errors-len(missing))
+    if errors>len(missing) and not done:
         raise SystemExit(1)
 
 if __name__=='__main__':
