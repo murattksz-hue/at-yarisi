@@ -147,6 +147,79 @@ def agfsiz_guc(p,names,ratings):
     power=np.exp([ratings.get(n,0.) for n in names])
     return .5*p+.5*power/power.sum()
 
+# pyGAM: standardized cubic splines fitted only on races through 2026-11-18.
+_GAM_LIMITS, _GAM_COEF = [[[-0.6239006607427661, 0.4204978354978355], [-0.7922019865962647, 0.3900185525766999], [-0.7923872180451127, 0.425], [46.0, 66.0], [2.0, 14.0], [0.0, 7.360103972989151], [0.0, 5.093750200806762], [0.0, 122.0], [0.045454545454545414, 2.25]], [-8.120304048719808, -3.4548274086007553, 1.2108197481131497, 2.483624422362541, 1.3066336391750926, 4.306018436627686, -2.088831168931247, -1.7103699484526864, -1.3322808663045926, -0.5973384605803694, -0.02829673560498179, 3.489074542637388, -3.8974754461902705, -2.6443310605989883, -1.3912578589869493, 0.3179585359933332, 0.9097317350168593, 4.437334856475056, -1.6997266759179848, -1.2215377322150611, -0.3597374062228917, 0.13724751542978045, -0.38258298913054634, 1.2583035513574656, 1.6116769969553753, -0.7864359538581476, -0.4832175765152759, -0.9221745096520768, -0.8893940181643293, -0.798498683332414, 0.00012016461006264084, 1.1907198178365865, 1.2270246449610935, 0.7613009752363518, -1.4868896832561227, -3.960307860169932, -1.481655938213231, 0.8604111759073365, 0.5717227019509942, -0.30368719100164854, -0.49915978341825146, -1.4156699554798662, 0.24059769785992435, -1.9036862753795059, -0.8417681636278732, -0.9268498960505657, 0.09874011291765619, 1.064929735290826, -2.543010178906678, -0.5609613035718278, -1.551720304342092, -0.1747072442645251, 0.7679828524493915, 1.7943771749447588, -2.268040346769852]]
+def _gam_score(features):
+    value = _GAM_COEF[-1]
+    for j, (x, (lo, hi)) in enumerate(zip(features, _GAM_LIMITS)):
+        t = 3*(x-lo)/(hi-lo)
+        i = min(2, max(0, math.floor(t)))
+        u = min(1., max(0., t-i))
+        a,b,c,d = _GAM_COEF[6*j+i:6*j+i+4]
+        value += (a*(1-u)**3+b*(4-6*u*u+3*u**3)+c*(1+3*u+3*u*u-3*u**3)+d*u**3)/6
+        if t < 0:
+            value += t*(c-a)/2
+        if t > 3:
+            value += (t-3)*(d-b)/2
+    return value
+
+def _gam_adjust(p, features):
+    s=np.array([_gam_score(x) for x in features])
+    if not np.isfinite(s).all() or s.std()<1e-9:
+        return p
+    top=np.argsort(-p)[:3]
+    weights=p[top]*np.exp(.1*((s-s.mean())/s.std())[top])
+    out=p.copy()
+    out[top]=weights*(p[top].sum()/weights.sum())
+    order=np.argsort(-out)[:3]
+    if set(order)!=set(top) or np.array_equal(order,top):
+        return p
+    rounded=np.array([round(float(x),4) for x in out])
+    if not np.array_equal(np.argsort(-rounded,kind='stable')[:3],order):
+        return p
+    return out
+
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def _gam_history(day, wanted):
+    import csv, gzip
+    from pathlib import Path
+    from collections import defaultdict
+    by_id, ids = defaultdict(list), {}
+    for path in sorted((Path(__file__).resolve().parents[1]/'veri'/'at_gecmisi').glob('*/*.csv.gz')):
+        stamp=path.name[:10]
+        if stamp>=day:
+            continue
+        with gzip.open(path,'rt',encoding='utf-8-sig') as stream:
+            groups=defaultdict(list)
+            for a in csv.DictReader(stream):
+                if a['tarih']==stamp and a['sonuc'].isdigit() and int(a['sonuc'])>0:
+                    groups[a['hip'],a['kosu']].append(a)
+            for runners in groups.values():
+                size=len(runners)
+                if size<2 or sum(a['sonuc']=='1' for a in runners)!=1:
+                    continue
+                for a in runners:
+                    if a['at'] not in wanted:
+                        continue
+                    ids[a['at']]=a['kod']
+                    by_id[a['kod']].append((datetime.date.fromisoformat(stamp),a['pist'],float(a['mesafe']),.5-(int(a['sonuc'])-1)/(size-1)))
+    return {name:by_id[code] for name,code in ids.items()}
+
+def _gam_features(day, r, history):
+    out=[]
+    for a in r['h']:
+        prev=history.get(a['ad'],[])
+        same=[v for _,s,_,v in prev if s==r['pist']]
+        weights=[math.exp(-abs(d-r['m'])/400) for _,_,d,_ in prev]
+        form=sum(v for _,_,_,v in prev)/(3+len(prev))
+        dist=sum(w*x[3] for w,x in zip(weights,prev))/(3+sum(weights))
+        rest=math.log1p((day-prev[-1][0]).days) if prev else 0
+        out.append([form,dist,sum(same)/(3+len(same)),a['kg'],a['yas'],rest,
+                    math.log1p(len(prev)),a['hp'],a['st']/len(r['h'])])
+    return out
+
 sk=[0,0,0]; JSONOUT=[]
 for ri,r in enumerate(races):
     h=r['h']
@@ -220,6 +293,15 @@ for ri,r in enumerate(races):
             p=agfsiz_guc(p,[x['ad'] for x in h],_ratings)
         except (ImportError,OSError,ValueError,FloatingPointError) as error:
             print('AGF’siz güç hesabı atlandı',error,file=sys.stderr)
+    # Do not use fitted coefficients in a replay of their own training races.
+    if agf_yok and gun and gun>datetime.date(2026,11,18):
+        try:
+            wanted=frozenset(a['ad'] for race in races for a in race['h'])
+            history=_gam_history(gun.isoformat(),wanted)
+            if history:
+                p=_gam_adjust(p,_gam_features(gun,r,history))
+        except (OSError,ValueError,KeyError,EOFError) as err:
+            print("AGF'siz ek sıralama için geçmiş okunamadı:",err,file=sys.stderr)
     pro=PR['segment'].get(seg,{}); a_=pro.get('ae',{}); ic=a_.get('start 1-3',{}).get('piyasa_ae')
     print(f"\n=== {r['bas']}  [{seg}]"+("  (AGF henüz oluşmadı: AGF'siz model, değer işareti yok)" if agf_yok else ""))
     ek=EKURI[ri] if ri<len(EKURI) else []

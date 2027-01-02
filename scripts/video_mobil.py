@@ -84,6 +84,56 @@ def extract(k,rows):
 
  return flow.get(k,{})
 
+# Hidden-state estimates from historical ranks and matching commentary.
+# Fitted on races ending 2026-11-25; leave unmeasured entries absent.
+_HMM = [[5.228368358332671e-05, 0.3788547194726589, 3.5266384811366534e-13, 0.621092996843405], [[0.5037856394594513, 0.36674187109769896, 0.1294599913085479, 1.2498134301779892e-05], [0.8181349907003571, 0.07977130039333002, 0.09960244913881626, 0.0024912597674966105], [0.00019857049781125147, 4.886571252669541e-07, 0.5428176715056641, 0.45698326933939926], [0.0620862547283247, 1.339765850725542e-06, 0.00019121885268881016, 0.9377211866531358]], [[0.000490136868281508, 6.4873289848989195e-06, 0.025041406311464173, 0.39207303193689025, 0.3705281175840528, 0.20831733704805144, 3.4371903579443413e-06, 2.755291766494927e-06, 4.401253542726815e-06, 0.0006274045772589096, 0.0023166348490344588, 0.0005888497603143926], [0.029494504664701108, 2.779111693562391e-06, 0.0007975499203950995, 0.9415669910280516, 0.00821284813255013, 0.014832691820973487, 0.00014121731911289994, 2.7058138225487494e-06, 3.0512700018990135e-06, 0.004794166511981883, 0.00012701675158003725, 2.447765513573004e-05], [0.017938098948112133, 1.0379519942573601e-05, 0.9614104863837534, 2.9984547647349584e-05, 0.00012682508451506038, 0.018766953744854778, 0.00028364249978400424, 1.7969701818496066e-05, 0.0013266078695327109, 9.271248153318948e-06, 2.5750900645959968e-05, 5.402955124015454e-05], [0.570772656159169, 0.22963688011369937, 0.1825619576242794, 8.834434681706933e-05, 0.01573974049610769, 6.598613818932802e-07, 0.0004462335770511774, 0.00034280297022163265, 0.00011605438387632199, 9.66176633731804e-07, 0.00029305521897800204, 6.490717845985261e-07]], [0.8156154267209272, 0.8679940919146908, 0.3365043139509147, 0.3902767620317273]]
+
+def phase_scores(video, events):
+    from math import isfinite
+    try:
+        from numpy import mean
+    except ImportError:
+        from statistics import fmean as mean
+    from collections import defaultdict
+    cues=defaultdict(list)
+    for event in events:
+        if event.get('olay') not in ('atak','liderligi_aldi','fark_acti'):
+            continue
+        try:
+            lo,hi=float(event['anons_baslangic']),float(event['anons_bitis'])
+            if isfinite(lo) and isfinite(hi) and 0<=lo<=hi:
+                cues[str(event['no']),event['at_adayi']].append((lo,hi))
+        except (KeyError,ValueError,TypeError):
+            continue
+    runners=video['atlar']
+    n=len(runners)
+    if n<2:return {}
+    initial,transition,emission,power=_HMM
+    out={}
+    for a in runners:
+        code=str(a.get('KOD'))
+        if not code.isdigit():continue
+        intervals=cues[str(a.get('NO')),a.get('AD')]
+        samples=sorted((int(t),int(r)) for t,r in (a.get('saniye_sira') or {}).items()
+                       if str(t).isdigit() and str(r).isdigit() and 0<int(r)<=n)
+        if len(samples)<2:continue
+        parts=min(len(samples),6)
+        size,extra=divmod(len(samples),parts)
+        post=None
+        left=0
+        for j in range(parts):
+            block=samples[left:left+size+(j<extra)]
+            left+=len(block)
+            level=float(mean([(n-r)/(n-1) for t,r in block]))
+            change=level-prev if j else 0.
+            voice=any(lo<=block[-1][0] and hi>=block[0][0] for lo,hi in intervals)
+            obs=3*(level>=.67)+(change>.04)+2*(change<-.04)+6*voice
+            prior=initial if post is None else [sum(p*row[i] for p,row in zip(post,transition)) for i in range(4)]
+            post=[p*row[obs] for p,row in zip(prior,emission)]
+            prev=level
+        out[code]=sum(x*y for x,y in zip(post,power))/sum(post)
+    return out
+
 def extend(out,root):
     dest=root/'detay'
     idx=json.loads((dest/'index.json').read_bytes())
@@ -98,7 +148,9 @@ def extend(out,root):
             rows=[(str(a['KOD']),a.get('saniye_sira') or {}) for a in video['atlar'] if str(a.get('KOD')).isdigit()]
             z=incele(video)
             final={str(a['kod']):[a['baslangic'],a['son_bant'],a['sonuc'],a['lider_sn'],a['fark']] for a in z.get('atlar',[]) if str(a['kod']).isdigit()}
-            record[3:]=[extract(key,rows),final]
+            voice=out.parent/'video_ses'/(key+'.json')
+            events=json.loads(voice.read_bytes()).get('olaylar',[]) if voice.exists() else []
+            record[3:]=[extract(key,rows),final,phase_scores(video,events)]
         b=encode(data)
         path.write_bytes(b)
         idx[month]=hashlib.sha256(b).hexdigest()

@@ -8,19 +8,18 @@ const today=()=>new Date().toLocaleDateString('sv-SE',tz)
 const time=()=>new Date().toLocaleTimeString('tr-TR',{...tz,hour:'2-digit',minute:'2-digit'})
 const icons={program:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M7 14H10M14 14H17M7 17H10',
 market:'M3 3V21H21M6 16L11 10L15 13L21 5M16 5H21V10',
-watch:'M5 3H19V21L12 16L5 21Z',report:'M4 20V13H8V20ZM10 20V4H14V20ZM16 20V9H20V20Z',
+picks:'M4 6L6 8L9 4M12 6H21M4 13L6 15L9 11M12 13H21M4 20H21',report:'M4 20V13H8V20ZM10 20V4H14V20ZM16 20V9H20V20Z',
 reload:'M20 10A8 8 0 1 0 19 17M20 4V10H14',next:'M9 6L15 12L9 18',back:'M15 6L9 12L15 18'}
 const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[id]+'"/></svg>'
-const labels={program:'Program',market:'AGF',watch:'Takip',report:'Karne'}
+const labels={program:'Program',market:'AGF',picks:'Koşu Tahminleri',report:'Karne'}
 let page='program',day=today(),hip='',race='',tab='rank',data={},archive={},loading=0,marketId=0
-let bookmarks=JSON.parse(localStorage.getItem('watch')||'[]')
 const repo='murattksz-hue/at-yarisi', branch='ccr-3087f440-aokn7a'
 const url='https://raw.githubusercontent.com/'+repo+'/'+branch+'/veri/'
 const encoded=path=>path.split('/').map(encodeURIComponent).join('/')
 async function get(path,absolute=false){
- const c=new AbortController(), timer=setTimeout(()=>c.abort(),12000)
+ const c=new AbortController(), timer=absolute&&['video.json','archive.json','profiles.json','style-data.json'].includes(path)?null:setTimeout(()=>c.abort(),12000)
  try{
-  const res=await fetch(absolute?path:url+encoded(path)+'?t='+Math.floor(Date.now()/180000),{signal:c.signal,cache:'no-store',credentials:'omit'})
+  const res=await fetch(absolute?path:url+encoded(path)+'?t='+Date.now(),{signal:c.signal,cache:'no-store',credentials:'omit'})
   if(!res.ok)return null
   return await res.json()
  }catch{return null}finally{clearTimeout(timer)}
@@ -57,7 +56,7 @@ function mergeProgram(card,program,no){
   return {...old,raw,ad:old.ad||raw.AD,no:raw.NO,jokey:raw.JOKEYADI,kilo:raw.KILO,hp:raw.HANDIKAP}
  })
  const irk=['Arap','İngiliz'].find(b=>race.GRUP_TR?.includes(b))
- return {...card,conditions:{GRUP_TR:race.GRUP_TR,BILGI_TR:race.BILGI_TR,ENIYIDERECE:race.ENIYIDERECE,ikramiyeler:race.ikramiyeler,DOVIZ:race.DOVIZ},weather:program.hava||{},atlar,scope,source:program.checked,tip:{...card.tip,irk:irk||card.tip?.irk,tur:race.CINSDETAY_TR,mesafe:race.MESAFE,pist:race.PISTADI_TR}}
+ return {...card,conditions:{GRUP_TR:race.GRUP_TR,BILGI_TR:race.BILGI_TR,ENIYIDERECE:race.ENIYIDERECE,ikramiyeler:race.ikramiyeler,DOVIZ:race.DOVIZ},weather:program.hava||{},atlar,scope,altiliStart:starts.findIndex(x=>+x.NO===+no)+1,source:program.checked,tip:{...card.tip,irk:irk||card.tip?.irk,tur:race.CINSDETAY_TR,mesafe:race.MESAFE,pist:race.PISTADI_TR}}
 }
 const price=v=>Number.isFinite(num(v))?'%'+num(v).toFixed(2).replace('.',','):'—'
 function coverage(r){
@@ -88,13 +87,19 @@ function distanceFit(d,meters){
   (m-200)+'–'+(m+200)+' m · '+starts+' yarış · '+wins+' galibiyet<br>'+
   (starts?'İlk 3 · '+placed+'/'+starts+' ('+pct(ratio)+')':'Bu aralıkta yarış yok')+'</div>'
 }
+function displayCode(a){
+ return a.raw?.KOD||formDB.ids?.[a.ad]||profiles.ids?.[a.ad]
+}
 function pedigree(a,r){
- const x=a.raw||{},d=a.distance||{},p=profiles.at?.[x.KOD]
- const age=String(x.YAS||a.sicil?.yas||'').split(' ')
+ const family=profiles.family?.[a.ad]
+ const known=family&&(!family.ilk_gorulme||family.ilk_gorulme<=day)&&(!a.raw?.KOD||!family.code||String(a.raw.KOD)===String(family.code))?family:{}
+ const x=a.raw||{},d=a.distance||{},p=profiles.at?.[displayCode(a)]
+ const age=String(x.YAS||a.sicil?.yas||'').trim().toLocaleLowerCase('tr').split(/\s+/)
  const sex={a:'Aygır',k:'Kısrak',e:'Erkek tay',d:'Dişi tay',g:'İğdiş'}[age[2]]
- const identity=[r?.tip?.irk,age[0].replace(/y$/,' yaş'),sex].filter(Boolean).join(' · ')
+ const breed=r?.tip?.irk||r?.grup?.irk||r?.programBreed
+ const identity=[breed,age[0].replace(/y$/,' yaş'),sex].filter(Boolean).join(' · ')
  const names=[['baba','Baba'],['anne','Anne'],['annebaba','Anne tarafından dede']].map(([key,label])=>{
-  const name=x[key.toUpperCase()]||d[key]
+  const name=x[key.toUpperCase()]||d[key]||known[key==='annebaba'?'anne_babasi':key]
   const tip=name&&((name===d[key]&&d[key+'_tip'])||profiles[key]?.[name])
   return '<div class="ancestor"><small>'+label+'</small> '+esc(name||'Bilinmiyor')+
    '<div class="tendency">'+distanceLabel(tip)+'</div></div>'
@@ -112,22 +117,38 @@ function preliminary(values,source){
  const ps=values.filter(v=>v*10<total).reduce((s,v)=>s+v,0)/total
  return {sinif:ps>0.31?'yüksek':ps>0.198?'orta':'düşük',favori:Math.max(...values)/total,ps,source}
 }
-function riskPanel(r,rows){
- const levels=['düşük','orta','yüksek']
+const riskLevels=['düşük','orta','yüksek']
+function ownLimit(values){
+ const level=riskLevels.indexOf(preliminary(values)?.sinif)
+ return level<0?3:3+level
+}
+function videoLimit(pred){return ownLimit(pred?.picks.map(([,p])=>100*p)||[])}
+function assessRisk(k,r,rows){
  let risk=r?.surpriz_riski?{sinif:r.surpriz_riski,ps:r.surpriz_p,source:'10 dakika tahmini'}:r?.dailyRisk
  const official=!!risk
- if(!risk){
-  for(const leg of r?.scope||[1,2]){
-   risk=preliminary(rows.map(a=>num(a.raw?.['AGF'+leg])),leg+'. altılı AGF · '+(r?.source||'eBayi'))
-   if(risk)break
-  }
-  risk??=preliminary(rows.map(a=>100*num(a.agf)),'Sabah AGF')
+ const field=rows.filter(a=>!a.raw?.KOSMAZ&&a.finish?.[0]!=='Koşmaz')
+ const legs=k?legsFor(k):r?.scope||[1,2]
+ const leg=k?legs.find(i=>i===selectedLeg.get(day+k))||legs[0]:legs[0]
+ const sources=[]
+ if(leg){
+  const snapshot=r.series?.filter(([t])=>t<data.plan?.[k.split('|')[0]]?.[k.split('|')[1]]&&(day<today()||day===today()&&t<=time())).at(-1)
+  if(snapshot&&(!r.source||snapshot[0]>r.source))sources.push([field.map(a=>num(snapshot[1][a.ad]?.[leg-1])),leg+'. altılı AGF · '+snapshot[0]])
+  sources.push([field.map(a=>num(a.raw?.['AGF'+leg])),leg+'. altılı AGF · '+(r.source||'eBayi')])
  }
- const i=levels.indexOf(risk?.sinif)
+ sources.push([field.map(a=>100*num(a.p_piyasa10)),'10 dk piyasa'])
+ sources.push([field.map(a=>leg?morningReading(a,leg,legs,r).value:100*num(a.agf)),'Sabah AGF'])
+ const source=sources.find(([v])=>preliminary(v))
+ if(source)risk??=preliminary(...source)
+ const pred=k&&field.length?raceVideo.predict(k,field,field.length):null
+ const level=riskLevels.indexOf(risk?.sinif)
+ return {risk,official,level,limit:level<0?0:level+3,field,pred}
+}
+function riskPanel(r,rows,assessment=assessRisk(null,r,rows)){
+ const {risk,official,level:i}=assessment
  if(i<0)return '<small>Risk için veri bekleniyor</small></div>'
  const item=(label,v)=>Number.isFinite(num(v))?'<div>'+label+' · '+pct(v)+'</div>':''
  return '<button class="risk level'+i+'" aria-expanded="false" aria-controls="riskInfo">'+(official?'Risk':'Ön risk')+' · '+['Düşük','Orta','Yüksek'][i]+' ▾</button></div>'+
- '<div id="riskInfo" class="panel" hidden>'+esc(risk.source||'Günlük koşu modeli')+
+ '<div id="riskInfo" class="panel" hidden>'+esc((risk.source||'Günlük koşu modeli').replace(/^[12][.] altılı AGF/,'AGF'))+
  item('Favorinin payı',risk.favori)+item('Payı %10 altındaki atların toplamı',risk.ps)+
  item('Kazananın piyasa ilk 3 dışından gelme olasılığı',risk.p3)+
  (official?'':'<small>AGF dağılımına göre ön değerlendirme. Düşük paylı atların toplamı %19,8’i aşarsa orta, %31’i aşarsa yüksek.</small>')+'</div>'
@@ -168,10 +189,10 @@ function positionReport(marks){
 }
 function profile(a,r){
  const x=a.raw||{},s=a.sicil||{},d=a.distance||{},t=r.tip||{}
- const breed=t.irk,surface=t.pist||r.grup?.zemin,m=Number(t.mesafe)
+ const breed=t.irk||r.grup?.irk||r.programBreed,surface=t.pist||r.grup?.zemin,m=Number(t.mesafe)
  const line=(label,v)=>v!=null&&v!==''?'<div>'+label+' · '+esc(v)+'</div>':''
  const stats=v=>Array.isArray(v)?v.join(' / '):null
- let html='<div class="profile"><h3>Yarış bilgileri</h3>'
+ let html='<div class="profile">'+raceVideo.profile(a)+'<h3>Yarış bilgileri</h3>'
  const f=formHistory(formDB,day,a.ad,x.KOD)
  if(f.starts){
   html+='<h3>2020’den itibaren yarış geçmişi</h3>'+line('Start',f.starts)+line('Galibiyet',f.wins+' · '+pct(f.wins/f.starts))+line('İlk 3',f.top+' · '+pct(f.top/f.starts))+line('Son '+f.count+' koşuda ilk 3',f.recent)
@@ -183,7 +204,7 @@ function profile(a,r){
  if(a.work)html+=line('Son idman',[a.work.tarih,a.work.tur,a.work.mesafe,a.work.sure,a.work.efor].filter(Boolean).join(' · '))
  if(s.son)html+=line('Son yarış',[s.son.tarih,s.son.hip,s.son.mesafe+' m',s.son.zemin,s.son.sira+'. sıra'].join(' · '))
  html+='<h3>Mesafe yorumu nasıl okunur?</h3><small>Soy satırları aynı soydan gelen atların sonuçlarına dayanır. Mesafe uygunluğu ise yalnızca bu atın hedefe ±200 m yakın yarışlarına bakar. Tüm pistler dahildir. En az 5 yarışta ilk üç oranı %40 ve üzeriyse uygun, %20 ile %40 arasındaysa orta, %20 altındaysa zayıf sayılır. Bu oran kazanma olasılığı değildir.</small>'
- const record=profiles.at?.[x.KOD],p=record?.[0]<day?record:null
+ const record=profiles.at?.[displayCode(a)],p=record?.[0]<day?record:null
  const bands=['kisa','orta','uzun']
  html+='<h3>Atın mesafe geçmişi</h3>'
  if(d.bugun||p||s.zemin_sicil?.[surface])html+='<small>Start / Galibiyet / İlk 3</small>'
@@ -269,6 +290,7 @@ function showDay(d,record){
  pickHip()
 }
 async function load(){
+ raceVideo.update()
  const id=++loading
  let d=waiting?today():day
  const saved=JSON.parse(localStorage.getItem('recent8')||'null')
@@ -284,7 +306,7 @@ async function load(){
   }
  }else showDay(d,record(d))
  render();updateStatus('Kontrol ediliyor…')
- let [plan,model]=await Promise.all([get('plan/'+d+'.json'),get(url+'mobil/guncel.json?t='+Math.floor(Date.now()/180000),true)])
+ let [plan,model]=await Promise.all([get('plan/'+d+'.json'),get(url+'mobil/guncel.json?t='+Date.now(),true)])
  if(id!==loading)return
  if(waiting){
   if(!hasRaces(plan?.kosular)&&!hasRaces(record(d)?.plan)){
@@ -307,21 +329,29 @@ async function load(){
   return
  }
  const cities=Object.keys(plan.kosular)
+ const families=get('soy_kayit.json')
+ const independent=Promise.all(cities.map(h=>get('tahminler/'+d+'_'+h+'_agfsiz.json')))
  const am=Promise.all(cities.map(h=>get('agf_kayit/'+d+'/TAM_'+h+'_ebayi.json')))
  const workouts=Promise.all(cities.map(h=>get('galop/'+d+'_'+h+'.json')))
  const results=Promise.all(cities.map(h=>android&&d===today()&&Object.values(plan.kosular[h]).some(t=>t<time())?programFor(h,d,'results'):null))
+ const official=Promise.all(cities.map(h=>android&&d<=today()&&Object.values(plan.kosular[h]).some(t=>d<today()||t<=time())?programFor(h,d,'official'):null))
  const programs=cities.map(h=>android&&d===today()?programFor(h,d):null)
- const [early,live,times,finish,info,distances,risks,...cards]=await Promise.all(['tahminler_10dk/'+d+'.json','ogrenme/canli/'+d+'.json','agf_kayit/'+d+'/ilk_zaman.json','denetim/sonuc/'+d+'.json','hipodrom_sicil/'+d+'_analiz.json','hipodrom_sicil/'+d+'_mesafe.json','kosu_riski/'+d+'.json',...cities.map(h=>'tahminler/'+d+'_'+h+'.json')].map(s=>get(s)))
+ const [early,live,times,finish,info,distances,risks,openingData,...cards]=await Promise.all(['tahminler_10dk/'+d+'.json','ogrenme/canli/'+d+'.json','agf_kayit/'+d+'/ilk_zaman.json','denetim/sonuc/'+d+'.json','hipodrom_sicil/'+d+'_analiz.json','hipodrom_sicil/'+d+'_mesafe.json','kosu_riski/'+d+'.json','agf_kayit/'+d+'/ara.json',...cities.map(h=>'tahminler/'+d+'_'+h+'.json')].map(s=>get(s)))
  if(id!==loading)return
- const raw=await Promise.all(programs),training=await workouts,baseline=await am,posted=await results
+ const raw=await Promise.all(programs),training=await workouts,baseline=await am,posted=await results,officialData=await official,earlyCards=await independent,freshFamily=await families
  if(id!==loading)return
+ if(freshFamily&&typeof freshFamily==='object'){
+  profiles.family??={}
+  for(const [name,row] of Object.entries(freshFamily)){
+   if(row?.baba&&row.anne&&row.anne_babasi)profiles.family[name]={...row,code:profiles.ids?.[name]}
+  }
+ }
  const old=data
- const combined={...old.finish,...Object.assign({},...cities.map((h,i)=>resultsFor(posted[i],h,d,plan.kosular[h]))),...finish}
+ const combined={...profiles.verified?.[d],...old.finish,...Object.assign({},...cities.map((h,i)=>resultsFor(posted[i],h,d,plan.kosular[h]))),...finish}
  if(d===today()&&old.checked){
   for(const h of cities)if(times?.[h]?.tjk&&!old.times?.[h]?.tjk)notify(h+' ilk AGF kaydı geldi.')
-  for(const k of Object.keys(combined))if(bookmarks.includes(d+'|'+k)&&!old.finish?.[k])notify(k.replace('|',' ')+'. koşu sonucu geldi.')
  }
- data={...old,plan:plan.kosular,checked:time(),times:times||old.times||{},finish:combined,cards:{...old.cards},morning:{...old.morning},live:{...old.live},errors:Object.keys(plan.hatalar||{}).length}
+ data={...old,extra:openingData?.kosular||old.extra,plan:plan.kosular,checked:time(),times:times||old.times||{},finish:combined,cards:{...old.cards},morning:{...old.morning},live:{...old.live},errors:Object.keys(plan.hatalar||{}).length}
  for(const [i,h] of cities.entries()){
   if(cards[i])data.morning[h]=cards[i]
   if(cards[i]&&!old.morning?.[h]&&d===today())notify(h+' sabah tahmini kaydedildi.')
@@ -329,15 +359,24 @@ async function load(){
    const k=h+'|'+no, r=early?.kosular?.[k], x=info?.[h]?.[no]
    const card=data.cards[k]||{}
    const draft=data.morning[h]?.find(y=>y.kosu==no)
-   const rows=r?.atlar||draft?.atlar||card.atlar||[]
-   data.cards[k]={...card,...r,ten:r?.atlar?.map(a=>[a.ad,a.p_birlesik10])||card.ten,am:card.am||baseline[i]?.[no],dailyRisk:risks?.[k]||card.dailyRisk,grup:x?.grup||card.grup,atlar:rows.map(a=>{
+   const independentRace=earlyCards[i]?.find?.(y=>y.kosu==no)
+   const rows=r?.atlar||draft?.atlar||independentRace?.atlar||card.atlar||[]
+   const programBreed=['Arap','İngiliz'].find(b=>[draft?.baslik,independentRace?.baslik].some(t=>t?.includes(b)))
+   data.cards[k]={...card,...r,programBreed:programBreed||card.programBreed,independent:independentRace?.atlar||card.independent,ten:r?.atlar?.map(a=>[a.ad,a.p_birlesik10])||card.ten,am:card.am||baseline[i]?.[no],dailyRisk:risks?.[k]||card.dailyRisk,grup:x?.grup||card.grup,atlar:rows.map(a=>{
     const t=x?.atlar?.[a.ad]||{},prev=card.atlar?.find(b=>a.ad===b.ad)
-    return {...prev,work:training[i]?.[a.ad]?.idmanlar?.[0]||prev?.work,sicil:x?.atlar?.[a.ad]||prev?.sicil,distance:distances?.[h]?.[a.ad]||prev?.distance,ad:a.ad,no:a.no||prev?.no,p_birlesik10:a.p_birlesik10??prev?.p_birlesik10,p_piyasa10:a.p_piyasa10??prev?.p_piyasa10,jokey:t.jokey||prev?.jokey,kilo:t.kilo??prev?.kilo,hp:t.hp??prev?.hp}
+    return {...prev,workouts:training[i]?.[a.ad]?.idmanlar||prev?.workouts,work:training[i]?.[a.ad]?.idmanlar?.[0]||prev?.work,sicil:x?.atlar?.[a.ad]||prev?.sicil,distance:distances?.[h]?.[a.ad]||prev?.distance,ad:a.ad,no:a.no||prev?.no,p_birlesik10:a.p_birlesik10??prev?.p_birlesik10,p_piyasa10:a.p_piyasa10??prev?.p_piyasa10,jokey:t.jokey||prev?.jokey,kilo:t.kilo??prev?.kilo,hp:t.hp??prev?.hp}
    })}
    data.cards[k]=mergeProgram(data.cards[k],raw[i],no)
    data.cards[k].series=sampleSeries(k)
+   freezeAgf(k)
    const l=live?.[k]
    if(l)data.live[k]={names:Object.keys(l.rows),p:l.p.aktif,created:l.created,arm:l.calibration?.enabled?'A kalibre':l.active?.arm||'A'}
+  }
+ }
+ for(const [i,h] of cities.entries()){
+  const verified=officialResults(officialData[i]?.csv,h,d,data.plan[h],data.cards)
+  for(const [k,f] of Object.entries(verified)){
+   if(!Object.values(combined[k]||{}).some(v=>Number(v?.[0])===1))combined[k]=f
   }
  }
  cache();pickHip();render();updateStatus(waiting?'Program bekleniyor':plan.offline?'Kayıtlı plan':'Plan kontrolü · '+data.checked)
@@ -350,8 +389,9 @@ const panel=msg=>'<div class="panel"><p>'+msg+'</p></div>'
 function row(k){
  const [h,n]=k.split('|'),r=data.cards[k]||{},finish=data.finish?.[k],t=data.plan[h][n],g=r.grup||{}
  const line=[r.tip?.tur||g.tur,(g.mesafe||r.tip?.mesafe)?(g.mesafe||r.tip.mesafe)+' m':'',g.zemin||r.tip?.pist].filter(x=>x&&x!=='?').join(' · ')
+ const winners=Object.keys(finish||{}).filter(name=>Number(finish[name]?.[0])===1)
  const text=finish?'Sonuç':data.live?.[k]?'5 dk':r.olusturma_tr?'10 dk':r.atlar?.length?r.atlar.length+' at':'Bekliyor'
- return '<button class="row" data-do="race" data-value="'+esc(k)+'"><span class="time">'+esc(t)+'</span><div><b>'+esc(n)+'. Koşu</b><small>'+esc(line||h)+'</small></div><span class="badge">'+text+'</span>'+icon('next')+'</button>'
+ return '<button class="row" data-do="race" data-value="'+esc(k)+'"><span class="time">'+esc(t)+'</span><div><b>'+esc(n)+'. Koşu</b><small>'+esc(line||h)+'</small>'+(winners.length?'<small class="mint">Kazanan · '+esc(winners.join(' / '))+'</small>':'')+'</div><span class="badge">'+text+'</span>'+icon('next')+'</button>'
 }
 function clock(){
  const el=$('#counter');if(!el)return
@@ -369,43 +409,109 @@ function home(){
  const market=page==='market'?'<div class="panel"><h3>İlk yayın · TSİ</h3><div class="between"><span>TJK '+stamp(times.tjk)+'</span><span>eBayi '+stamp(times.ebayi)+'</span></div><p>Tüm koşular için AGF takibi '+clock16(opening(hip))+' itibarıyla başlar. Koşuya dokunarak tüm atları gör.</p></div>':''
  return hero+modelStatus()+market+'<div class="between"><h2>'+list.length+' koşu</h2><small>'+(frozen?'Sabah tahmini sabitlendi':'Sabah tahmini bekleniyor')+'</small></div>'+list.map(row).join('')
 }
-function mainForecast(k,rows){
- const item=latestModel?.cards?.[k]
- if(!item?.kismi22||!archivePick(k)||!rows.length)return rows
- if(!rows.some(a=>item.kismi22[a.ad]>0))return rows
- const hasBase=rows.every(a=>Number.isFinite(a.prob)&&a.prob>=0)
- const sum=rows.reduce((s,a)=>s+(a.prob||0),0)
- return rows.map(a=>({...a,baseProb:a.prob,partialStarts:item.kismi22[a.ad]||0,
-  prob:hasBase&&sum>0 ? .8*a.prob/sum+.2*item.p[a.ad]:item.p[a.ad]}))
-}
 function horses(k){
  const r=data.cards[k]||{},l=data.live?.[k],m=data.morning[k.split('|')[0]]?.find(x=>x.kosu==k.split('|')[1])
- return mainForecast(k,(r.atlar||m?.atlar||[]).map(x=>{
+ const runners=r.atlar||m?.atlar||[]
+ const field=runners.filter(a=>!a.raw?.KOSMAZ&&data.finish?.[k]?.[a.ad]?.[0]!=='Koşmaz')
+ const valid=list=>field.length&&field.every(a=>num(list?.find(b=>b.ad===a.ad)?.p)>0)
+ const independent=valid(r.independent)?r.independent:m?.agf_yok&&valid(m.atlar)?m.atlar:null
+ const base=!m?.agf_yok&&valid(m?.atlar)?m.atlar:null
+ function weights(list){
+  const w=new Map((list||[]).map(a=>[a.ad,num(a.p)]))
+  const sum=field.reduce((v,a)=>v+(w.get(a.ad)||0),0)
+  return name=>sum>0?w.get(name)/sum:NaN
+ }
+ const marketP=weights(base),independentP=weights(independent)
+ return runners.map(x=>{
   const z=m?.atlar.find(a=>a.ad===x.ad)
-  return {...x,no:x.no||z?.no,prob:l?l.p[l.names.indexOf(x.ad)]:x.p_birlesik10??z?.p,agf:m?.agf_yok?null:z?.agf,finish:data.finish[k]?.[x.ad]}
- })).sort((a,b)=>(b.prob??0)-(a.prob??0))
+  return {...x,no:x.no||z?.no,morningP:marketP(x.ad),independentP:independentP(x.ad),prob:l?l.p[l.names.indexOf(x.ad)]:x.p_birlesik10??z?.p,agf:m?.agf_yok?null:z?.agf,finish:data.finish[k]?.[x.ad]}
+ }).sort((a,b)=>(b.prob??0)-(a.prob??0))
 }
-function agfPosition(a,rows,scope){
- const legs=scope??[1,2].filter(i=>rows.some(h=>Number.isFinite(num(h.raw?.['AGF'+i]))))
- return legs.map(i=>{
-  const key='AGF'+i,value=num(a.raw?.[key]),official=num(a.raw?.['AGFSIRA'+i])
-  const values=rows.map(h=>num(h.raw?.[key]))
-  const complete=values.every(x=>Number.isFinite(x)&&x>=0)&&values.some(x=>x>0)
-  const rank=Number.isInteger(official)&&official>0?official:
-   complete&&Number.isFinite(value)?1+values.filter(x=>x>value).length:null
-  if(!rank&&!Number.isFinite(value))return ''
-  return (legs.length>1?i+'. altılı · ':'')+(rank?'AGF’de '+rank+'. sırada':'AGF sırası bekleniyor')+
-   (Number.isFinite(value)?' · '+price(value):'')
- }).filter(Boolean).join('<br>')
+function freezeAgf(k){
+ const [h,no]=k.split('|'),c=data.cards[k],t=opening(h)
+ const before=/^\d\d:\d\d$/.test(c.source)&&minutes16(c.source)<t
+ const morning=data.morning?.[h]?.find(x=>x.kosu==no)
+ const legs=legsFor(k)
+ c.fixedAgf??={}
+ for(const i of legs){
+  const fixed=c.fixedAgf[i]??={}
+  function save(slot,entries){
+   if(fixed[slot]||!entries.length||!entries.every(([,v])=>Number.isFinite(v)&&v>=0)||!entries.some(([,v])=>v>0))return
+   fixed[slot]=Object.fromEntries(entries.map(([name,v,r])=>[name,[v,r>0?r:1+entries.filter(([,x])=>x>v).length]]))
+  }
+  const fromFile=src=>Object.entries(src||{}).filter(([,v])=>!v[3]).map(([n,v])=>[n,num(v[i-1])])
+  const live=()=>(c.atlar||[]).map(a=>[a.ad,num(a.raw?.['AGF'+i]),num(a.raw?.['AGFSIRA'+i])])
+  save('am',fromFile(c.am))
+  if(i===legs[0]&&!morning?.agf_yok)save('am',(morning?.atlar||[]).map(a=>[a.ad,100*num(a.agf)]))
+  if(before)save('am',live())
+
+ }
+ return legs
+}
+function morningReading(a,i,legs,card){
+ const official=i===legs[0]&&Number.isFinite(num(a.agf))
+ const value=official?100*num(a.agf):num(card.fixedAgf?.[i]?.am?.[a.ad]?.[0]??card.am?.[a.ad]?.[i-1])
+ return {value,label:official||!Number.isFinite(value)?'Resmî sabah AGF':'Sabah AGF (eBayi)'}
+}
+function agfPosition(name,legs,fixed,rows){
+ const runner=rows.find(a=>a.ad===name)
+ const order=(v,values)=>Number.isFinite(v)&&values.every(Number.isFinite)?1+values.filter(x=>x>v).length:null
+ const lines=[]
+ for(const slot of ['current','am','model']){
+  if(slot==='model'){
+   const p=runner?.morningP,r=order(p,rows.map(a=>a.morningP))
+   lines.push('<span class="modelAM">Sistem AGF'+(r?' '+r+'. sıra':'')+' · '+pct(p)+'</span>')
+   continue
+  }
+  for(const i of legs.slice(0,1)){
+   const am=morningReading(runner,i,legs,{fixedAgf:fixed})
+   const label=slot==='am'?am.label:'Resmî güncel AGF'
+   const rank=order(am.value,rows.map(a=>morningReading(a,i,legs,{fixedAgf:fixed}).value))
+   let pair=Number.isFinite(am.value)?[am.value,rank]:null
+   if(slot==='current'){
+    const raw=rows.find(a=>a.ad===name)?.raw
+    const v=num(raw?.['AGF'+i]),official=num(raw?.['AGFSIRA'+i])
+    const values=rows.map(a=>num(a.raw?.['AGF'+i]))
+    const complete=values.every(x=>Number.isFinite(x)&&x>=0)&&values.some(x=>x>0)
+    const rank=Number.isInteger(official)&&official>0?official:complete?1+values.filter(x=>x>v).length:null
+    pair=Number.isFinite(v)&&rank?[v,rank]:null
+   }
+   lines.push(label+(pair?(pair[1]?' '+pair[1]+'. sıra':'')+' · '+price(pair[0]):' · Kayıt bekleniyor'))
+  }
+ }
+ return lines.join('<br>')
+}
+function podium(k){
+ const places=Object.entries(data.finish?.[k]||{})
+  .map(([name,result])=>[name,Number(result?.[0])])
+  .filter(([,rank])=>Number.isInteger(rank)&&rank>=1&&rank<=3)
+  .sort((a,b)=>a[1]-b[1])
+ if(!places.length)return ''
+ const numbers=new Map(horses(k).map(a=>[a.ad,a.no??a.raw?.NO]))
+ return '<section class="panel podium" aria-label="Koşu sonucu">'+places.map(([name,rank])=>{
+  const no=numbers.get(name)
+  return '<div class="place"><b>'+rank+'.</b><span>'+(no?'<strong class="gold">'+esc(no)+'</strong> ':'')+esc(name)+'</span></div>'
+ }).join('')+'</section>'
+}
+function rankHeading(k,r){
+ const [city,no]=k.split('|')
+ const starts=(data.morning?.[city]||[]).filter(x=>x.coklu_ganyan_baslar?.includes(6)).map(x=>+x.kosu).sort((a,b)=>a-b)
+ const prev=data.cards[city+'|'+(+no-1)]?.scope
+ const inferred=r?.scope?.find(i=>+no===1||Array.isArray(prev)&&!prev.includes(i))
+ const start=r?.altiliStart||(starts.length?starts.indexOf(+no)+1:inferred)
+ const marker=start===1||start===2?'<p class="gold">'+start+'. Altılı Başlangıç</p>':''
+ return marker+(r?.scope?.length===0?'<p>AGF yok</p>':r?.source?'<p>eBayi · '+esc(r.source)+'</p>':'')
 }
 function ranking(k){
  const rows=horses(k),r=data.cards[k],live=data.live?.[k]
  if(!rows.length)return panel('At listesi henüz alınamadı.')
- const src=rows.some(a=>a.partialStarts>0)?(Number.isFinite(rows[0].baseProb)?'Ana tahmin · %80 mevcut, %20 arşiv':'Ana tahmin · Arşiv ve kısmi veriler'):live?'Canlı · Son 5 dk · '+esc(live.arm):r?.olusturma_tr?'10 dk tahmini':data.morning[hip]?.length?'Sabah tahmini':'Program · Tahmin bekleniyor'
- return candidatePanel(k)+formPanel(k)+'<div class="between"><h3>'+src+'</h3>'+riskPanel(r,rows)+coverage(r)+'<p>Ayrıntılar için at adına dokun.</p>'+rows.map((a,i)=>{
-  const p=num(a.prob),result=a.finish?.[0]
-  const rates=agfPosition(a,rows,r?.scope)
-  return '<details data-name="'+esc(a.ad)+'"><summary><div class="rowHead between"><span class="gold">'+esc(a.no||'•')+'</span><span class="horse">'+esc(a.ad)+'</span><b class="mint">'+pct(p)+'</b></div><small>'+esc(a.jokey||'Jokey bilgisi yok')+(result?' · '+(typeof result==='number'?result+'. sıra':esc(result)):'')+'</small>'+rider(a)+(rates?'<strong class="mint">'+rates+'</strong>':'')+(Number.isFinite(p)?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p*100))+'%"></i></div>':'')+pedigree(a,r)+'</summary><p>Kilo '+esc(a.kilo)+' kg · HP '+esc(a.hp)+(a.partialStarts!=null?'<br>Kısmi veri bulunan geçmiş koşu · '+a.partialStarts:'')+'<br>Sabah AGF '+pct(a.agf)+' · 10 dk piyasa '+pct(a.p_piyasa10)+'<br>Kesin ganyan '+esc(a.finish?.[1])+'</p>'+profile(a,r)+'</details>'
+ const src=live?'Canlı · Son 5 dk · '+esc(live.arm):r?.olusturma_tr?'10 dk tahmini':data.morning[hip]?.length?'Sabah tahmini':'Program · Tahmin bekleniyor'
+ const fixedLegs=r?freezeAgf(k):[]
+ const assessment=assessRisk(k,r,rows)
+ return candidatePanel(k)+raceVideo.panel(k,assessment.field,videoLimit(assessment.pred),assessment.pred)+formPanel(k)+'<div class="between"><h3>'+src+'</h3>'+riskPanel(r,rows,assessment)+rankHeading(k,r)+'<p>Ayrıntılar için at adına dokun.</p>'+rows.map((a,i)=>{
+  const p=num(a.raw?.['AGF'+fixedLegs[0]]),result=a.finish?.[0]
+  const rates=agfPosition(a.ad,fixedLegs,r?.fixedAgf,rows)
+  return '<details data-name="'+esc(a.ad)+'"><summary><div class="rowHead between"><span class="gold">'+esc(a.no||'•')+'</span><span class="horse">'+esc(a.ad)+'</span></div><small>'+esc(a.jokey||'Jokey bilgisi yok')+(result?' · '+(typeof result==='number'?result+'. sıra':esc(result)):'')+'</small>'+rider(a)+(rates?'<strong class="mint">'+rates+'</strong>':'')+(Number.isFinite(p)?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>':'')+pedigree(a,r)+'</summary><p>Kilo '+esc(a.kilo)+' kg · HP '+esc(a.hp)+'<br>10 dk piyasa '+pct(a.p_piyasa10)+'<br>Kesin ganyan '+esc(a.finish?.[1])+'</p>'+profile(a,r)+'</details>'
  }).join('')
 }
 function graph(points){
@@ -415,7 +521,8 @@ function graph(points){
  return '<svg class="chart" viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="Ölçüm sırasına göre eğilim"><path d="M0 65H300M0 35H300M0 5H300" stroke="#314358"/><polyline points="'+coords+'" stroke="#59debb" fill="none" stroke-width="2.5"/></svg>'
 }
 let metric=0,marketMsg=''
-const checkpoints=[60,30,10,5,1]
+const agfMinutes=[60,30,10]
+const checkpoints=[...agfMinutes,5,1]
 const minutes16=s=>Number(s.slice(0,2))*60+Number(s.slice(3,5))
 const clock16=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 function opening(h,plan=data.plan){
@@ -432,6 +539,7 @@ function applyMeeting(h,raw){
   if(!card||raw.checked>=start||(/^\d\d:/.test(card.source)&&raw.checked<card.source))continue
   data.cards[k]=mergeProgram(card,raw,no)
   data.cards[k].series=sampleSeries(k)
+  freezeAgf(k)
  }
 }
 const fetching16=new Set()
@@ -458,6 +566,16 @@ function tick16(){
  }
 }
 setInterval(tick16,10000)
+let videoMinute=''
+setInterval(()=>{
+ if(!ready||document.hidden||!data.plan||day!==today()||videoMinute===day+time())return
+ videoMinute=day+time()
+ if(Object.keys(data.cards||{}).some(k=>Math.ceil((moment(k)-Date.now())/60000)===60)){
+  const y=scrollY
+  render()
+  scrollTo(0,y)
+ }
+},10000)
 
 function legsFor(k){
  const c=data.cards[k]||{},no=Number(k.split('|')[1])
@@ -491,7 +609,7 @@ function trends(k,legs,series){
  const line=(label,value)=>'<div class="between"><span>'+esc(label)+'</span><strong>'+value+'</strong></div>'
  const cards=horses(k).map(a=>{
   const frozen=leg===legs[0]&&Number.isFinite(num(a.agf))
-  const base=frozen?100*num(a.agf):num(c.am?.[a.ad]?.[idx])
+  const base=morningReading(a,leg,legs,c).value
   const pts=series.map(([clock,values])=>{
    const v=values[a.ad],t=minutes16(clock)
    return {clock,t,value:v?.[3]?NaN:num(v?.[idx])}
@@ -499,30 +617,28 @@ function trends(k,legs,series){
   const last=pts.at(-1),previous=last&&pts.find(p=>p.t<last.t&&last.t-p.t<=10)
   const rise=last&&start-last.t<=10&&previous&&last.value-previous.value>=2
   let html='<div class="panel change quote"><h3>'+esc(a.ad)+'</h3>'
-  html+=line(frozen?'Sabah · Dondurulan':c.am?'Sabah · eBayi TAM':'Sabah',price(base))
+  html+=line(frozen?'Sabah AGF · Dondurulan':c.am?'Sabah AGF · eBayi TAM':'Sabah AGF',price(base))
   if(!last&&c.source==='Paket kaydı')html+=line('Saati bilinmeyen kayıt',price(a.raw?.['AGF'+leg]))
   const targets=new Map([[first,'İlk koşuya 60 dk']])
-  for(const m of checkpoints)targets.set(start-m,m+' dk')
+  for(const m of agfMinutes)if(start-m!==first)targets.set(start-m,m+' dk')
   const lines=new Map()
   for(const [target,label] of targets){
-   const p=target<=now?pts.filter(p=>p.t<=target&&target-p.t<=30).at(-1):null
+   const timed=target===start-30||target===start-10
+   if(timed&&target>now)continue
+   const p=timed?pts.find(p=>p.t===target):pts.filter(p=>p.t<=target&&target-p.t<=30).at(-1)
    lines.set(target,{label:p&&p.t!==target?label+' (ölçüm '+p.clock+')':label,value:p?.value})
   }
-  if(pts.length){
-   const add=(p,label)=>{if(!lines.has(p.t))lines.set(p.t,{label,value:p.value})}
-   add(pts[0],'İlk kayıt')
-   add(last,'Son kayıt')
-   html+=graph(pts.map(p=>p.value))
-  }
+  if(pts.length)html+=graph(pts.map(p=>p.value))
+  const latestTarget=[...lines.keys()].filter(t=>Number.isFinite(lines.get(t).value)).at(-1)
   for(const [t,{label,value}] of [...lines].sort(([a],[b])=>a-b)){
    const text=Number.isFinite(value)?price(value):t>=now?'Bekleniyor':'Kayıt yok'
-   html+=line(label+' · '+clock16(t),last?.t===t?'<span class="mint">'+text+'</span>':text)
+   html+=line(label+' · '+clock16(t),latestTarget===t?'<span class="mint">'+text+'</span>':text)
   }
   if(last)html+='<hr>'+line('Sabaha göre',deltaText(last.value-base))
   if(rise)html+='<p class="level0">Hızlı AGF artışı · '+previous.clock+' → '+last.clock+' · '+deltaText(last.value-previous.value)+'</p>'
   return html+'</div>'
  }).join('')
- return '<p>'+esc(h)+' · Tüm koşularda takip '+clock16(first)+' itibarıyla</p><small>Türkiye saati · Son kayıt yeşil. Grafik ölçüm sırasını gösterir.</small>'+cards
+ return '<p>'+esc(h)+' · Tüm koşularda takip '+clock16(first)+' itibarıyla</p><small>Türkiye saati · Son dolu zaman satırı yeşil. Grafik ölçüm sırasını gösterir.</small>'+cards
 }
 function market(k){
  const series=sampleSeries(k),legs=legsFor(k)
@@ -545,10 +661,10 @@ function market(k){
   return start+'<div class="readings">'+reading('İlk',first)+reading('Son',last)+'</div>'+graph(pts.map(p=>p[1]))+'<b class="'+(delta>0?'mint':delta<0?'gold':'')+'">'+change+'</b></div>'
  }).join(''):panel('Bu ölçüm için henüz kayıt yok.'))
 }
-async function prices(plotKey){
+async function prices(plotKey,force=false){
  const id=++marketId,k=plotKey||race,d=day,[h,no]=k.split('|'),card=data.cards?.[k]
- const stale=()=>id!==marketId||d!==day||card!==data.cards?.[k]||(plotKey?page!=='report'||race:race!==k||tab==='rank')
- if(!card||!plotKey&&card.series?.length&&d<today()&&archive[d]?.cards?.[k]?.series?.length)return
+ const stale=()=>id!==marketId||d!==day||card!==data.cards?.[k]||(plotKey?page!=='report'||race:race!==k||(!force&&tab==='rank'))
+ if(!card||!force&&!plotKey&&card.series?.length&&d<today()&&archive[d]?.cards?.[k]?.series?.length)return
  if(plotKey)notify('Piyasa kayıtları aranıyor…')
  marketMsg='Ölçümler aranıyor…';render()
  const files=await get('https://api.github.com/repos/'+repo+'/contents/veri/agf_kayit/'+d+'?ref='+branch,true)
@@ -620,9 +736,39 @@ function raceInfo(r={}){
  return '<section class="raceInfo"><b class="gold">'+esc(title||'Koşu bilgileri bekleniyor')+'</b>'+line(field)+line(weather.join(' · '))+line(facts.join(' · '))+line(terms&&'Şartlar · '+terms)+history+'</section>'
 }
 function detail(){
- const k=race,n=k.split('|')[1],saved=bookmarks.includes(day+'|'+k)
- const top='<div class="actions">'+btn('back','',icon('back')+' Geri')+btn('save','',saved?'Takipte ✓':'Takibe al +')+'</div><h2>'+esc(hip)+' · '+esc(n)+'. Koşu · '+esc(data.plan[hip][n])+'</h2>'
- return top+raceInfo(data.cards[k])+'<div class="tabs">'+btn('tab','rank','Atlar',tab==='rank')+btn('tab','market','AGF ve ganyan',tab==='market')+'</div>'+(tab!=='rank'?market(k):(data.finish?.[k]?'<div class="panel"><h3>Tahmin ve sonuç</h3>'+comparison(compareRace(k))+'</div>':'')+ranking(k))
+ const k=race,n=k.split('|')[1]
+ const top='<div class="actions">'+btn('back','',icon('back')+' Geri')+'</div><h2>'+esc(hip)+' · '+esc(n)+'. Koşu · '+esc(data.plan[hip][n])+'</h2>'
+ return top+raceInfo(data.cards[k])+'<div class="tabs">'+btn('tab','rank','Atlar',tab==='rank')+btn('tab','market','AGF ve ganyan',tab==='market')+'</div>'+(tab!=='rank'?market(k):podium(k)+ranking(k))
+}
+function officialResults(csv,h,date,plan,cards){
+ const lines=String(csv||'').trim().split(/\r?\n/)
+ const header=lines.shift().split(';')
+ if(header[0]!==h||header[2]!==date.split('-').reverse().join('/'))return {}
+ const out={}
+ let key,names,table=false
+ for(const line of lines){
+  const start=line.match(/^(\d+)\. Ko[sş]u\b/i)
+  if(start){
+   key=plan[start[1]]?h+'|'+start[1]:null
+   names=(cards[key]?.atlar||[]).map(a=>a.ad).filter(Boolean).sort((a,b)=>b.length-a.length)
+   table=false
+   continue
+  }
+  if(!key)continue
+  if(line.startsWith('At No;At İsmi;')){table=true;continue}
+  if(!table)continue
+  const cols=line.split(';')
+  if(!/^\d+$/.test(cols[0])||cols.length<14){table=false;continue}
+  const text=cols[1].trim().replace(/\s+/g,' ')
+  const name=names.find(n=>text===n||text.startsWith(n+' ')||text.startsWith(n+'('))
+  if(!name)continue
+  const scratch=/Koşmaz/i.test(text+' '+cols[12])
+  if(!scratch&&!/^\d+[:.]\d+[.:]\d+/.test(cols[12].trim()))continue
+  const f=out[key]??={}
+  f[name]=[scratch?'Koşmaz':Number(cols[0]),num(cols[13])||null]
+ }
+ for(const k in out)if(!Object.values(out[k]).some(v=>v[0]===1))delete out[k]
+ return out
 }
 function resultsFor(raw,h,d,plan){
  const out={}
@@ -640,7 +786,7 @@ function resultsFor(raw,h,d,plan){
 function predictions(k){
  const [h,no]=k.split('|'),card=data.cards[k]||{},live=data.live?.[k]
  const morning=data.morning[h]?.find(r=>r.kosu==no)?.atlar||[]
- const groups=[['Sabah',morning.map(a=>[a.ad,a.p])]]
+ const groups=data.morning[h]?.find(r=>r.kosu==no)?.agf_yok?[]:[['Sabah',morning.map(a=>[a.ad,a.p])]]
  if(card.olusturma_tr&&new Date(card.olusturma_tr)<moment(k))
   groups.push(['10 dk',card.ten||card.atlar.map(a=>[a.ad,a.p_birlesik10])])
  if(live&&new Date(live.created)<moment(k))groups.push(['Son 5 dk',live.names.map((name,i)=>[name,live.p[i]])])
@@ -651,6 +797,10 @@ function predictions(k){
   if(created<moment(k)&&created<=Date.now()&&created>=moment(k)-m*60000)
    groups.push([label,snapshot.values])
  }
+ const videoRows=horses(k).filter(a=>!a.raw?.KOSMAZ&&a.finish?.[0]!=='Koşmaz')
+ if(videoRows.length&&videoRows.every(a=>Number.isFinite(a.independentP)))groups.push(['AGF’siz',videoRows.map(a=>[a.ad,a.independentP]).sort((a,b)=>a[0].localeCompare(b[0],'tr'))])
+ const videoPick=raceVideo.predict(k,videoRows,videoRows.length)
+ if(videoPick)groups.push(['Video · Görüntü ve spiker',videoPick.picks.map(([a,p])=>[a.ad,p])])
  const trial=experimental(k)
  if(trial)groups.push(['Form ve stil · Deneysel',trial.values])
  const candidate=archivePick(k)
@@ -659,7 +809,7 @@ function predictions(k){
 }
 function compareRace(k){
  const result=data.finish?.[k]
- const winners=Object.keys(result||{}).filter(name=>result[name][0]===1)
+ const winners=Object.keys(result||{}).filter(name=>Number(result[name][0])===1)
  const groups=predictions(k).map(([label,list])=>{
   const valid=winners.length===1&&list.every(([name])=>result[name]&&result[name][0]!=='Koşmaz')&&
    Object.keys(result).every(name=>result[name][0]==='Koşmaz'||list.some(([n])=>n===name))
@@ -672,15 +822,9 @@ const stages=['Sabah','60 dk','30 dk','10 dk','5 dk','1 dk']
 const plotState=new Map()
 function agfPair(k,rows,name,leg,legs,card,samples,start){
  const idx=leg-1,runner=rows.find(a=>a.ad===name)
- const frozen=leg===legs[0]&&Number.isFinite(num(runner?.agf))
- const morning=a=>frozen?100*num(a.agf):num(card.am?.[a.ad]?.[idx])
+ const morning=a=>morningReading(a,leg,legs,card).value
  const base=runner?morning(runner):NaN
  const valid=v=>Number.isFinite(v)&&v>=0&&v<=100
- const rank=(fn,value)=>{
-  const field=rows.map(fn)
-  if(!valid(value)||!field.length||!field.every(valid)||!field.some(v=>v>0))return ''
-  return (1+field.filter(v=>v>value).length)+'. favori'
- }
  const rawClock=card.source,rawKey='AGF'+leg
  const sample=samples.filter(s=>s.left>0&&s.left>=Math.ceil((start-Date.now())/60000)&&
   !s.map[name]?.[3]&&valid(num(s.map[name]?.[idx]))).at(-1)
@@ -689,16 +833,31 @@ function agfPair(k,rows,name,leg,legs,card,samples,start){
  const clock=useRaw?rawClock:sample?.clock
  const read=a=>useRaw?num(a.raw?.[rawKey]):num(sample?.map[a.ad]?.[idx])
  const current=runner?read(runner):NaN
- const official=useRaw?num(runner.raw['AGFSIRA'+leg]):NaN
- const nowRank=Number.isInteger(official)&&official>0?official+'. favori':rank(read,current)
  const diff=Math.round(current*100)-Math.round(base*100)
  const change=!Number.isFinite(diff)?'Karşılaştırma için iki kayıt gerekli':diff===0?'Değişmedi':
   (diff>0?'↑ +':'↓ −')+(Math.abs(diff)/100).toFixed(2).replace('.',',')+' puan '+(diff>0?'yükseldi':'düştü')
- const col=(title,value,order)=>'<div><small>'+title+'</small><strong>'+price(value)+'</strong><small>'+order+'</small></div>'
- const title=start<=new Date()?'Son AGF':'Güncel AGF'
- const html='<section class="agfPair"><div>'+col('Sabah AGF',base,rank(morning,base))+col(title,current,nowRank)+'</div>'+
+ const field=rows.filter(a=>a.finish?.[0]!=='Koşmaz'&&!a.raw?.KOSMAZ&&(useRaw||!sample?.map[a.ad]?.[3]))
+ function board(title,fn,format,cls){
+  const list=field.map(a=>({name:a.ad,v:fn(a)})).sort((a,b)=>(valid(b.v)?b.v:-1)-(valid(a.v)?a.v:-1))
+  const full=list.every(x=>valid(x.v))&&list.some(x=>x.v>0)
+  const rank=x=>full&&x?1+list.filter(y=>y.v>x.v).length:null
+  const selected=list.find(x=>x.name===name),n=rank(selected)
+  const items=list.map(x=>'<div class="between'+(x===selected?' gold':'')+'"><span>'+(rank(x)??'—')+'. '+esc(x.name)+'</span><strong>'+format(x.v)+'</strong></div>').join('')
+  return '<details class="agfBoard '+cls+'" data-name="'+esc(k+'|'+leg+'|'+cls)+'"><summary><span>'+title+'</span><strong>'+format(selected?.v)+'</strong><small>'+(n?n+'. favori':full?'Koşmaz':'Sıralama bekleniyor')+' · Tüm atlar ▾</small></summary>'+items+'</details>'
+ }
+ const html='<section class="agfPair">'+board('Resmî güncel AGF',read,price,'currentAGF')+
+ board(morningReading(runner||{},leg,legs,card).label,morning,price,'morningAGF')+
+ board('Sistem AGF',a=>a.morningP,pct,'modelAM')+
  '<b class="'+(diff>0?'rise':diff<0?'fall':'')+'">'+change+'</b><small>'+leg+'. altılı · '+(clock?'Son ölçüm '+esc(clock):'Ölçüm yok')+'</small></section>'
  return {html,base,current,left:clock?(start-new Date(day+'T'+clock+':00+03:00'))/60000:NaN}
+}
+function missingModel(k,m,name){
+ if(![60,30,5,1].includes(m)||Date.now()<moment(k).getTime())return
+ const row=data.replay?.[k+'|'+m]
+ if(!row?.replay||!/^\d\d:\d\d$/.test(row.clock))return
+ const left=(moment(k)-new Date(day+'T'+row.clock+':00+03:00'))/60000
+ const value=row.values?.find(([n])=>n===name)?.[1]
+ if(left>=m&&Number.isFinite(value))return {value,clock:row.clock}
 }
 function racePlot({k,groups,winners}){
  const key=day+'|'+k,state=plotState.get(key)||{}
@@ -724,9 +883,13 @@ function racePlot({k,groups,winners}){
   (moves.filter(x=>up?x.d>0:x.d<0).sort((a,b)=>up?b.d-a.d:a.d-b.d).slice(0,3).map(x=>'<button data-do="runner" data-value="'+esc(x.n)+'"><span>'+esc(x.n)+'</span>'+signed(x.d)+'</button>').join('')||'<small>—</small>')+'</div>'
  const points=[null,...checkpoints].map(m=>m===null?[]:[
   marketPoint(samples,name,leg-1,m,remaining),marketPoint(samples,name,2,m,remaining)])
+ const replay=[]
  const values=points.map(([agf,odds],i)=>{
   const p=lists[i].find(x=>x[0]===name)?.[1]
-  if(i)return [100*p,agf?.value,odds?.value]
+  if(i){
+   if(!Number.isFinite(p)&&!lists[i].length)replay[i]=missingModel(k,checkpoints[i-1],name)
+   return [100*(p??replay[i]?.value),agf?.value,odds?.value]
+  }
   const v=card.am?.[name],g=num(v?.[2])
   return [100*p,pair.base,!v?.[3]&&g>0&&g!==999.99?g:NaN]
  })
@@ -768,7 +931,7 @@ function racePlot({k,groups,winners}){
  const current=last.find(x=>x[0]===name)
  return '<div class="racePlot" data-key="'+esc(k)+'">'+(last!==lists[0]&&moves.length?'<small>Sabaha göre tahmin değişimi · puan</small><div class="boards">'+board(true,'En çok yükselenler')+board(false,'En çok düşenler')+'</div>':'')+
  '<select aria-label="At seç">'+names.map(n=>'<option '+(n===name?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'+
- (current?'<div class="summary12"><small>Model tahmini · '+stages[lists.indexOf(last)]+'</small>'+pct(current[1])+(move&&last!==lists[0]?' <span class="'+(move.d<0?'fall':'rise')+'">'+signed(move.d)+' puan</span><small>Tahmin sırası '+move.from+'. → '+move.to+'.</small>':'')+'</div>':'')+
+ (current&&(!legs.length||last!==lists[0])?'<div class="summary12"><small>Model tahmini · '+stages[lists.indexOf(last)]+'</small>'+pct(current[1])+(move&&last!==lists[0]?' <span class="'+(move.d<0?'fall':'rise')+'">'+signed(move.d)+' puan</span><small>Tahmin sırası '+move.from+'. → '+move.to+'.</small>':'')+'</div>':'')+
  (legs.length>1?'<div class="tabs">'+legs.map(l=>btn('plotLeg',l,l+'. altılı',l===leg)).join('')+'</div>':'')+
  (legs.length?pair.html:'')+
  '<div class="legend12">● Model　<span>● AGF</span>　<b>● Ganyan (TL)</b></div>'+
@@ -776,7 +939,7 @@ function racePlot({k,groups,winners}){
  '<svg viewBox="0 0 306 148" role="img" aria-label="Tahmin ve AGF solda yüzde, ganyan sağda TL">'+svg+'</svg>'+
  '<div class="steps12">'+stages.map((s,i)=>btn('stage',i,s,i===at)).join('')+'</div>'+
  '<div class="reading12">'+['Model',at===0?'Sabah AGF':'AGF','Ganyan'].map((label,j)=>'<div style="color:'+colors[j]+'"><small>'+label+'</small>'+amount(read[j],j)+'</div>').join('')+'</div>'+
- '<small>'+(measurement?measurement+'<br>':'')+(read.some(x=>!Number.isFinite(x))?(at&&remaining>checkpoints[at-1]?'Ölçüm bekleniyor<br>':'— Kayıt yok<br>'):'')+'Renkli kesikli çizgiler eksik ölçümleri bağlar.</small>'+
+ '<small>'+(replay[at]?'Model · sonradan hesaplandı · veri '+replay[at].clock+'<br>':'')+(measurement?measurement+'<br>':'')+(read.some(x=>!Number.isFinite(x))?(at&&remaining>checkpoints[at-1]?'Ölçüm bekleniyor<br>':'— Kayıt yok<br>'):'')+'Renkli kesikli çizgiler eksik ölçümleri bağlar.</small>'+
  (card.series?.length&&day<today()?'':btn('plotFetch',k,'Piyasa kayıtlarını getir'))+'</div>'
 }
 function setPlot(el,changes){
@@ -793,9 +956,19 @@ document.addEventListener('click',e=>{
  const rect=svg.getBoundingClientRect()
  setPlot(svg.closest('.racePlot'),{at:Math.min(5,Math.max(0,Math.floor(6*(e.clientX-rect.left)/rect.width)))})
 })
+function compactForecast(groups){
+ const find=label=>groups.find(g=>g.label===label)
+ const latest=['1 dk','Son 5 dk','10 dk','30 dk','60 dk'].map(find).find(Boolean)
+ return [
+  ['Güncel',latest],
+  ['Sabah',find('Sabah')],['AGF’siz',find('AGF’siz')],
+  ['Form ve Stil',find('Form ve stil · Deneysel')],
+  ['Videolu',groups.find(g=>g.label.startsWith('Video · '))]
+ ].filter(([,g])=>g).map(([label,g])=>({...g,label}))
+}
 function comparison(c,plot=false){
  const winner=c.winners.length?'Kazanan · <span class="won">'+esc(c.winners.join(' / '))+'</span>':'Sonuç bekleniyor'
- const rows=c.groups.map(({label,list,rank})=>{
+ const rows=(plot?c.groups:compactForecast(c.groups)).map(({label,list,rank})=>{
   const badge=!c.result?'':!rank?'Puanlanmadı':rank===1?'İsabet':rank+'. tercih'
   const names=list.slice(0,3).map(([name,p],i)=>'<div class="between"><span class="'+(c.winners.includes(name)?'won':'')+'">'+(i+1)+'. '+esc(name)+'</span><span>'+pct(p)+'</span></div>').join('')
   return '<div class="pick"><div class="between"><small>'+label+'</small><b class="'+(rank===1?'mint':rank>3?'level2':'gold')+'">'+badge+'</b></div>'+names+'</div>'
@@ -809,10 +982,11 @@ async function loadMarketDay(){
  if(Date.now()-(marketLoads.get(target)||0)<150000)return
  marketLoads.set(target,Date.now())
  const folder='agf_kayit/'+d+'/'
- const [files,extra]=await Promise.all([
+ const [files,extra,replay]=await Promise.all([
   get('https://api.github.com/repos/'+repo+'/contents/veri/agf_kayit/'+d+'?ref='+branch,true),
-  get(folder+'ara.json')])
+  get(folder+'ara.json'),d==='2026-12-20'?get('tekrar-2026-12-20.json',true):get(folder+'tekrar.json')])
  if(day!==d||target!==data)return
+ if(replay?.kosular)data.replay=replay.kosular
  if(extra?.kosular)data.extra=extra.kosular
  const tasks=[]
  for(const {name} of Array.isArray(files)?files:[]){
@@ -858,7 +1032,7 @@ function marketPoint(samples,name,index,minutes,remaining){
 function report(){
  loadMarketDay()
  const races=Object.entries(data.plan).flatMap(([h,rs])=>Object.keys(rs).map(no=>compareRace(h+'|'+no)))
- const stats=['Sabah','60 dk','30 dk','10 dk','Son 5 dk','1 dk','Arşiv adayı','Karma aday','Form ve stil · Deneysel'].map(label=>{
+ const stats=['Sabah','AGF’siz','Video · Görüntü ve spiker','60 dk','30 dk','10 dk','Son 5 dk','1 dk','Arşiv adayı','Karma aday','Form ve stil · Deneysel'].map(label=>{
   const entries=races.map(c=>c.groups.find(g=>g.label===label)).filter(Boolean)
   if(!entries.length)return ''
   const scored=entries.filter(g=>g.rank)
@@ -868,10 +1042,72 @@ function report(){
   }).join('')+'</div>':'<small>Puanlanabilir sonuç bekleniyor</small>')
  }).join('')
  const previous=Object.keys(archive).filter(d=>d<day&&Object.keys(archive[d].finish).length).sort().pop()
- return modelStatus()+'<h2>Günlük karne</h2>'+races.filter(c=>c.winners.length).length+' / '+races.length+' koşu sonuçlandı'+(stats||panel('Tahmin bekleniyor'))+
+ return modelStatus()+raceVideo.archivePanel()+'<h2>Günlük karne</h2>'+races.filter(c=>c.winners.length).length+' / '+races.length+' koşu sonuçlandı'+(stats||panel('Tahmin bekleniyor'))+
  '<p>İlk 1, 3 ve 5 oranları kazananın tahmin sırasına göre hesaplanır. Birden fazla kazanan veya uyuşmayan at listesi varsa puan verilmez.</p>'+
  (previous?btn('date',previous,'Önceki sonuçlar · '+previous):'')+
  '<h2>Tahmin ve sonuç</h2>'+races.map(c=>'<section class="panel raceScore"><button class="raceLink" data-do="race" data-value="'+esc(c.k)+'"><h3>'+esc(c.k.replace('|',' · '))+'. koşu ›</h3></button>'+comparison(c,true)+'</section>').join('')
+}
+const selectedLeg=new Map()
+function winnerClass(k,name){
+ return Number(data.finish?.[k]?.[name]?.[0])===1?' pickWinner':''
+}
+function applySystemAgf(card,field){
+ if(card.piyasa_kaynak!=='AGF'||!(card.goruntu_koşuya_dk>0)||!Array.isArray(card.ten)||!field.length)return false
+ const scores=new Map(card.ten)
+ if(!field.every(a=>Number.isFinite(scores.get(a.ad))&&scores.get(a.ad)>=0))return false
+ const total=field.reduce((sum,a)=>sum+scores.get(a.ad),0)
+ if(!(total>0))return false
+ for(const a of field)a.model=100*scores.get(a.ad)/total
+ return true
+}
+function racePicks(k){
+ const winners=Object.keys(data.finish?.[k]||{}).filter(name=>winnerClass(k,name))
+ const banner=winners.length?'<div class="winnerBanner">✓ '+(winners.length>1?'Kazananlar':'Kazanan')+' · '+winners.map(name=>{
+  const number=horses(k).find(a=>a.ad===name)?.no
+  return (number?esc(number)+' ':'')+esc(name)
+ }).join(' / ')+'</div>':'<small class="resultPending">Sonuç bekleniyor</small>'
+ const [h,n]=k.split('|'),card=data.cards[k]||{},legs=legsFor(k)
+ const leg=legs.find(i=>i===selectedLeg.get(day+k))||legs[0]
+ const rows=horses(k).filter(a=>!a.raw?.KOSMAZ&&a.finish?.[0]!=='Koşmaz')
+ const snapshot=card.series?.filter(([t])=>t<data.plan[h][n]&&(day<today()||day===today()&&t<=time())).at(-1)
+ const archived=snapshot&&(!/^\d\d:\d\d$/.test(card.source)||snapshot[0]>card.source)
+ const field=rows.filter(a=>!archived||!snapshot[1][a.ad]?.[3]).map(a=>({
+  ad:a.ad,no:a.no,am:leg?morningReading(a,leg,legs,card).value:NaN,
+  now:leg?num(archived?snapshot[1][a.ad]?.[leg-1]:a.raw?.['AGF'+leg]):NaN,
+  independent:100*num(a.independentP),model:100*num(a.morningP)
+ }))
+ const updatedAgf=applySystemAgf(card,field)
+ const assessment=assessRisk(k,card,rows)
+ const {official:known,level,limit}=assessment
+ const risk=assessment.risk?.sinif
+ const complete=key=>field.length&&field.every(a=>Number.isFinite(a[key])&&a[key]>=0&&a[key]<=100)&&field.some(a=>a[key]>0)
+ const eligible=complete('now')&&complete('model')&&limit
+ const surprise=eligible?field.filter(a=>a.now>0&&a.now<10&&a.model>a.now)
+  .sort((a,b)=>(b.model-b.now)-(a.model-a.now))[0]:null
+ function group(key,label){
+  const title='<div class="pickTitle">'+esc(label)+'</div>'
+  const solo=key==='independent'
+  if(!complete(key)||(!limit&&key!=='model'&&!solo))return title+'<small>'+(!solo&&!leg&&card.scope?.length===0&&key!=='model'?'Altılı dışında':'Veri bekleniyor')+'</small>'
+  const order=updatedAgf&&key==='model'&&Array.isArray(card.secim_liste)?card.secim_liste:[]
+  const tie=a=>order.includes(a.ad)?order.indexOf(a.ad):order.length
+  const picks=[...field].sort((a,b)=>b[key]-a[key]||tie(a)-tie(b)||a.ad.localeCompare(b.ad,'tr')).slice(0,solo?ownLimit(field.map(a=>a[key])):limit||3)
+  if(!updatedAgf&&key==='model'&&surprise&&!picks.includes(surprise))picks[picks.length-1]=surprise
+  return title+picks.map(a=>'<div class="between pickHorse'+winnerClass(k,a.ad)+'"><span><b class="gold">'+esc(a.no||'·')+'</b> '+esc(a.ad)+(key==='model'&&a===surprise?' <em>Sürpriz</em>':'')+'</span><strong>'+ (key==='model'||solo?pct(a[key]/100):price(a[key]))+'</strong></div>').join('')
+ }
+ const tabs=legs.length>1?'<div class="tabs">'+legs.map(i=>btn('pickLeg',i,i+'. altılı',i===leg)).join('')+'</div>':''
+ const status=limit?'<span class="level'+level+'">'+(known?'Risk':'Ön risk')+' · '+risk+' · '+Math.min(limit,field.length)+' at</span>':'Risk bekleniyor'
+ const clock=archived?snapshot[0]:card.source
+ return '<section class="panel racePicks" data-key="'+esc(k)+'"><button class="between" data-do="race" data-value="'+esc(k)+'"><b>'+esc(n)+'. Koşu · '+esc(h)+' · '+esc(data.plan[h][n])+'</b>'+icon('next')+'</button>'+
+ '<div class="between"><small>'+status+'</small><small>'+esc(clock||'')+'</small></div>'+banner+tabs+
+ group('am',leg&&field.length?morningReading(rows[0],leg,legs,card).label:'Resmî sabah AGF')+
+ group('now','Resmî güncel AGF')+group('model',updatedAgf?'Sistem AGF · Güncel tahmin':'Sistem AGF · Sabah')+
+ '<div class="pickTitle gold">Sürpriz adayı</div>'+(surprise?'<b class="'+winnerClass(k,surprise.ad)+'">'+esc(surprise.no||'')+' '+esc(surprise.ad)+'</b><br><small>Güncel '+price(surprise.now)+' · Sistem '+pct(surprise.model/100)+'</small>':'<small>'+(eligible?'Uygun aday yok':'Karşılaştırma için AGF bekleniyor')+'</small>')+group('independent','AGF’siz tahmin')+raceVideo.panel(k,assessment.field,videoLimit(assessment.pred),assessment.pred)+'</section>'
+}
+function predictionPage(tracks){
+ const links=tracks.map((h,i)=>btn('pickTrack',i,esc(h)+'<small>'+Object.keys(data.plan[h]).length+' koşu</small>')).join('')
+ return '<h2>Koşu Tahminleri</h2><div class="pickTracks">'+links+'</div><p>AGF, AGF’siz ve videolu tahminler kendi puanlarına göre 3, 4 veya 5 at seçer. Görüntü ve spiker tek sıralama oluşturur.</p>'+
+ '<small>Güncel AGF’si %10’un altında olan atlar arasında sistemin en fazla puan farkıyla öne çıkardığı aday, Sistem AGF listesinde bir yer alır.</small>'+
+ tracks.map((h,i)=>'<h3 id="pick-track-'+i+'" class="pickHeading" tabindex="-1">'+esc(h)+'</h3>'+Object.keys(data.plan[h]).sort((a,b)=>a-b).map(n=>racePicks(h+'|'+n)).join('')).join('')
 }
 function render(){
  $('nav').innerHTML=Object.keys(labels).map(s=>btn('page',s,icon(s)+labels[s],s===page)).join('')
@@ -881,11 +1117,9 @@ function render(){
   body=(waiting?'':panel('Seçili güne ait program alınamadı. Kayıtlı bir tarih seçebilirsin.'))+Object.keys(archive).sort().reverse().map(d=>btn('date',d,d)).join('')
  }else if(race&&keys().includes(race))body=detail()
  else if(page==='report')body=report()
- else if(page==='watch'){
-  const list=bookmarks.filter(x=>x.startsWith(day+'|')).map(x=>x.slice(11)).filter(k=>data.plan[k.split('|')[0]]?.[k.split('|')[1]])
-  body='<h2>Takip ettiklerim</h2><p>Uygulama ekranda açıkken son 10 dakikada hatırlatma gösterilir.</p>'+(list.length?list.map(k=>'<small>'+esc(k.split('|')[0])+'</small>'+row(k)).join(''):panel('Seçili gün için takip ettiğin koşu yok. Koşuyu açıp “Takibe al”a dokun.'))
- }else body='<div class="track">'+tracks.map(h=>btn('hip',h,esc(h),hip===h)).join('')+'</div>'+home()
- $('#content').innerHTML=(waiting?'<div class="notice" role="status"><b>Bugünün yarış programı bekleniyor</b><br>'+(tracks.length?'Dünün kayıtları · '+day+'<br>':'')+'Program gelince otomatik olarak bugüne geçilecek.</div>':day<today()?'<div class="notice">Arşiv · '+day+'</div>':'')+body+'<p>Türkiye saati · '+(data.program&&!data.checked?'eBayi programı':'GitHub kayıtları')+'<br>Uygulama açıkken 3 dakikada bir kontrol edilir. Veri yayını gecikebilir.</p>'
+ else if(page==='picks')body=predictionPage(tracks)
+ else body='<div class="track">'+tracks.map(h=>btn('hip',h,esc(h),hip===h)).join('')+'</div>'+home()
+ $('#content').innerHTML=(waiting?'<div class="notice" role="status"><b>Bugünün yarış programı bekleniyor</b><br>'+(tracks.length?'Dünün kayıtları · '+day+'<br>':'')+'Program gelince otomatik olarak bugüne geçilecek.</div>':day<today()?'<div class="notice">Arşiv · '+day+'</div>':'')+body+'<p>Türkiye saati · '+(data.program&&!data.checked?'eBayi programı':'GitHub kayıtları')+'<br>Uygulama açıkken 5 dakikada bir kontrol edilir. Veri yayını gecikebilir.</p>'
  clock()
 }
 function back(){if(!race)return false;race='';marketId++;render();return true}
@@ -902,56 +1136,47 @@ document.addEventListener('click',e=>{
  if(a==='hip'){hip=v;race=''}
  if(a==='back'){back();return}
  if(a==='race'){race=v;hip=v.split('|')[0];tab=page==='market'?'market':'rank';metric=0;marketMsg=''}
- if(a==='save'){
-  const k=day+'|'+race
-  bookmarks=bookmarks.includes(k)?bookmarks.filter(x=>x!==k):[...bookmarks,k]
-  localStorage.setItem('watch',JSON.stringify(bookmarks))
-  notify(bookmarks.includes(k)?'Takibe eklendi':'Takipten çıkarıldı')
+ if(a==='pickTrack'){
+  const heading=$('#pick-track-'+Number(v))
+  if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'})}
+  return
+ }
+ if(a==='pickLeg'){
+  const el=b.closest('.racePicks'),k=el.dataset.key
+  selectedLeg.set(day+k,Number(v))
+  el.outerHTML=racePicks(k)
+  return
  }
  if(a==='tab')tab=v
  if(a==='metric')metric=Number(v)
  render()
  if((a==='race'||a==='tab')&&tab!=='rank')prices()
- if(!['metric','save','tab'].includes(a))scrollTo(0,0)
+ if(!['metric','tab'].includes(a))scrollTo(0,0)
 })
 $('#date').onchange=e=>{if(e.target.value){if(waiting)page=returnPage;waiting=false;day=e.target.value;race='';load()}}
 $('#refresh').innerHTML=icon('reload')
-async function refresh(){
+async function refresh(manual=false){
  const open=[...document.querySelectorAll('details[open]')].map(x=>x.dataset.name)
  await load()
- if(race&&tab!=='rank'&&keys().includes(race))await prices()
+ if(race&&keys().includes(race)&&(manual||tab!=='rank'))await prices(undefined,manual)
  document.querySelectorAll('details').forEach((x,i)=>x.open=open.includes(x.dataset.name))
 }
-$('#refresh').onclick=refresh
+$('#refresh').onclick=()=>refresh(true)
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('#install').hidden=false;$('#install').onclick=()=>{e.prompt();$('#install').hidden=true}})
 if('serviceWorker' in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('./sw.js').catch(()=>{})
 setInterval(clock,1000)
-function reminders(){
- if(document.hidden||!data.plan||day!==today())return
- for(const entry of bookmarks){
-  const [d,h,n]=entry.split('|')
-  if(d!==day||!data.plan[h]?.[n]||localStorage.getItem('alarm:'+entry))continue
-  const left=moment(h+'|'+n)-Date.now()
-  if(left>0&&left<=600000){
-   localStorage.setItem('alarm:'+entry,'1')
-   notify(h+' '+n+'. koşuya '+Math.ceil(left/60000)+' dakika kaldı.')
-  }
- }
-}
-setInterval(reminders,15000)
-document.addEventListener('visibilitychange',reminders)
 let currentDay=today(),ready=false,resumeTimer
 function checkUpdates(force=false){
  if(!ready||document.hidden)return
  const now=today()
  if(now!==currentDay&&day===currentDay&&!waiting){if(data.plan)archive[day]=data;day=now;race='';hip=''}
  currentDay=now
- if(force||waiting||day===now)return refresh()
+ if(force||waiting||day>=now)return refresh()
 }
 function resumeUpdates(){
  clearTimeout(resumeTimer)
  resumeTimer=setTimeout(()=>checkUpdates(true),250)
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeUpdates()})
-setInterval(()=>checkUpdates(),180000)
-Promise.all([get('archive.json',true),get('profiles.json',true),get('style-data.json',true)]).then(([a,p,db])=>{formDB=db||{};archive=a||{};profiles=p||{};ready=true;load()})
+setInterval(()=>checkUpdates(),5*60*1000)
+Promise.all([get('archive.json',true),get('profiles.json',true),get('style-data.json',true),get('video.json',true)]).then(([a,p,db,video])=>{raceVideo.start(video);formDB=db||{};archive=a||{};profiles=p||{};ready=true;load()})

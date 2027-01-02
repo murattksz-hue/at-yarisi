@@ -49,7 +49,18 @@ public final class RiderJob extends JobService {
         return f.format(new Date());
     }
     private static String download(String suffix)throws IOException{
-        HttpURLConnection conn=(HttpURLConnection)new URL("https://ebayi.org/s/d/"+suffix).openConnection();
+        return readUrl("https://ebayi.org/s/d/"+suffix);
+    }
+    static String official(String day,String city)throws Exception{
+        String[] names={"Adana","Ankara","Antalya","Bursa","Diyarbakır","Elazığ","İstanbul","İzmir","Kocaeli","Şanlıurfa"};
+        int index=Arrays.asList(CITIES).indexOf(city);
+        if(index<0||!day.matches("[0-9]{8}"))throw new IOException("program");
+        String y=day.substring(0,4),m=day.substring(4,6),d=day.substring(6);
+        String url="https://medya-cdn.tjk.org/raporftp/TJKPDF/"+y+"/"+y+"-"+m+"-"+d+"/CSV/GunlukYarisSonuclari/"+d+"."+m+"."+y+"-"+URLEncoder.encode(names[index],"UTF-8")+"-GunlukYarisSonuclari-TR.csv";
+        return new JSONObject().put("csv",readUrl(url)).toString();
+    }
+    private static String readUrl(String url)throws IOException{
+        HttpURLConnection conn=(HttpURLConnection)new URL(url).openConnection();
         conn.setInstanceFollowRedirects(false);
         conn.setConnectTimeout(6000);
         conn.setReadTimeout(8000);

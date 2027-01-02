@@ -274,6 +274,144 @@ def piyasa_hareketi(pc,paths,no,names,p9):
 
 if kaynak=='AGF':
     pc=piyasa_hareketi(pc,eb,kno,atlar,p9)
+
+def agf_sira_duzelt(pc, pm):
+    """Tahmin anındaki AGF ile sıralamayı güncelle, ilk üç kümesini koru."""
+    if not (np.isfinite(pm).all() and np.isfinite(pc).all()) or min(pm)<=0 or min(pc)<=0:
+        return pc
+    spread=pm.std()
+    if spread<1e-9:
+        return pc
+    old=np.argsort(-pc)[:3]
+    # Yalnız mevcut ilk üçe ait olasılık kütlesini yeniden dağıt.
+    candidate=pc.copy()
+    weights=pc[old]*np.exp(0.1*(pm[old]-pm.mean())/spread)
+    candidate[old]=weights*(pc[old].sum()/weights.sum())
+    new=np.argsort(-candidate)[:3]
+    if set(old)!=set(new) or np.array_equal(old,new):
+        return pc
+    # Yuvarlanmış kullanıcı çıktısında da aynı sıra görünmeli.
+    if not np.array_equal(np.argsort(-np.array([round(float(p),4) for p in candidate]),kind='stable')[:3],new):
+        return pc
+    return candidate
+
+def agf_egilim_duzelt(pc, pm, paths, no, names):
+    """Aynı yarışta, mevcut AGF anına kadar Theil–Sen ve kuantil eğimlerini kullan."""
+    points = {}
+    for path in paths:
+        stamp = re.search(r'_(\d{2})(\d{2})UTC_ebayi[.]json$', os.path.basename(path))
+        if not stamp:
+            continue
+        snapshot = yukle(path)
+        if not isinstance(snapshot, dict):
+            continue
+        race = snapshot.get(no) or {}
+        if not isinstance(race, dict):
+            continue
+        values = []
+        for name in names:
+            row = race.get(name)
+            if not isinstance(row, list) or len(row)<2:
+                break
+            shares = [f(a) for a in row[:2]]
+            valid = [x for x in shares if x and x>0 and math.isfinite(x)]
+            if not valid:
+                break
+            values.append(sum(valid)/len(valid))
+        if len(values)==len(names):
+            points[int(stamp[1])*60+int(stamp[2])] = np.array(values)/sum(values)
+    if len(points)<2:
+        return pc
+    times = np.array(sorted(points))
+    values = np.array([points[t] for t in times])
+    if np.max(abs(values[-1]-pm))>0.0001:
+        return pc
+    adjusted = _agf_theil_sen(pc, times, values)
+    return agf_kuantil_duzelt(adjusted, times, values)
+
+def _agf_q75_exact(t, y):
+    # En iyi doğru en az bir gözlemden geçer. Her sabit noktada
+    # eğim için ağırlıklı kuantili bul ve toplam kaybı karşılaştır.
+    best = (float('inf'), 0.)
+    for ti, yi in zip(t, y):
+        dx = t-ti
+        keep = dx != 0
+        slopes = (y[keep]-yi)/dx[keep]
+        order = np.argsort(slopes)
+        target = np.maximum(.75*dx, -.25*dx).sum()
+        index = np.searchsorted(np.cumsum(abs(dx[keep][order])), target)
+        slope = slopes[order[index]]
+        err = y-yi-slope*dx
+        best = min(best, (np.maximum(.75*err, -.25*err).sum(), slope))
+    return best[1]
+
+def _agf_q75(times, values):
+    # Tüm atlar için aynı zaman ekseninde yinelemeli ağırlıklı en küçük kareler.
+    t = (times-times[-1])/(times[-1]-times[0])
+    design = np.column_stack((np.ones(len(t)), t))
+    y = values.T
+    beta = np.ones((len(y), 2))
+    weights = np.ones_like(y)
+    active = np.arange(len(y))
+    for _ in range(1500):
+        weighted = design.T * weights[active, None, :]
+        inv = np.linalg.pinv(weighted @ design)
+        fit = (inv @ (weighted @ y[active, :, None]))[:, :, 0]
+        done = np.max(abs(fit-beta[active]), axis=1) <= 1e-6
+        beta[active] = fit
+        active = active[~done]
+        if not len(active):
+            break
+        residual = y[active]-beta[active] @ design.T
+        weights[active] = 1/(np.maximum(abs(residual), 1e-6)*np.where(residual<0, .75, .25))
+    for i in active:
+        beta[i,1] = _agf_q75_exact(t, y[i])
+    return beta[:,1]
+
+def agf_kuantil_duzelt(pc, times, values):
+    """Yalnız ilk üç atın sırasını değiştir, puan dağılımını koru."""
+    if len(times)<3 or len(pc)<2:
+        return pc
+    try:
+        slopes = _agf_q75(times, values)
+    except np.linalg.LinAlgError:
+        return pc
+    if not np.isfinite(slopes).all() or slopes.std()<=1e-9:
+        return pc
+    top = np.argsort(-pc)[:3]
+    score = pc[top]*np.exp(.10*(slopes[top]-slopes.mean())/slopes.std())
+    order = top[np.argsort(-score, kind='stable')]
+    if np.array_equal(order, top):
+        return pc
+    updated = pc.copy()
+    updated[order] = pc[top]
+    rounded = np.array([round(float(x),4) for x in updated])
+    if not np.array_equal(np.argsort(-updated)[:3], order):
+        return pc
+    if not np.array_equal(np.argsort(-rounded, kind='stable')[:3], order):
+        return pc
+    return updated
+
+def _agf_theil_sen(pc, times, values):
+    i,j = np.triu_indices(len(times),1)
+    slope = np.median((values[j]-values[i])/(times[j]-times[i])[:,None],axis=0)
+    if slope.std()<1e-9 or not np.isfinite(slope).all():
+        return pc
+    first = int(np.argmax(pc))
+    other = np.arange(len(pc))!=first
+    weights = pc[other]*np.exp(.1*((slope-slope.mean())/slope.std())[other])
+    if weights.sum()<=0:
+        return pc
+    new = pc.copy()
+    new[other] = weights*(pc[other].sum()/weights.sum())
+    rounded = np.array([round(float(p),4) for p in new])
+    if np.argsort(-new)[0]!=first or np.argmax(rounded)!=first:
+        return pc
+    return new
+
+if kaynak=='AGF' and once>0 and all(x>0 for x in agf):
+    pc=agf_sira_duzelt(pc,pm)
+    pc=agf_egilim_duzelt(pc,pm,eb,kno,atlar)
 sira=np.argsort(-pc)
 # sürpriz riski: piyasada %10 altı atların toplam payı. Terzil eşikleri 17.873 geçmiş koşudan (2024+, kapanış ganyanı): <=0,198 düşük, <=0,31 orta, üstü yüksek.
 # Geçmişte kazananın ilk K piyasa atında olma oranı: düşük risk K3 %77, orta K4 %81, yüksek K5 %76 (K3 yalnızca %60) -> liste uzunluğu 3/4/5 (iki yarıda tutarlı: yüksek riskte K5 %76 / %76).

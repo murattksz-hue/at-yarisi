@@ -72,9 +72,10 @@ public final class MainActivity extends Activity {
                 if(HOST.equals(u.getHost()) && path.equals("/alerts.json")){
                     return response("{\"enabled\":"+RiderJob.enabled(MainActivity.this)+"}");
                 }
-                if(HOST.equals(u.getHost()) && path.matches("/(program|results)/[0-9]{8}/[A-Z]+[.]json")){
+                if(HOST.equals(u.getHost()) && path.matches("/(program|results|official)/[0-9]{8}/[A-Z]+[.]json")){
                     String[] parts=path.split("/");
                     try{
+                        if(parts[1].equals("official"))return response(RiderJob.official(parts[2],parts[3].replace(".json","")));
                         if(parts[1].equals("results"))return response(RiderJob.results(parts[2],parts[3].replace(".json","")));
                         return response(RiderJob.program(MainActivity.this,parts[2],parts[3].replace(".json","")).toString());}
                     catch(Exception e){return denied();}
